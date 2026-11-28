@@ -262,7 +262,9 @@ public class ArrayQueue<T> extends AbstractQueue<T> implements Queue<T> {
    */
   @Override
   public void clear() {
-
+  	while(size > 0) {
+   	dequeue();
+   }
   }
 
   /**
