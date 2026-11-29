@@ -185,7 +185,7 @@ public class LinkedStack<T> extends AbstractStack<T> implements Stack<T> {
 	@Override
 	public T top() {
 		if (isEmpty()) throw new EmptyStackException(
-			"Called at LinkedStack#top()"
+			"top on empty stack"
 		);
 		return top.element;
 	}
@@ -197,7 +197,7 @@ public class LinkedStack<T> extends AbstractStack<T> implements Stack<T> {
 	@Override
 	public void pop() {
 		if (isEmpty()) throw new EmptyStackException(
-			"Called at LinkedStack#pop()"
+			"pop on empty stack"
 		);
 		top = top.next;
 		size--;
