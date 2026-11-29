@@ -18,32 +18,31 @@ package org.uma.ed.datastructures.graph;
  * @author Pepe Gallardo, Data Structures, Grado en Informática. UMA.
  */
 interface Store<T> {
+	/**
+	 * Checks if this store is empty.
+	 *
+	 * @return {@code true} if the store contains no elements, {@code false} otherwise.
+	 */
+	boolean isEmpty();
 
-  /**
-   * Checks if this store is empty.
-   *
-   * @return {@code true} if the store contains no elements, {@code false} otherwise.
-   */
-  boolean isEmpty();
+	/**
+	 * Adds an element to the store.
+	 * <p>
+	 * The specific behavior of this method (e.g., adding to the top of a stack or the
+	 * rear of a queue) is defined by the implementing class.
+	 *
+	 * @param element the element to be inserted into the store.
+	 */
+	void insert(T element);
 
-  /**
-   * Adds an element to the store.
-   * <p>
-   * The specific behavior of this method (e.g., adding to the top of a stack or the
-   * rear of a queue) is defined by the implementing class.
-   *
-   * @param element the element to be inserted into the store.
-   */
-  void insert(T element);
-
-  /**
-   * Retrieves and removes an element from the store.
-   * <p>
-   * The specific element returned (e.g., the top of a stack or the front of a queue)
-   * is defined by the implementing class and dictates the traversal order.
-   *
-   * @return the extracted element.
-   * @throws java.util.NoSuchElementException if the store is empty.
-   */
-  T extract();
+	/**
+	 * Retrieves and removes an element from the store.
+	 * <p>
+	 * The specific element returned (e.g., the top of a stack or the front of a queue)
+	 * is defined by the implementing class and dictates the traversal order.
+	 *
+	 * @return the extracted element.
+	 * @throws java.util.NoSuchElementException if the store is empty.
+	 */
+	T extract();
 }

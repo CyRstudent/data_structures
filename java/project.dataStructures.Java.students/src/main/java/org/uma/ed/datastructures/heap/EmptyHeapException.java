@@ -14,27 +14,27 @@ import java.io.Serial;
  */
 public class EmptyHeapException extends RuntimeException {
 
-  /**
-   * Serial version UID for serialization.
-   */
-  @Serial
-  private static final long serialVersionUID = -429627186120663874L;
+	/**
+	 * Serial version UID for serialization.
+	 */
+	@Serial
+	private static final long serialVersionUID = -429627186120663874L;
 
-  /**
-   * Constructs a new {@code EmptyHeapException} with no detail message.
-   */
-  public EmptyHeapException() {
-    super();
-  }
+	/**
+	 * Constructs a new {@code EmptyHeapException} with no detail message.
+	 */
+	public EmptyHeapException() {
+		super();
+	}
 
-  /**
-   * Constructs a new {@code EmptyHeapException} with the specified detail message.
-   * <p>
-   * A detail message is a String that describes this particular exception.
-   *
-   * @param msg the detail message.
-   */
-  public EmptyHeapException(String msg) {
-    super(msg);
-  }
+	/**
+	 * Constructs a new {@code EmptyHeapException} with the specified detail message.
+	 * <p>
+	 * A detail message is a String that describes this particular exception.
+	 *
+	 * @param msg the detail message.
+	 */
+	public EmptyHeapException(String msg) {
+		super(msg);
+	}
 }

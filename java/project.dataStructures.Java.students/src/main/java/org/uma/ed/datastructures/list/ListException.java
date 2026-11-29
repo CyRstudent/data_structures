@@ -15,27 +15,27 @@ import java.io.Serial;
  */
 public class ListException extends RuntimeException {
 
-  /**
-   * Serial version UID for serialization.
-   */
-  @Serial
-  private static final long serialVersionUID = -743311599113782047L;
+	/**
+	 * Serial version UID for serialization.
+	 */
+	@Serial
+	private static final long serialVersionUID = -743311599113782047L;
 
-  /**
-   * Constructs a new {@code ListException} with no detail message.
-   */
-  public ListException() {
-    super();
-  }
+	/**
+	 * Constructs a new {@code ListException} with no detail message.
+	 */
+	public ListException() {
+		super();
+	}
 
-  /**
-   * Constructs a new {@code ListException} with the specified detail message.
-   * <p>
-   * A detail message is a String that describes this particular exception.
-   *
-   * @param msg the detail message.
-   */
-  public ListException(String msg) {
-    super(msg);
-  }
+	/**
+	 * Constructs a new {@code ListException} with the specified detail message.
+	 * <p>
+	 * A detail message is a String that describes this particular exception.
+	 *
+	 * @param msg the detail message.
+	 */
+	public ListException(String msg) {
+		super(msg);
+	}
 }

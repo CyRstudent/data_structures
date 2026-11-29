@@ -29,64 +29,88 @@ import org.uma.ed.datastructures.tuple.Tuple2;
  */
 public final class Dijkstra {
 
-  /**
-   * Private constructor to prevent instantiation of this utility class.
-   */
-  private Dijkstra() {
-    throw new UnsupportedOperationException("This is a utility class and cannot be instantiated");
-  }
+	/**
+	 * Private constructor to prevent instantiation of this utility class.
+	 */
+	private Dijkstra() {
+		throw new UnsupportedOperationException(
+			"This is a utility class and cannot be instantiated"
+		);
+	}
 
-  /**
-   * Represents a potential shortest path "extension" from a vertex in the known set
-   * to an undiscovered vertex. Implements {@code Comparable} to be used in a priority queue.
-   */
-  private record Extension<V>(V source, V destination, Integer totalCost) implements Comparable<Extension<V>> {
-    @Override
-    public int compareTo(Extension<V> that) {
-      return this.totalCost.compareTo(that.totalCost);
-    }
+	/**
+	 * Represents a potential shortest path "extension" from a vertex in the known set
+	 * to an undiscovered vertex. Implements {@code Comparable} to be used in a priority queue.
+	 */
+	private record Extension<V>(
+		V source,
+		V destination,
+		Integer totalCost
+	) implements Comparable<Extension<V>> {
+		@Override
+		public int compareTo(Extension<V> that) {
+			return this.totalCost.compareTo(that.totalCost);
+		}
 
-    static <V> Extension<V> of(V source, V destination, Integer totalCost) {
-      return new Extension<>(source, destination, totalCost);
-    }
-  }
+		static <V> Extension<V> of(V source, V destination, Integer totalCost) {
+			return new Extension<>(source, destination, totalCost);
+		}
+	}
 
-  /**
-   * Computes the costs of the shortest paths from a source vertex to all other vertices.
-   * <p>
-   * Note: This algorithm assumes all edge weights are non-negative.
-   *
-   * @param <V>           the type of the vertices.
-   * @param weightedGraph the weighted graph.
-   * @param source        the source vertex.
-   * @return a {@code Dictionary} mapping reachable vertices to their shortest path costs.
-   */
-  public static <V> Dictionary<V, Integer> dijkstra(
-      WeightedGraph<V, Integer> weightedGraph, V source) { throw new UnsupportedOperationException("Not implemented yet");  }
+	/**
+	 * Computes the costs of the shortest paths from a source vertex to all other vertices.
+	 * <p>
+	 * Note: This algorithm assumes all edge weights are non-negative.
+	 *
+	 * @param <V>           the type of the vertices.
+	 * @param weightedGraph the weighted graph.
+	 * @param source        the source vertex.
+	 * @return a {@code Dictionary} mapping reachable vertices to their shortest path costs.
+	 */
+	public static <V> Dictionary<V, Integer> dijkstra(
+		WeightedGraph<V, Integer> weightedGraph,
+		V source
+	) {
+		throw new UnsupportedOperationException("Not implemented yet");
+	}
 
-  /**
-   * A version of Extension that also carries the full path from the source.
-   */
-  private record PathExtension<V>(V source, V destination, Integer totalCost, List<V> path) implements Comparable<PathExtension<V>> {
-    @Override
-    public int compareTo(PathExtension<V> that) {
-      return this.totalCost.compareTo(that.totalCost);
-    }
+	/**
+	 * A version of Extension that also carries the full path from the source.
+	 */
+	private record PathExtension<V>(
+		V source,
+		V destination,
+		Integer totalCost,
+		List<V> path
+	) implements Comparable<PathExtension<V>> {
+		@Override
+		public int compareTo(PathExtension<V> that) {
+			return this.totalCost.compareTo(that.totalCost);
+		}
 
-    static <V> PathExtension<V> of(V source, V destination, Integer totalCost, List<V> path) {
-      return new PathExtension<>(source, destination, totalCost, path);
-    }
-  }
+		static <V> PathExtension<V> of(
+			V source,
+			V destination,
+			Integer totalCost,
+			List<V> path
+		) {
+			return new PathExtension<>(source, destination, totalCost, path);
+		}
+	}
 
-  /**
-   * Computes the shortest paths (costs and vertex sequences) from a source vertex to all other vertices.
-   *
-   * @param <V>           the type of the vertices.
-   * @param weightedGraph the weighted graph.
-   * @param source        the source vertex.
-   * @return a {@code Dictionary} mapping reachable vertices to a pair containing the
-   *         minimum cost and the list of vertices in the shortest path.
-   */
-  public static <V> Dictionary<V, Tuple2<Integer, List<V>>> dijkstraPaths(
-      WeightedGraph<V, Integer> weightedGraph, V source) { throw new UnsupportedOperationException("Not implemented yet"); }
+	/**
+	 * Computes the shortest paths (costs and vertex sequences) from a source vertex to all other vertices.
+	 *
+	 * @param <V>           the type of the vertices.
+	 * @param weightedGraph the weighted graph.
+	 * @param source        the source vertex.
+	 * @return a {@code Dictionary} mapping reachable vertices to a pair containing the
+	 *         minimum cost and the list of vertices in the shortest path.
+	 */
+	public static <V> Dictionary<V, Tuple2<Integer, List<V>>> dijkstraPaths(
+		WeightedGraph<V, Integer> weightedGraph,
+		V source
+	) {
+		throw new UnsupportedOperationException("Not implemented yet");
+	}
 }

@@ -23,40 +23,56 @@ import org.uma.ed.datastructures.list.List;
  * @author Pepe Gallardo, Data Structures, Grado en Informática. UMA.
  */
 public class ListDemo {
-  public static void main(String[] args) {
 
-    System.out.println("--- Demo 1: Building an ArrayList ---");
-    List<Integer> arrayList = ArrayList.empty();
-    arrayList.append(1);
-    arrayList.append(2);
-    arrayList.prepend(3);
-    arrayList.insert(1, 4);
-    System.out.println("ArrayList state: " + arrayList);
-    System.out.println();
+	public static void main(String[] args) {
+		System.out.println("--- Demo 1: Building an ArrayList ---");
+		List<Integer> arrayList = ArrayList.empty();
+		arrayList.append(1);
+		arrayList.append(2);
+		arrayList.prepend(3);
+		arrayList.insert(1, 4);
+		System.out.println("ArrayList state: " + arrayList);
+		System.out.println();
 
+		System.out.println(
+			"--- Demo 2: Building a LinkedList with the same operations ---"
+		);
+		List<Integer> linkedList = LinkedList.empty();
+		linkedList.append(1);
+		linkedList.append(2);
+		linkedList.prepend(3);
+		linkedList.insert(1, 4);
+		System.out.println("LinkedList state: " + linkedList);
+		System.out.println();
 
-    System.out.println("--- Demo 2: Building a LinkedList with the same operations ---");
-    List<Integer> linkedList = LinkedList.empty();
-    linkedList.append(1);
-    linkedList.append(2);
-    linkedList.prepend(3);
-    linkedList.insert(1, 4);
-    System.out.println("LinkedList state: " + linkedList);
-    System.out.println();
+		System.out.println(
+			"--- Demo 3: Creating a list with a factory method ---"
+		);
+		List<Integer> listFromFactory = LinkedList.of(3, 4, 1, 2);
+		System.out.println("List from `of(3, 4, 1, 2)`: " + listFromFactory);
+		System.out.println();
 
-
-    System.out.println("--- Demo 3: Creating a list with a factory method ---");
-    List<Integer> listFromFactory = LinkedList.of(3, 4, 1, 2);
-    System.out.println("List from `of(3, 4, 1, 2)`: " + listFromFactory);
-    System.out.println();
-
-
-    System.out.println("--- Equality Checks: Comparing lists with different implementations ---");
-    System.out.println("Although their internal structures are different (array vs nodes),");
-    System.out.println("the lists are considered equal because their content and order are identical.");
-    System.out.println();
-    System.out.printf("Is arrayList equal to linkedList? -> %b%n", arrayList.equals(linkedList));
-    System.out.printf("Is arrayList equal to listFromFactory? -> %b%n", arrayList.equals(listFromFactory));
-    System.out.printf("Is linkedList equal to listFromFactory? -> %b%n", linkedList.equals(listFromFactory));
-  }
+		System.out.println(
+			"--- Equality Checks: Comparing lists with different implementations ---"
+		);
+		System.out.println(
+			"Although their internal structures are different (array vs nodes),"
+		);
+		System.out.println(
+			"the lists are considered equal because their content and order are identical."
+		);
+		System.out.println();
+		System.out.printf(
+			"Is arrayList equal to linkedList? -> %b%n",
+			arrayList.equals(linkedList)
+		);
+		System.out.printf(
+			"Is arrayList equal to listFromFactory? -> %b%n",
+			arrayList.equals(listFromFactory)
+		);
+		System.out.printf(
+			"Is linkedList equal to listFromFactory? -> %b%n",
+			linkedList.equals(listFromFactory)
+		);
+	}
 }

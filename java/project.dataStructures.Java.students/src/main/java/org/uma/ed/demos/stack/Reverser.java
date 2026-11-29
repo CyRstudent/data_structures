@@ -15,28 +15,28 @@ import org.uma.ed.datastructures.stack.Stack;
  */
 public class Reverser {
 
-  public static void main(String[] args) {
-    String message = "hello world!";
-    System.out.println("Original message: " + message);
+	public static void main(String[] args) {
+		String message = "hello world!";
+		System.out.println("Original message: " + message);
 
-    // Use a Stack to store the characters of the message.
-    Stack<Character> stack = ArrayStack.empty();
+		// Use a Stack to store the characters of the message.
+		Stack<Character> stack = ArrayStack.empty();
 
-    // 1. Push all characters from the string onto the stack.
-    System.out.println("Pushing characters onto the stack...");
-    for (int i = 0; i < message.length(); i++) {
-      stack.push(message.charAt(i));
-    }
+		// 1. Push all characters from the string onto the stack.
+		System.out.println("Pushing characters onto the stack...");
+		for (int i = 0; i < message.length(); i++) {
+			stack.push(message.charAt(i));
+		}
 
-    System.out.println("Current stack state: " + stack);
-    System.out.println();
+		System.out.println("Current stack state: " + stack);
+		System.out.println();
 
-    // 2. Pop characters from the stack to build the reversed message.
-    System.out.print("Reversed message: ");
-    while (!stack.isEmpty()) {
-      System.out.print(stack.top());
-      stack.pop();
-    }
-    System.out.println(); // For a final newline.
-  }
+		// 2. Pop characters from the stack to build the reversed message.
+		System.out.print("Reversed message: ");
+		while (!stack.isEmpty()) {
+			System.out.print(stack.top());
+			stack.pop();
+		}
+		System.out.println(); // For a final newline.
+	}
 }

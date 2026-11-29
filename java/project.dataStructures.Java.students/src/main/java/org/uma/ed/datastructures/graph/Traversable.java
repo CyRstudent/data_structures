@@ -17,19 +17,18 @@ import org.uma.ed.datastructures.set.Set;
  * @author Pepe Gallardo, Data Structures, Grado en Informática. UMA.
  */
 public interface Traversable<T> {
-
-  /**
-   * Returns a set of all direct successors for a given element in the structure.
-   * <p>
-   * The meaning of "successor" depends on the specific data structure:
-   * <ul>
-   *     <li>For an undirected {@link Graph}, successors are the adjacent vertices (neighbors).</li>
-   *     <li>For a directed {@link DiGraph}, successors are the vertices reachable via an outgoing edge.</li>
-   * </ul>
-   *
-   * @param element the element for which to find the successors.
-   * @return a {@code Set} containing all successor elements.
-   * @throws GraphException if the specified element does not exist in the structure.
-   */
-  Set<T> successors(T element);
+	/**
+	 * Returns a set of all direct successors for a given element in the structure.
+	 * <p>
+	 * The meaning of "successor" depends on the specific data structure:
+	 * <ul>
+	 *     <li>For an undirected {@link Graph}, successors are the adjacent vertices (neighbors).</li>
+	 *     <li>For a directed {@link DiGraph}, successors are the vertices reachable via an outgoing edge.</li>
+	 * </ul>
+	 *
+	 * @param element the element for which to find the successors.
+	 * @return a {@code Set} containing all successor elements.
+	 * @throws GraphException if the specified element does not exist in the structure.
+	 */
+	Set<T> successors(T element);
 }

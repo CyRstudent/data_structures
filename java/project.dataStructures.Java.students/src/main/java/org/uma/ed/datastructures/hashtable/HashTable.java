@@ -22,66 +22,65 @@ import java.util.function.Predicate;
  * @author Pepe Gallardo, Data Structures, Grado en Informática. UMA.
  */
 public interface HashTable<K> extends Iterable<K> {
+	/**
+	 * Checks if this hash table is empty.
+	 * <p> Time complexity: O(1)
+	 *
+	 * @return {@code true} if this hash table contains no keys, {@code false} otherwise.
+	 */
+	boolean isEmpty();
 
-  /**
-   * Checks if this hash table is empty.
-   * <p> Time complexity: O(1)
-   *
-   * @return {@code true} if this hash table contains no keys, {@code false} otherwise.
-   */
-  boolean isEmpty();
+	/**
+	 * Returns the number of keys in this hash table.
+	 * <p> Time complexity: O(1)
+	 *
+	 * @return the number of keys in the hash table.
+	 */
+	int size();
 
-  /**
-   * Returns the number of keys in this hash table.
-   * <p> Time complexity: O(1)
-   *
-   * @return the number of keys in the hash table.
-   */
-  int size();
+	/**
+	 * Inserts the specified key into the hash table.
+	 * <p>
+	 * If the hash table already contains a key that is equal to the new key,
+	 * the existing key is replaced by the new one.
+	 * <p> Time complexity: Near O(1) on average, O(n) in the worst case.
+	 *
+	 * @param key the key to be inserted.
+	 */
+	void insert(K key);
 
-  /**
-   * Inserts the specified key into the hash table.
-   * <p>
-   * If the hash table already contains a key that is equal to the new key,
-   * the existing key is replaced by the new one.
-   * <p> Time complexity: Near O(1) on average, O(n) in the worst case.
-   *
-   * @param key the key to be inserted.
-   */
-  void insert(K key);
+	/**
+	 * Searches for a given key in the hash table.
+	 *
+	 * @param key the key to search for.
+	 * @return the key found in the table that is equal to the search key;
+	 *         returns {@code null} if no such key is found.
+	 * <p> Time complexity: Near O(1) on average, O(n) in the worst case.
+	 */
+	K search(K key);
 
-  /**
-   * Searches for a given key in the hash table.
-   *
-   * @param key the key to search for.
-   * @return the key found in the table that is equal to the search key;
-   *         returns {@code null} if no such key is found.
-   * <p> Time complexity: Near O(1) on average, O(n) in the worst case.
-   */
-  K search(K key);
+	/**
+	 * Returns {@code true} if this hash table contains the specified key.
+	 * <p> Time complexity: Near O(1) on average, O(n) in the worst case.
+	 *
+	 * @param key the key whose presence in this table is to be tested.
+	 * @return {@code true} if this table contains the specified key.
+	 */
+	boolean contains(K key);
 
-  /**
-   * Returns {@code true} if this hash table contains the specified key.
-   * <p> Time complexity: Near O(1) on average, O(n) in the worst case.
-   *
-   * @param key the key whose presence in this table is to be tested.
-   * @return {@code true} if this table contains the specified key.
-   */
-  boolean contains(K key);
+	/**
+	 * Removes the specified key from this hash table if it is present.
+	 * <p>
+	 * If the key is not found, the hash table remains unchanged.
+	 * <p> Time complexity: Near O(1) on average, O(n) in the worst case.
+	 *
+	 * @param key the key to be removed.
+	 */
+	void delete(K key);
 
-  /**
-   * Removes the specified key from this hash table if it is present.
-   * <p>
-   * If the key is not found, the hash table remains unchanged.
-   * <p> Time complexity: Near O(1) on average, O(n) in the worst case.
-   *
-   * @param key the key to be removed.
-   */
-  void delete(K key);
-
-  /**
-   * Removes all keys from this hash table, leaving it empty.
-   * <p> Time complexity: O(n), where n is the capacity of the hash table.
-   */
-  void clear();
+	/**
+	 * Removes all keys from this hash table, leaving it empty.
+	 * <p> Time complexity: O(n), where n is the capacity of the hash table.
+	 */
+	void clear();
 }

@@ -20,57 +20,56 @@ import java.util.Comparator;
  * @author Pepe Gallardo, Data Structures, Grado en Informática. UMA.
  */
 public interface Heap<T> {
+	/**
+	 * Returns the comparator used to order the elements in this heap.
+	 * <p>
+	 * If this heap uses the natural ordering of its elements, this method returns
+	 * a comparator that reflects that ordering.
+	 *
+	 * @return the comparator used to order the elements in this heap.
+	 */
+	Comparator<T> comparator();
 
-  /**
-   * Returns the comparator used to order the elements in this heap.
-   * <p>
-   * If this heap uses the natural ordering of its elements, this method returns
-   * a comparator that reflects that ordering.
-   *
-   * @return the comparator used to order the elements in this heap.
-   */
-  Comparator<T> comparator();
+	/**
+	 * Checks if this heap is empty.
+	 *
+	 * @return {@code true} if this heap contains no elements, {@code false} otherwise.
+	 */
+	boolean isEmpty();
 
-  /**
-   * Checks if this heap is empty.
-   *
-   * @return {@code true} if this heap contains no elements, {@code false} otherwise.
-   */
-  boolean isEmpty();
+	/**
+	 * Returns the number of elements in this heap.
+	 *
+	 * @return the total number of elements in the heap.
+	 */
+	int size();
 
-  /**
-   * Returns the number of elements in this heap.
-   *
-   * @return the total number of elements in the heap.
-   */
-  int size();
+	/**
+	 * Removes all of the elements from this heap, leaving it empty.
+	 */
+	void clear();
 
-  /**
-   * Removes all of the elements from this heap, leaving it empty.
-   */
-  void clear();
+	/**
+	 * Inserts the specified element into this heap, maintaining the heap property.
+	 *
+	 * @param element the element to be inserted.
+	 */
+	void insert(T element);
 
-  /**
-   * Inserts the specified element into this heap, maintaining the heap property.
-   *
-   * @param element the element to be inserted.
-   */
-  void insert(T element);
+	/**
+	 * Retrieves, but does not remove, the element with the highest priority
+	 * (i.e., the minimum element according to this heap's comparator) from this heap.
+	 *
+	 * @return the minimum element in the heap according to this heap's comparator.
+	 * @throws EmptyHeapException if the heap is empty.
+	 */
+	T minimum();
 
-  /**
-   * Retrieves, but does not remove, the element with the highest priority
-   * (i.e., the minimum element according to this heap's comparator) from this heap.
-   *
-   * @return the minimum element in the heap according to this heap's comparator.
-   * @throws EmptyHeapException if the heap is empty.
-   */
-  T minimum();
-
-  /**
-   * Removes the element with the highest priority (i.e., the minimum element)
-   * from this heap, maintaining the heap property.
-   *
-   * @throws EmptyHeapException if the heap is empty.
-   */
-  void deleteMinimum();
+	/**
+	 * Removes the element with the highest priority (i.e., the minimum element)
+	 * from this heap, maintaining the heap property.
+	 *
+	 * @throws EmptyHeapException if the heap is empty.
+	 */
+	void deleteMinimum();
 }

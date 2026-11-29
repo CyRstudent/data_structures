@@ -24,72 +24,73 @@ import java.util.StringJoiner;
  * @author Pepe Gallardo, Data Structures, Grado en Informática. UMA.
  */
 public record WeightedEdge<V, W>(V vertex1, V vertex2, W weight) {
+	/**
+	 * Factory method to create a new {@code WeightedEdge} instance.
+	 *
+	 * @param <V>     the type of the vertices.
+	 * @param <W>     the type of the weight.
+	 * @param vertex1 one vertex of the edge.
+	 * @param vertex2 the other vertex of the edge.
+	 * @param weight  the weight of the edge.
+	 * @return a new {@code WeightedEdge} connecting the two vertices with the given weight.
+	 */
+	public static <V, W> WeightedEdge<V, W> of(V vertex1, V vertex2, W weight) {
+		return new WeightedEdge<>(vertex1, vertex2, weight);
+	}
 
-  /**
-   * Factory method to create a new {@code WeightedEdge} instance.
-   *
-   * @param <V>     the type of the vertices.
-   * @param <W>     the type of the weight.
-   * @param vertex1 one vertex of the edge.
-   * @param vertex2 the other vertex of the edge.
-   * @param weight  the weight of the edge.
-   * @return a new {@code WeightedEdge} connecting the two vertices with the given weight.
-   */
-  public static <V, W> WeightedEdge<V, W> of(V vertex1, V vertex2, W weight) {
-    return new WeightedEdge<>(vertex1, vertex2, weight);
-  }
+	/**
+	 * Compares this weighted edge to the specified object for equality.
+	 * <p>
+	 * Returns {@code true} if the object is also a {@code WeightedEdge}, the two edges
+	 * connect the same pair of vertices (regardless of order), and they have the
+	 * same weight.
+	 *
+	 * @param obj the object to compare this {@code WeightedEdge} against.
+	 * @return {@code true} if the given object is an equivalent weighted edge, {@code false} otherwise.
+	 */
+	@Override
+	public boolean equals(Object obj) {
+		return (
+			this == obj ||
+			(obj instanceof WeightedEdge<?, ?> weightedEdge &&
+				((Objects.equals(vertex1, weightedEdge.vertex1) &&
+					Objects.equals(vertex2, weightedEdge.vertex2)) ||
+					(Objects.equals(vertex1, weightedEdge.vertex2) &&
+						Objects.equals(vertex2, weightedEdge.vertex1))) &&
+				Objects.equals(weight, weightedEdge.weight))
+		);
+	}
 
-  /**
-   * Compares this weighted edge to the specified object for equality.
-   * <p>
-   * Returns {@code true} if the object is also a {@code WeightedEdge}, the two edges
-   * connect the same pair of vertices (regardless of order), and they have the
-   * same weight.
-   *
-   * @param obj the object to compare this {@code WeightedEdge} against.
-   * @return {@code true} if the given object is an equivalent weighted edge, {@code false} otherwise.
-   */
-  @Override
-  public boolean equals(Object obj) {
-    return this == obj ||
-        (obj instanceof WeightedEdge<?, ?> weightedEdge &&
-            ((Objects.equals(vertex1, weightedEdge.vertex1) && Objects.equals(vertex2, weightedEdge.vertex2)) ||
-                (Objects.equals(vertex1, weightedEdge.vertex2) && Objects.equals(vertex2, weightedEdge.vertex1))
-            ) &&
-            Objects.equals(weight, weightedEdge.weight)
-        );
-  }
+	/**
+	 * Returns a hash code value for this weighted edge.
+	 * <p>
+	 * The hash code is computed based on the hash codes of the two vertices and the weight.
+	 * The vertex part of the hash is order-independent (by summing their hash codes),
+	 * ensuring that {@code WeightedEdge(u, v, w).hashCode() == WeightedEdge(v, u, w).hashCode()}.
+	 *
+	 * @return a hash code value for this weighted edge.
+	 */
+	@Override
+	public int hashCode() {
+		int hash = 1;
+		hash =
+			31 * hash + (Objects.hashCode(vertex1) + Objects.hashCode(vertex2));
+		hash = 31 * hash + Objects.hashCode(weight);
+		return hash;
+	}
 
-  /**
-   * Returns a hash code value for this weighted edge.
-   * <p>
-   * The hash code is computed based on the hash codes of the two vertices and the weight.
-   * The vertex part of the hash is order-independent (by summing their hash codes),
-   * ensuring that {@code WeightedEdge(u, v, w).hashCode() == WeightedEdge(v, u, w).hashCode()}.
-   *
-   * @return a hash code value for this weighted edge.
-   */
-  @Override
-  public int hashCode() {
-    int hash = 1;
-    hash = 31 * hash + (Objects.hashCode(vertex1) + Objects.hashCode(vertex2));
-    hash = 31 * hash + Objects.hashCode(weight);
-    return hash;
-  }
-
-  /**
-   * Returns a string representation of the weighted edge.
-   *
-   * @return a string in the format {@code "WeightedEdge(vertex1, vertex2, weight)"}.
-   */
-  @Override
-  public String toString() {
-    String className = getClass().getSimpleName();
-    StringJoiner sj = new StringJoiner(", ", className + "(", ")");
-    sj.add(String.valueOf(vertex1));
-    sj.add(String.valueOf(vertex2));
-    sj.add(String.valueOf(weight));
-    return sj.toString();
-  }
+	/**
+	 * Returns a string representation of the weighted edge.
+	 *
+	 * @return a string in the format {@code "WeightedEdge(vertex1, vertex2, weight)"}.
+	 */
+	@Override
+	public String toString() {
+		String className = getClass().getSimpleName();
+		StringJoiner sj = new StringJoiner(", ", className + "(", ")");
+		sj.add(String.valueOf(vertex1));
+		sj.add(String.valueOf(vertex2));
+		sj.add(String.valueOf(weight));
+		return sj.toString();
+	}
 }
-

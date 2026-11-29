@@ -18,30 +18,29 @@ import java.util.NoSuchElementException;
  * @author Pepe Gallardo, Data Structures, Grado en Informática. UMA.
  */
 public interface SortedSet<T> extends Set<T> {
+	/**
+	 * Returns the comparator used to order the elements in this set.
+	 * <p>
+	 * If this set uses the natural ordering of its elements, this method returns
+	 * a comparator that reflects that ordering (e.g., {@code Comparator.naturalOrder()}).
+	 *
+	 * @return the comparator used to order the elements in this set.
+	 */
+	Comparator<T> comparator();
 
-  /**
-   * Returns the comparator used to order the elements in this set.
-   * <p>
-   * If this set uses the natural ordering of its elements, this method returns
-   * a comparator that reflects that ordering (e.g., {@code Comparator.naturalOrder()}).
-   *
-   * @return the comparator used to order the elements in this set.
-   */
-  Comparator<T> comparator();
+	/**
+	 * Returns the first (lowest) element currently in this set.
+	 *
+	 * @return the first (lowest) element in this set.
+	 * @throws NoSuchElementException if this set is empty.
+	 */
+	T minimum();
 
-  /**
-   * Returns the first (lowest) element currently in this set.
-   *
-   * @return the first (lowest) element in this set.
-   * @throws NoSuchElementException if this set is empty.
-   */
-  T minimum();
-
-  /**
-   * Returns the last (highest) element currently in this set.
-   *
-   * @return the last (highest) element in this set.
-   * @throws NoSuchElementException if this set is empty.
-   */
-  T maximum();
+	/**
+	 * Returns the last (highest) element currently in this set.
+	 *
+	 * @return the last (highest) element in this set.
+	 * @throws NoSuchElementException if this set is empty.
+	 */
+	T maximum();
 }

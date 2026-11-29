@@ -20,30 +20,29 @@ import java.util.NoSuchElementException;
  * @author Pepe Gallardo, Data Structures, Grado en Informática. UMA.
  */
 public interface SortedDictionary<K, V> extends Dictionary<K, V> {
+	/**
+	 * Returns the comparator used to order the keys in this sorted dictionary.
+	 * <p>
+	 * If this dictionary uses the natural ordering of its keys, this method returns
+	 * a comparator that reflects that ordering (e.g., {@code Comparator.naturalOrder()}).
+	 *
+	 * @return the comparator used to order the keys.
+	 */
+	Comparator<K> comparator();
 
-  /**
-   * Returns the comparator used to order the keys in this sorted dictionary.
-   * <p>
-   * If this dictionary uses the natural ordering of its keys, this method returns
-   * a comparator that reflects that ordering (e.g., {@code Comparator.naturalOrder()}).
-   *
-   * @return the comparator used to order the keys.
-   */
-  Comparator<K> comparator();
+	/**
+	 * Returns the entry corresponding to the first (lowest) key in this sorted dictionary.
+	 *
+	 * @return the entry with the minimum key.
+	 * @throws NoSuchElementException if the dictionary is empty.
+	 */
+	Entry<K, V> minimum();
 
-  /**
-   * Returns the entry corresponding to the first (lowest) key in this sorted dictionary.
-   *
-   * @return the entry with the minimum key.
-   * @throws NoSuchElementException if the dictionary is empty.
-   */
-  Entry<K, V> minimum();
-
-  /**
-   * Returns the entry corresponding to the last (highest) key in this sorted dictionary.
-   *
-   * @return the entry with the maximum key.
-   * @throws NoSuchElementException if the dictionary is empty.
-   */
-  Entry<K, V> maximum();
+	/**
+	 * Returns the entry corresponding to the last (highest) key in this sorted dictionary.
+	 *
+	 * @return the entry with the maximum key.
+	 * @throws NoSuchElementException if the dictionary is empty.
+	 */
+	Entry<K, V> maximum();
 }

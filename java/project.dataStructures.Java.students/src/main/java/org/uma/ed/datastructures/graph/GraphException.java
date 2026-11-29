@@ -15,27 +15,27 @@ import java.io.Serial;
  */
 public class GraphException extends RuntimeException {
 
-  /**
-   * Serial version UID for serialization.
-   */
-  @Serial
-  private static final long serialVersionUID = -7807923404308749451L;
+	/**
+	 * Serial version UID for serialization.
+	 */
+	@Serial
+	private static final long serialVersionUID = -7807923404308749451L;
 
-  /**
-   * Constructs a new {@code GraphException} with no detail message.
-   */
-  public GraphException() {
-    super();
-  }
+	/**
+	 * Constructs a new {@code GraphException} with no detail message.
+	 */
+	public GraphException() {
+		super();
+	}
 
-  /**
-   * Constructs a new {@code GraphException} with the specified detail message.
-   * <p>
-   * A detail message is a String that describes this particular exception.
-   *
-   * @param msg the detail message.
-   */
-  public GraphException(String msg) {
-    super(msg);
-  }
+	/**
+	 * Constructs a new {@code GraphException} with the specified detail message.
+	 * <p>
+	 * A detail message is a String that describes this particular exception.
+	 *
+	 * @param msg the detail message.
+	 */
+	public GraphException(String msg) {
+		super(msg);
+	}
 }

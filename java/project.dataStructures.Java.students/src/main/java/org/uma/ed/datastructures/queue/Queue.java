@@ -12,45 +12,44 @@ package org.uma.ed.datastructures.queue;
  * @author Pepe Gallardo, Data Structures, Grado en Informática. UMA.
  */
 public interface Queue<T> {
+	/**
+	 * Checks if this queue is empty.
+	 *
+	 * @return {@code true} if this queue contains no elements, {@code false} otherwise.
+	 */
+	boolean isEmpty();
 
-  /**
-   * Checks if this queue is empty.
-   *
-   * @return {@code true} if this queue contains no elements, {@code false} otherwise.
-   */
-  boolean isEmpty();
+	/**
+	 * Returns the number of elements in this queue.
+	 *
+	 * @return the total number of elements in the queue.
+	 */
+	int size();
 
-  /**
-   * Returns the number of elements in this queue.
-   *
-   * @return the total number of elements in the queue.
-   */
-  int size();
+	/**
+	 * Inserts an element at the rear of this queue.
+	 *
+	 * @param element the element to be added to the queue.
+	 */
+	void enqueue(T element);
 
-  /**
-   * Inserts an element at the rear of this queue.
-   *
-   * @param element the element to be added to the queue.
-   */
-  void enqueue(T element);
+	/**
+	 * Retrieves, but does not remove, the element at the front of this queue.
+	 *
+	 * @return the element at the front of the queue.
+	 * @throws EmptyQueueException if the queue is empty.
+	 */
+	T first();
 
-  /**
-   * Retrieves, but does not remove, the element at the front of this queue.
-   *
-   * @return the element at the front of the queue.
-   * @throws EmptyQueueException if the queue is empty.
-   */
-  T first();
+	/**
+	 * Removes the element at the front of this queue.
+	 *
+	 * @throws EmptyQueueException if the queue is empty.
+	 */
+	void dequeue();
 
-  /**
-   * Removes the element at the front of this queue.
-   *
-   * @throws EmptyQueueException if the queue is empty.
-   */
-  void dequeue();
-
-  /**
-   * Removes all of the elements from this queue, leaving it empty.
-   */
-  void clear();
+	/**
+	 * Removes all of the elements from this queue, leaving it empty.
+	 */
+	void clear();
 }

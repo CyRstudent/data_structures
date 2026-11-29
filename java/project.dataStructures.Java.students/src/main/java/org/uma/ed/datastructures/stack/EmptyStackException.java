@@ -12,27 +12,27 @@ import java.io.Serial;
  */
 public class EmptyStackException extends RuntimeException {
 
-  /**
-   * Serial version UID for serialization.
-   */
-  @Serial
-  private static final long serialVersionUID = 6302850509118881244L;
+	/**
+	 * Serial version UID for serialization.
+	 */
+	@Serial
+	private static final long serialVersionUID = 6302850509118881244L;
 
-  /**
-   * Constructs a new {@code EmptyStackException} with no detail message.
-   */
-  public EmptyStackException() {
-    super();
-  }
+	/**
+	 * Constructs a new {@code EmptyStackException} with no detail message.
+	 */
+	public EmptyStackException() {
+		super();
+	}
 
-  /**
-   * Constructs a new {@code EmptyStackException} with the specified detail message.
-   * <p>
-   * A detail message is a String that describes this particular exception.
-   *
-   * @param msg the detail message.
-   */
-  public EmptyStackException(String msg) {
-    super(msg);
-  }
+	/**
+	 * Constructs a new {@code EmptyStackException} with the specified detail message.
+	 * <p>
+	 * A detail message is a String that describes this particular exception.
+	 *
+	 * @param msg the detail message.
+	 */
+	public EmptyStackException(String msg) {
+		super(msg);
+	}
 }

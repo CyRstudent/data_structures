@@ -23,69 +23,71 @@ import org.uma.ed.datastructures.utils.toString.ToString;
  */
 public abstract class AbstractPriorityQueue<T> {
 
-  /**
-   * This abstract method must be implemented by concrete subclasses to provide
-   * an iterable over the elements in the priority queue.
-   * <p>
-   * The iterator returned by this iterable is expected to traverse the elements
-   * in priority order (from the element with the highest priority to the one with
-   * the lowest). This order is essential for {@code equals}, {@code hashCode}, and
-   * {@code toString} to function correctly and consistently.
-   *
-   * @return an {@code Iterable} that yields elements in priority order.
-   */
-  protected abstract Iterable<T> elements();
+	/**
+	 * This abstract method must be implemented by concrete subclasses to provide
+	 * an iterable over the elements in the priority queue.
+	 * <p>
+	 * The iterator returned by this iterable is expected to traverse the elements
+	 * in priority order (from the element with the highest priority to the one with
+	 * the lowest). This order is essential for {@code equals}, {@code hashCode}, and
+	 * {@code toString} to function correctly and consistently.
+	 *
+	 * @return an {@code Iterable} that yields elements in priority order.
+	 */
+	protected abstract Iterable<T> elements();
 
-  /**
-   * This abstract method must be implemented by concrete subclasses to provide
-   * the number of elements in the priority queue.
-   *
-   * @return the number of elements in the priority queue.
-   */
-  public abstract int size();
+	/**
+	 * This abstract method must be implemented by concrete subclasses to provide
+	 * the number of elements in the priority queue.
+	 *
+	 * @return the number of elements in the priority queue.
+	 */
+	public abstract int size();
 
-  /**
-   * Compares this priority queue with the specified object for equality.
-   * <p>
-   * Returns {@code true} if and only if the specified object is also a priority queue,
-   * both have the same size, and their iterators (which must yield elements in
-   * priority order) produce the same sequence of elements.
-   *
-   * @param obj the object to be compared for equality with this priority queue.
-   * @return {@code true} if the specified object is equal to this priority queue.
-   */
-  @Override
-  public boolean equals(Object obj) {
-    return this == obj ||
-        (obj instanceof AbstractPriorityQueue<?> otherQueue &&
-            this.size() == otherQueue.size() &&
-            Equals.orderDependent(this.elements(), otherQueue.elements()));
-  }
+	/**
+	 * Compares this priority queue with the specified object for equality.
+	 * <p>
+	 * Returns {@code true} if and only if the specified object is also a priority queue,
+	 * both have the same size, and their iterators (which must yield elements in
+	 * priority order) produce the same sequence of elements.
+	 *
+	 * @param obj the object to be compared for equality with this priority queue.
+	 * @return {@code true} if the specified object is equal to this priority queue.
+	 */
+	@Override
+	public boolean equals(Object obj) {
+		return (
+			this == obj ||
+			(obj instanceof AbstractPriorityQueue<?> otherQueue &&
+				this.size() == otherQueue.size() &&
+				Equals.orderDependent(this.elements(), otherQueue.elements()))
+		);
+	}
 
-  /**
-   * Returns the hash code value for this priority queue.
-   * <p>
-   * The hash code is calculated based on the sequence of elements yielded by the
-   * priority-ordered iterator. This ensures that two equal priority queues will
-   * have the same hash code.
-   *
-   * @return the hash code value for this priority queue.
-   */
-  @Override
-  public int hashCode() {
-    return HashCode.orderDependent(elements());
-  }
+	/**
+	 * Returns the hash code value for this priority queue.
+	 * <p>
+	 * The hash code is calculated based on the sequence of elements yielded by the
+	 * priority-ordered iterator. This ensures that two equal priority queues will
+	 * have the same hash code.
+	 *
+	 * @return the hash code value for this priority queue.
+	 */
+	@Override
+	public int hashCode() {
+		return HashCode.orderDependent(elements());
+	}
 
-  /**
-   * Returns a string representation of this priority queue.
-   * <p>
-   * The string consists of the class name, followed by the elements in priority
-   * order, enclosed in parentheses.
-   *
-   * @return a string representation of this priority queue.
-   */
-  @Override
-  public String toString() {
-    return ToString.toString(this, elements());
-  }
+	/**
+	 * Returns a string representation of this priority queue.
+	 * <p>
+	 * The string consists of the class name, followed by the elements in priority
+	 * order, enclosed in parentheses.
+	 *
+	 * @return a string representation of this priority queue.
+	 */
+	@Override
+	public String toString() {
+		return ToString.toString(this, elements());
+	}
 }

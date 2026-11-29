@@ -17,27 +17,27 @@ import java.io.Serial;
  */
 public class EmptySearchTreeException extends RuntimeException {
 
-  /**
-   * Serial version UID for serialization.
-   */
-  @Serial
-  private static final long serialVersionUID = 2682430661350355887L;
+	/**
+	 * Serial version UID for serialization.
+	 */
+	@Serial
+	private static final long serialVersionUID = 2682430661350355887L;
 
-  /**
-   * Constructs a new {@code EmptySearchTreeException} with no detail message.
-   */
-  public EmptySearchTreeException() {
-    super();
-  }
+	/**
+	 * Constructs a new {@code EmptySearchTreeException} with no detail message.
+	 */
+	public EmptySearchTreeException() {
+		super();
+	}
 
-  /**
-   * Constructs a new {@code EmptySearchTreeException} with the specified detail message.
-   * <p>
-   * A detail message is a String that describes this particular exception.
-   *
-   * @param msg the detail message.
-   */
-  public EmptySearchTreeException(String msg) {
-    super(msg);
-  }
+	/**
+	 * Constructs a new {@code EmptySearchTreeException} with the specified detail message.
+	 * <p>
+	 * A detail message is a String that describes this particular exception.
+	 *
+	 * @param msg the detail message.
+	 */
+	public EmptySearchTreeException(String msg) {
+		super(msg);
+	}
 }

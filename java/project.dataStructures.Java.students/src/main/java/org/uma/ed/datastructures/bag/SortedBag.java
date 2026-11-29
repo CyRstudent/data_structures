@@ -19,34 +19,33 @@ import java.util.NoSuchElementException;
  * @author Pepe Gallardo, Data Structures, Grado en Informática. UMA.
  */
 public interface SortedBag<T> extends Bag<T> {
+	/**
+	 * Returns the comparator used to order the elements in this bag.
+	 * <p>
+	 * If this bag uses the natural ordering of its elements, this method returns
+	 * a comparator that reflects that ordering.
+	 *
+	 * @return the comparator used to order the elements in this bag.
+	 */
+	Comparator<T> comparator();
 
-  /**
-   * Returns the comparator used to order the elements in this bag.
-   * <p>
-   * If this bag uses the natural ordering of its elements, this method returns
-   * a comparator that reflects that ordering.
-   *
-   * @return the comparator used to order the elements in this bag.
-   */
-  Comparator<T> comparator();
+	/**
+	 * Returns the first (lowest, according to the comparator) element currently in this bag.
+	 * <p>
+	 * If the minimum element has multiple occurrences, this method returns one of them.
+	 *
+	 * @return the first (lowest) element in this bag.
+	 * @throws NoSuchElementException if this bag is empty.
+	 */
+	T minimum();
 
-  /**
-   * Returns the first (lowest, according to the comparator) element currently in this bag.
-   * <p>
-   * If the minimum element has multiple occurrences, this method returns one of them.
-   *
-   * @return the first (lowest) element in this bag.
-   * @throws NoSuchElementException if this bag is empty.
-   */
-  T minimum();
-
-  /**
-   * Returns the last (highest, according to the comparator) element currently in this bag.
-   * <p>
-   * If the maximum element has multiple occurrences, this method returns one of them.
-   *
-   * @return the last (highest) element in this bag.
-   * @throws NoSuchElementException if this bag is empty.
-   */
-  T maximum();
+	/**
+	 * Returns the last (highest, according to the comparator) element currently in this bag.
+	 * <p>
+	 * If the maximum element has multiple occurrences, this method returns one of them.
+	 *
+	 * @return the last (highest) element in this bag.
+	 * @throws NoSuchElementException if this bag is empty.
+	 */
+	T maximum();
 }

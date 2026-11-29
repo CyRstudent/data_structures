@@ -12,45 +12,44 @@ package org.uma.ed.datastructures.stack;
  * @author Pepe Gallardo, Data Structures, Grado en Informática. UMA.
  */
 public interface Stack<T> {
+	/**
+	 * Checks if this stack is empty.
+	 *
+	 * @return {@code true} if this stack contains no elements, {@code false} otherwise.
+	 */
+	boolean isEmpty();
 
-  /**
-   * Checks if this stack is empty.
-   *
-   * @return {@code true} if this stack contains no elements, {@code false} otherwise.
-   */
-  boolean isEmpty();
+	/**
+	 * Returns the number of elements in this stack.
+	 *
+	 * @return the total number of elements in the stack.
+	 */
+	int size();
 
-  /**
-   * Returns the number of elements in this stack.
-   *
-   * @return the total number of elements in the stack.
-   */
-  int size();
+	/**
+	 * Pushes an element onto the top of this stack.
+	 *
+	 * @param element the element to be pushed onto the stack.
+	 */
+	void push(T element);
 
-  /**
-   * Pushes an element onto the top of this stack.
-   *
-   * @param element the element to be pushed onto the stack.
-   */
-  void push(T element);
+	/**
+	 * Retrieves, but does not remove, the element at the top of this stack.
+	 *
+	 * @return the element at the top of the stack.
+	 * @throws EmptyStackException if the stack is empty.
+	 */
+	T top();
 
-  /**
-   * Retrieves, but does not remove, the element at the top of this stack.
-   *
-   * @return the element at the top of the stack.
-   * @throws EmptyStackException if the stack is empty.
-   */
-  T top();
+	/**
+	 * Removes the element at the top of this stack.
+	 *
+	 * @throws EmptyStackException if the stack is empty.
+	 */
+	void pop();
 
-  /**
-   * Removes the element at the top of this stack.
-   *
-   * @throws EmptyStackException if the stack is empty.
-   */
-  void pop();
-
-  /**
-   * Removes all of the elements from this stack, leaving it empty.
-   */
-  void clear();
+	/**
+	 * Removes all of the elements from this stack, leaving it empty.
+	 */
+	void clear();
 }

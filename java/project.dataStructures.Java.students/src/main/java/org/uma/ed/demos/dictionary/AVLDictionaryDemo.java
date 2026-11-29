@@ -20,45 +20,52 @@ import org.uma.ed.datastructures.dictionary.SortedDictionary;
  */
 public class AVLDictionaryDemo {
 
-  public static void main(String[] args) {
+	public static void main(String[] args) {
+		System.out.println("--- Demo: Basic operations with AVLDictionary ---");
 
-    System.out.println("--- Demo: Basic operations with AVLDictionary ---");
+		// Create a sorted dictionary using the `of` factory method.
+		// The entries will be automatically sorted by key (String's natural order).
+		SortedDictionary<String, Integer> dictionary = AVLDictionary.of(
+			Entry.of("five", 5),
+			Entry.of("three", 3),
+			Entry.of("two", 2),
+			Entry.of("one", 1),
+			Entry.of("zero", 0),
+			Entry.of("four", 4)
+		);
 
-    // Create a sorted dictionary using the `of` factory method.
-    // The entries will be automatically sorted by key (String's natural order).
-    SortedDictionary<String, Integer> dictionary = AVLDictionary.of(
-        Entry.of("five", 5),
-        Entry.of("three", 3),
-        Entry.of("two", 2),
-        Entry.of("one", 1),
-        Entry.of("zero", 0),
-        Entry.of("four", 4)
-    );
+		System.out.println("Initial dictionary (sorted by key): " + dictionary);
+		System.out.println("Size: " + dictionary.size());
+		System.out.println();
 
-    System.out.println("Initial dictionary (sorted by key): " + dictionary);
-    System.out.println("Size: " + dictionary.size());
-    System.out.println();
+		System.out.println("--- Querying the dictionary ---");
+		System.out.println(
+			"Is key \"three\" defined? -> " + dictionary.isDefinedAt("three")
+		);
+		System.out.println(
+			"Is key \"six\" defined?   -> " + dictionary.isDefinedAt("six")
+		);
+		System.out.println(
+			"Value of key \"three\": " + dictionary.valueOf("three")
+		);
+		System.out.println();
 
-    System.out.println("--- Querying the dictionary ---");
-    System.out.println("Is key \"three\" defined? -> " + dictionary.isDefinedAt("three"));
-    System.out.println("Is key \"six\" defined?   -> " + dictionary.isDefinedAt("six"));
-    System.out.println("Value of key \"three\": " + dictionary.valueOf("three"));
-    System.out.println();
+		System.out.println("--- Modifying the dictionary ---");
+		System.out.println("Deleting mapping for key \"three\"...");
+		dictionary.delete("three");
+		System.out.println("Dictionary after deletion: " + dictionary);
+		System.out.println();
 
-    System.out.println("--- Modifying the dictionary ---");
-    System.out.println("Deleting mapping for key \"three\"...");
-    dictionary.delete("three");
-    System.out.println("Dictionary after deletion: " + dictionary);
-    System.out.println();
+		System.out.println("--- Accessing ordered elements ---");
+		System.out.println("Minimum entry (by key): " + dictionary.minimum());
+		System.out.println("Maximum entry (by key): " + dictionary.maximum());
+		System.out.println();
 
-    System.out.println("--- Accessing ordered elements ---");
-    System.out.println("Minimum entry (by key): " + dictionary.minimum());
-    System.out.println("Maximum entry (by key): " + dictionary.maximum());
-    System.out.println();
-
-    System.out.println("--- Iterating through the dictionary entries (in key order) ---");
-    for (Entry<String, Integer> entry : dictionary) {
-      System.out.println("  -> " + entry);
-    }
-  }
+		System.out.println(
+			"--- Iterating through the dictionary entries (in key order) ---"
+		);
+		for (Entry<String, Integer> entry : dictionary) {
+			System.out.println("  -> " + entry);
+		}
+	}
 }

@@ -15,27 +15,27 @@ import java.io.Serial;
  */
 public class EmptyPriorityQueueException extends RuntimeException {
 
-  /**
-   * Serial version UID for serialization.
-   */
-  @Serial
-  private static final long serialVersionUID = 2551856243837331348L;
+	/**
+	 * Serial version UID for serialization.
+	 */
+	@Serial
+	private static final long serialVersionUID = 2551856243837331348L;
 
-  /**
-   * Constructs a new {@code EmptyPriorityQueueException} with no detail message.
-   */
-  public EmptyPriorityQueueException() {
-    super();
-  }
+	/**
+	 * Constructs a new {@code EmptyPriorityQueueException} with no detail message.
+	 */
+	public EmptyPriorityQueueException() {
+		super();
+	}
 
-  /**
-   * Constructs a new {@code EmptyPriorityQueueException} with the specified detail message.
-   * <p>
-   * A detail message is a String that describes this particular exception.
-   *
-   * @param msg the detail message.
-   */
-  public EmptyPriorityQueueException(String msg) {
-    super(msg);
-  }
+	/**
+	 * Constructs a new {@code EmptyPriorityQueueException} with the specified detail message.
+	 * <p>
+	 * A detail message is a String that describes this particular exception.
+	 *
+	 * @param msg the detail message.
+	 */
+	public EmptyPriorityQueueException(String msg) {
+		super(msg);
+	}
 }

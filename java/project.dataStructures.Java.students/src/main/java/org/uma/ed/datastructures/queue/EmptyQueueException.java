@@ -13,25 +13,25 @@ import java.io.Serial;
  */
 public class EmptyQueueException extends RuntimeException {
 
-  /**
-   * Serial version UID for serialization.
-   */
-  @Serial
-  private static final long serialVersionUID = -3362713207652643584L;
+	/**
+	 * Serial version UID for serialization.
+	 */
+	@Serial
+	private static final long serialVersionUID = -3362713207652643584L;
 
-  /**
-   * Constructs a new {@code EmptyQueueException} with no detail message.
-   */
-  public EmptyQueueException() {
-    super();
-  }
+	/**
+	 * Constructs a new {@code EmptyQueueException} with no detail message.
+	 */
+	public EmptyQueueException() {
+		super();
+	}
 
-  /**
-   * Constructs a new {@code EmptyQueueException} with the specified detail message.
-   *
-   * @param msg the detail message.
-   */
-  public EmptyQueueException(String msg) {
-    super(msg);
-  }
+	/**
+	 * Constructs a new {@code EmptyQueueException} with the specified detail message.
+	 *
+	 * @param msg the detail message.
+	 */
+	public EmptyQueueException(String msg) {
+		super(msg);
+	}
 }

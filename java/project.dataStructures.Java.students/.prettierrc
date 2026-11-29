@@ -4,5 +4,8 @@
 	"singleQuote": true,
 	"printWidth": 80,
 	"tabWidth": 4,
-	"useTabs": true
+	"useTabs": true,
+	"plugins": [
+		"/home/spacedev/.local/share/pnpm/store/v11/links/@/prettier-plugin-java/2.12.0/a97fe77eb2036ffe3f616b5f2fb87453fb321f02336edbbcbf3f32d84e216aaf/node_modules/prettier-plugin-java/dist/index.cjs"
+	]
 }

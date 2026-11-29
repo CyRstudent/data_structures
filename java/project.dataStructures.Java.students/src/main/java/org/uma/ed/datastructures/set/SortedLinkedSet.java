@@ -16,359 +16,417 @@ import java.util.NoSuchElementException;
  *
  * @author Pepe Gallardo, Data Structures, Grado en Informática. UMA.
  */
-public class SortedLinkedSet<T> extends AbstractSortedSet<T> implements SortedSet<T> {
+public class SortedLinkedSet<T>
+	extends AbstractSortedSet<T>
+	implements SortedSet<T>
+{
 
-  /**
-   * Internal class representing a node in the linked structure.
-   * @param <E> The type of the element stored in the node.
-   */
-  private static final class Node<E> {
-    E element;
-    Node<E> next;
+	/**
+	 * Internal class representing a node in the linked structure.
+	 * @param <E> The type of the element stored in the node.
+	 */
+	private static final class Node<E> {
 
-    Node(E element, Node<E> next) {
-      this.element = element;
-      this.next = next;
-    }
-  }
+		E element;
+		Node<E> next;
 
-  /*
-   * INVARIANT:
-   *  - The `size` field holds the number of elements in the set.
-   *  - The linked list starting at `first` contains the elements in ascending order
-   *    according to the `comparator`.
-   *  - The list contains no duplicate elements as per the `comparator`.
-   *  - If the set is empty, `first` is null.
-   */
+		Node(E element, Node<E> next) {
+			this.element = element;
+			this.next = next;
+		}
+	}
 
-  /**
-   * Comparator defining the order of elements in this set.
-   */
-  private final Comparator<T> comparator;
+	/*
+	 * INVARIANT:
+	 *  - The `size` field holds the number of elements in the set.
+	 *  - The linked list starting at `first` contains the elements in ascending order
+	 *    according to the `comparator`.
+	 *  - The list contains no duplicate elements as per the `comparator`.
+	 *  - If the set is empty, `first` is null.
+	 */
 
-  /**
-   * Reference to the first node in the linked list.
-   */
-  private Node<T> first;
+	/**
+	 * Comparator defining the order of elements in this set.
+	 */
+	private final Comparator<T> comparator;
 
-  /**
-   * The number of elements in this set.
-   */
-  private int size;
+	/**
+	 * Reference to the first node in the linked list.
+	 */
+	private Node<T> first;
 
-  /**
-   * Private constructor for internal use by the {@code SortedLinkedSetBuilder}.
-   */
-  private SortedLinkedSet(SortedLinkedSetBuilder<T> builder) {
-    this.first = builder.first;
-    this.size = builder.size;
-    this.comparator = builder.comparator;
-  }
+	/**
+	 * The number of elements in this set.
+	 */
+	private int size;
 
-  /**
-   * Constructs an empty {@code SortedLinkedSet} with a specified comparator.
-   * <p> Time complexity: O(1)
-   *
-   * @param comparator the comparator that will be used to order the set.
-   */
-  public SortedLinkedSet(Comparator<T> comparator) {
-    this.comparator = comparator;
-    this.first = null;
-    this.size = 0;
-  }
+	/**
+	 * Private constructor for internal use by the {@code SortedLinkedSetBuilder}.
+	 */
+	private SortedLinkedSet(SortedLinkedSetBuilder<T> builder) {
+		this.first = builder.first;
+		this.size = builder.size;
+		this.comparator = builder.comparator;
+	}
 
-  /**
-   * Creates an empty {@code SortedLinkedSet} with a specified comparator.
-   * <p> Time complexity: O(1)
-   *
-   * @param <T>        the type of elements.
-   * @param comparator the comparator to use for ordering.
-   * @return an empty {@code SortedLinkedSet}.
-   */
-  public static <T> SortedLinkedSet<T> empty(Comparator<T> comparator) {
-    return new SortedLinkedSet<>(comparator);
-  }
+	/**
+	 * Constructs an empty {@code SortedLinkedSet} with a specified comparator.
+	 * <p> Time complexity: O(1)
+	 *
+	 * @param comparator the comparator that will be used to order the set.
+	 */
+	public SortedLinkedSet(Comparator<T> comparator) {
+		this.comparator = comparator;
+		this.first = null;
+		this.size = 0;
+	}
 
-  /**
-   * Creates an empty {@code SortedLinkedSet} with natural ordering.
-   * <p> Time complexity: O(1)
-   *
-   * @param <T> the type of elements.
-   * @return an empty {@code SortedLinkedSet}.
-   */
-  public static <T extends Comparable<? super T>> SortedLinkedSet<T> empty() {
-    return new SortedLinkedSet<T>(Comparator.naturalOrder());
-  }
+	/**
+	 * Creates an empty {@code SortedLinkedSet} with a specified comparator.
+	 * <p> Time complexity: O(1)
+	 *
+	 * @param <T>        the type of elements.
+	 * @param comparator the comparator to use for ordering.
+	 * @return an empty {@code SortedLinkedSet}.
+	 */
+	public static <T> SortedLinkedSet<T> empty(Comparator<T> comparator) {
+		return new SortedLinkedSet<>(comparator);
+	}
 
-  /**
-   * Creates a new {@code SortedLinkedSet} from the given elements, ordered by the specified comparator.
-   * <p> Time complexity: O(n^2) in the worst case, due to repeated linear-time insertions.
-   *
-   * @param <T>        the type of elements.
-   * @param comparator the comparator to use for ordering.
-   * @param elements   the elements to include in the set.
-   * @return a new {@code SortedLinkedSet} containing the elements.
-   */
-  @SafeVarargs
-  public static <T> SortedLinkedSet<T> of(Comparator<T> comparator, T... elements) {
-    SortedLinkedSet<T> set = new SortedLinkedSet<>(comparator);
-    for (T element : elements) {
-      set.insert(element);
-    }
-    return set;
-  }
+	/**
+	 * Creates an empty {@code SortedLinkedSet} with natural ordering.
+	 * <p> Time complexity: O(1)
+	 *
+	 * @param <T> the type of elements.
+	 * @return an empty {@code SortedLinkedSet}.
+	 */
+	public static <T extends Comparable<? super T>> SortedLinkedSet<T> empty() {
+		return new SortedLinkedSet<T>(Comparator.naturalOrder());
+	}
 
-  /**
-   * Creates a new {@code SortedLinkedSet} from the given elements, ordered by their natural ordering.
-   * <p> Time complexity: O(n^2) in the worst case, due to repeated linear-time insertions.
-   *
-   * @param <T>      the type of elements.
-   * @param elements the elements to include in the set.
-   * @return a new {@code SortedLinkedSet} containing the elements.
-   */
-  @SafeVarargs
-  public static <T extends Comparable<? super T>> SortedLinkedSet<T> of(T... elements) {
-    return of(Comparator.naturalOrder(), elements);
-  }
+	/**
+	 * Creates a new {@code SortedLinkedSet} from the given elements, ordered by the specified comparator.
+	 * <p> Time complexity: O(n^2) in the worst case, due to repeated linear-time insertions.
+	 *
+	 * @param <T>        the type of elements.
+	 * @param comparator the comparator to use for ordering.
+	 * @param elements   the elements to include in the set.
+	 * @return a new {@code SortedLinkedSet} containing the elements.
+	 */
+	@SafeVarargs
+	public static <T> SortedLinkedSet<T> of(
+		Comparator<T> comparator,
+		T... elements
+	) {
+		SortedLinkedSet<T> set = new SortedLinkedSet<>(comparator);
+		for (T element : elements) {
+			set.insert(element);
+		}
+		return set;
+	}
 
-  /**
-   * Creates a new {@code SortedLinkedSet} from an iterable, ordered by the specified comparator.
-   * <p> Time complexity: O(n^2) in the worst case, due to repeated linear-time insertions.
-   *
-   * @param <T>        the type of elements.
-   * @param comparator the comparator to use for ordering.
-   * @param iterable   an iterable containing the elements for the set.
-   * @return a new {@code SortedLinkedSet} containing the elements.
-   */
-  public static <T> SortedLinkedSet<T> from(Comparator<T> comparator, Iterable<T> iterable) {
-    SortedLinkedSet<T> set = new SortedLinkedSet<>(comparator);
-    for (T element : iterable) {
-      set.insert(element);
-    }
-    return set;
-  }
+	/**
+	 * Creates a new {@code SortedLinkedSet} from the given elements, ordered by their natural ordering.
+	 * <p> Time complexity: O(n^2) in the worst case, due to repeated linear-time insertions.
+	 *
+	 * @param <T>      the type of elements.
+	 * @param elements the elements to include in the set.
+	 * @return a new {@code SortedLinkedSet} containing the elements.
+	 */
+	@SafeVarargs
+	public static <T extends Comparable<? super T>> SortedLinkedSet<T> of(
+		T... elements
+	) {
+		return of(Comparator.naturalOrder(), elements);
+	}
 
-  /**
-   * Creates a new {@code SortedLinkedSet} from an iterable, ordered by their natural ordering.
-   * <p> Time complexity: O(n^2) in the worst case, due to repeated linear-time insertions.
-   *
-   * @param <T>      the type of elements.
-   * @param iterable an iterable containing the elements for the set.
-   * @return a new {@code SortedLinkedSet} containing the elements.
-   */
-  public static <T extends Comparable<? super T>> SortedLinkedSet<T> from(Iterable<T> iterable) {
-    return from(Comparator.naturalOrder(), iterable);
-  }
+	/**
+	 * Creates a new {@code SortedLinkedSet} from an iterable, ordered by the specified comparator.
+	 * <p> Time complexity: O(n^2) in the worst case, due to repeated linear-time insertions.
+	 *
+	 * @param <T>        the type of elements.
+	 * @param comparator the comparator to use for ordering.
+	 * @param iterable   an iterable containing the elements for the set.
+	 * @return a new {@code SortedLinkedSet} containing the elements.
+	 */
+	public static <T> SortedLinkedSet<T> from(
+		Comparator<T> comparator,
+		Iterable<T> iterable
+	) {
+		SortedLinkedSet<T> set = new SortedLinkedSet<>(comparator);
+		for (T element : iterable) {
+			set.insert(element);
+		}
+		return set;
+	}
 
-  /**
-   * Creates a new {@code SortedLinkedSet} containing the same elements as the given sorted set.
-   * <p> This is an efficient O(n) operation that leverages the sorted nature of the source set.
-   * <p> Time complexity: O(n)
-   *
-   * @param <T> the type of elements.
-   * @param that the sorted set to be copied.
-   * @return a new {@code SortedLinkedSet} with the same elements.
-   */
-  public static <T> SortedLinkedSet<T> copyOf(SortedSet<T> that) {
-    throw new UnsupportedOperationException("Not implemented yet");
-  }
+	/**
+	 * Creates a new {@code SortedLinkedSet} from an iterable, ordered by their natural ordering.
+	 * <p> Time complexity: O(n^2) in the worst case, due to repeated linear-time insertions.
+	 *
+	 * @param <T>      the type of elements.
+	 * @param iterable an iterable containing the elements for the set.
+	 * @return a new {@code SortedLinkedSet} containing the elements.
+	 */
+	public static <T extends Comparable<? super T>> SortedLinkedSet<T> from(
+		Iterable<T> iterable
+	) {
+		return from(Comparator.naturalOrder(), iterable);
+	}
 
-  /**
-   * {@inheritDoc}
-   * <p> Time complexity: O(1)
-   */
-  @Override
-  public void clear() { throw new UnsupportedOperationException("Not implemented yet"); }
+	/**
+	 * Creates a new {@code SortedLinkedSet} containing the same elements as the given sorted set.
+	 * <p> This is an efficient O(n) operation that leverages the sorted nature of the source set.
+	 * <p> Time complexity: O(n)
+	 *
+	 * @param <T> the type of elements.
+	 * @param that the sorted set to be copied.
+	 * @return a new {@code SortedLinkedSet} with the same elements.
+	 */
+	public static <T> SortedLinkedSet<T> copyOf(SortedSet<T> that) {
+		throw new UnsupportedOperationException("Not implemented yet");
+	}
 
-  /**
-   * {@inheritDoc}
-   * <p> Time complexity: O(1)
-   */
-  @Override
-  public Comparator<T> comparator() {
-    return this.comparator;
-  }
+	/**
+	 * {@inheritDoc}
+	 * <p> Time complexity: O(1)
+	 */
+	@Override
+	public void clear() {
+		throw new UnsupportedOperationException("Not implemented yet");
+	}
 
-  /**
-   * {@inheritDoc}
-   * <p> Time complexity: O(1)
-   */
-  @Override
-  public boolean isEmpty() { throw new UnsupportedOperationException("Not implemented yet"); }
+	/**
+	 * {@inheritDoc}
+	 * <p> Time complexity: O(1)
+	 */
+	@Override
+	public Comparator<T> comparator() {
+		return this.comparator;
+	}
 
-  /**
-   * {@inheritDoc}
-   * <p> Time complexity: O(1)
-   */
-  @Override
-  public int size() { throw new UnsupportedOperationException("Not implemented yet"); }
+	/**
+	 * {@inheritDoc}
+	 * <p> Time complexity: O(1)
+	 */
+	@Override
+	public boolean isEmpty() {
+		throw new UnsupportedOperationException("Not implemented yet");
+	}
 
-  /**
-   * A helper class that traverses the list to find the correct position for an element.
-   * <p>
-   * If found, {@code found} is true, {@code current} points to the node, and {@code previous} to its predecessor.
-   * If not found, {@code found} is false, and {@code previous} and {@code current} point to the nodes
-   * that would surround the element if it were inserted.
-   * <p>
-   * If {@code previous == null}, the insertion position is at the front.
-   * If {@code current == null}, the insertion position is at the end.
-   */
-  private final class Finder {
-    boolean found;
-    Node<T> previous, current;
+	/**
+	 * {@inheritDoc}
+	 * <p> Time complexity: O(1)
+	 */
+	@Override
+	public int size() {
+		throw new UnsupportedOperationException("Not implemented yet");
+	}
 
-    Finder(T element) {
-      previous = null;
-      current = first;
-      int cmp = 0;
-      while (current != null && (cmp = comparator.compare(element, current.element)) > 0) {
-        previous = current;
-        current = current.next;
-      }
-      found = (current != null && cmp == 0);
-    }
-  }
+	/**
+	 * A helper class that traverses the list to find the correct position for an element.
+	 * <p>
+	 * If found, {@code found} is true, {@code current} points to the node, and {@code previous} to its predecessor.
+	 * If not found, {@code found} is false, and {@code previous} and {@code current} point to the nodes
+	 * that would surround the element if it were inserted.
+	 * <p>
+	 * If {@code previous == null}, the insertion position is at the front.
+	 * If {@code current == null}, the insertion position is at the end.
+	 */
+	private final class Finder {
 
-  /**
-   * {@inheritDoc}
-   * <p> Time complexity: O(n)
-   */
-  @Override
-  public void insert(T element) { throw new UnsupportedOperationException("Not implemented yet"); }
+		boolean found;
+		Node<T> previous, current;
 
-  /**
-   * {@inheritDoc}
-   * <p> Time complexity: O(n)
-   */
-  @Override
-  public boolean contains(T element) { throw new UnsupportedOperationException("Not implemented yet"); }
+		Finder(T element) {
+			previous = null;
+			current = first;
+			int cmp = 0;
+			while (
+				current != null &&
+				(cmp = comparator.compare(element, current.element)) > 0
+			) {
+				previous = current;
+				current = current.next;
+			}
+			found = current != null && cmp == 0;
+		}
+	}
 
-  /**
-   * {@inheritDoc}
-   * <p> Time complexity: O(n)
-   */
-  @Override
-  public void delete(T element) { throw new UnsupportedOperationException("Not implemented yet"); }
+	/**
+	 * {@inheritDoc}
+	 * <p> Time complexity: O(n)
+	 */
+	@Override
+	public void insert(T element) {
+		throw new UnsupportedOperationException("Not implemented yet");
+	}
 
-  /**
-   * {@inheritDoc}
-   * <p> Time complexity: O(1)
-   */
-  @Override
-  public T minimum() { throw new UnsupportedOperationException("Not implemented yet"); }
+	/**
+	 * {@inheritDoc}
+	 * <p> Time complexity: O(n)
+	 */
+	@Override
+	public boolean contains(T element) {
+		throw new UnsupportedOperationException("Not implemented yet");
+	}
 
-  /**
-   * {@inheritDoc}
-   * <p> Time complexity: O(n)
-   */
-  @Override
-  public T maximum() { throw new UnsupportedOperationException("Not implemented yet"); }
+	/**
+	 * {@inheritDoc}
+	 * <p> Time complexity: O(n)
+	 */
+	@Override
+	public void delete(T element) {
+		throw new UnsupportedOperationException("Not implemented yet");
+	}
 
-  /**
-   * {@inheritDoc}
-   */
-  @Override
-  public Iterator<T> iterator() {
-    return new SortedLinkedSetIterator();
-  }
+	/**
+	 * {@inheritDoc}
+	 * <p> Time complexity: O(1)
+	 */
+	@Override
+	public T minimum() {
+		throw new UnsupportedOperationException("Not implemented yet");
+	}
 
-  /**
-   * An iterator for this {@code SortedLinkedSet}.
-   */
-  private final class SortedLinkedSetIterator implements Iterator<T> {
-    private Node<T> current = first;
+	/**
+	 * {@inheritDoc}
+	 * <p> Time complexity: O(n)
+	 */
+	@Override
+	public T maximum() {
+		throw new UnsupportedOperationException("Not implemented yet");
+	}
 
-    @Override
-    public boolean hasNext() { throw new UnsupportedOperationException("Not implemented yet"); }
+	/**
+	 * {@inheritDoc}
+	 */
+	@Override
+	public Iterator<T> iterator() {
+		return new SortedLinkedSetIterator();
+	}
 
-    @Override
-    public T next() { throw new UnsupportedOperationException("Not implemented yet"); }
-  }
+	/**
+	 * An iterator for this {@code SortedLinkedSet}.
+	 */
+	private final class SortedLinkedSetIterator implements Iterator<T> {
 
-  /**
-   * A builder class for efficiently constructing a {@code SortedLinkedSet}.
-   * <p>
-   * This builder is optimized for creating a set from an already sorted sequence of elements.
-   * It uses an O(1) append operation, allowing for O(n) total construction time from a sorted source.
-   */
-  private static final class SortedLinkedSetBuilder<T> {
-    private Node<T> first;
-    private Node<T> last;
-    private int size;
-    private final Comparator<T> comparator;
+		private Node<T> current = first;
 
-    SortedLinkedSetBuilder(Comparator<T> comparator) {
-      this.first = null;
-      this.last = null;
-      this.size = 0;
-      this.comparator = comparator;
-    }
+		@Override
+		public boolean hasNext() {
+			throw new UnsupportedOperationException("Not implemented yet");
+		}
 
-    /**
-     * Appends an element to the end of the structure being built.
-     * PRECONDITION: The element must be strictly greater than the last element added.
-     */
-    void append(T element) {
-      assert last == null || comparator.compare(element, last.element) > 0;
+		@Override
+		public T next() {
+			throw new UnsupportedOperationException("Not implemented yet");
+		}
+	}
 
-      Node<T> newNode = new Node<>(element, null);
-      if (last == null) { // List is empty
-        first = newNode;
-      } else {
-        last.next = newNode;
-      }
-      last = newNode;
-      size++;
-    }
+	/**
+	 * A builder class for efficiently constructing a {@code SortedLinkedSet}.
+	 * <p>
+	 * This builder is optimized for creating a set from an already sorted sequence of elements.
+	 * It uses an O(1) append operation, allowing for O(n) total construction time from a sorted source.
+	 */
+	private static final class SortedLinkedSetBuilder<T> {
 
-    /**
-     * Finalizes the build process and returns the constructed {@code SortedLinkedSet}.
-     */
-    SortedLinkedSet<T> toSortedLinkedSet() {
-      return new SortedLinkedSet<>(this);
-    }
-  }
+		private Node<T> first;
+		private Node<T> last;
+		private int size;
+		private final Comparator<T> comparator;
 
-  /**
-   * A helper method to safely retrieve the next element from an iterator, or null if exhausted.
-   */
-  private static <T> T nextOrNull(Iterator<T> iterator) {
-    return iterator.hasNext() ? iterator.next() : null;
-  }
+		SortedLinkedSetBuilder(Comparator<T> comparator) {
+			this.first = null;
+			this.last = null;
+			this.size = 0;
+			this.comparator = comparator;
+		}
 
-  /**
-   * Helper method to check for comparator consistency.
-   */
-  private static void checkSameComparator(SortedSet<?> set1, SortedSet<?> set2, String operation) {
-    if (set1.comparator() != set2.comparator()) {
-      throw new IllegalArgumentException(operation + ": both sorted sets must use the same comparator instance");
-    }
-  }
+		/**
+		 * Appends an element to the end of the structure being built.
+		 * PRECONDITION: The element must be strictly greater than the last element added.
+		 */
+		void append(T element) {
+			assert last == null ||
+				comparator.compare(element, last.element) > 0;
 
-  /**
-   * {@inheritDoc}
-   * <p> Time complexity: O(n + m)
-   */
-  public static <T> SortedLinkedSet<T> union(SortedSet<T> set1, SortedSet<T> set2) {
-    checkSameComparator(set1, set2, "union");
-    throw new UnsupportedOperationException("Not implemented yet");
-  }
+			Node<T> newNode = new Node<>(element, null);
+			if (last == null) {
+				// List is empty
+				first = newNode;
+			} else {
+				last.next = newNode;
+			}
+			last = newNode;
+			size++;
+		}
 
-  /**
-   * {@inheritDoc}
-   * <p> Time complexity: O(n + m)
-   */
-  public static <T> SortedLinkedSet<T> intersection(SortedSet<T> set1, SortedSet<T> set2) {
-    checkSameComparator(set1, set2, "intersection");
-    throw new UnsupportedOperationException("Not implemented yet");
-  }
+		/**
+		 * Finalizes the build process and returns the constructed {@code SortedLinkedSet}.
+		 */
+		SortedLinkedSet<T> toSortedLinkedSet() {
+			return new SortedLinkedSet<>(this);
+		}
+	}
 
-  /**
-   * {@inheritDoc}
-   * <p> Time complexity: O(n + m)
-   */
-  public static <T> SortedLinkedSet<T> difference(SortedSet<T> set1, SortedSet<T> set2) {
-    checkSameComparator(set1, set2, "difference");
-    throw new UnsupportedOperationException("Not implemented yet");
-  }
+	/**
+	 * A helper method to safely retrieve the next element from an iterator, or null if exhausted.
+	 */
+	private static <T> T nextOrNull(Iterator<T> iterator) {
+		return iterator.hasNext() ? iterator.next() : null;
+	}
+
+	/**
+	 * Helper method to check for comparator consistency.
+	 */
+	private static void checkSameComparator(
+		SortedSet<?> set1,
+		SortedSet<?> set2,
+		String operation
+	) {
+		if (set1.comparator() != set2.comparator()) {
+			throw new IllegalArgumentException(
+				operation +
+					": both sorted sets must use the same comparator instance"
+			);
+		}
+	}
+
+	/**
+	 * {@inheritDoc}
+	 * <p> Time complexity: O(n + m)
+	 */
+	public static <T> SortedLinkedSet<T> union(
+		SortedSet<T> set1,
+		SortedSet<T> set2
+	) {
+		checkSameComparator(set1, set2, "union");
+		throw new UnsupportedOperationException("Not implemented yet");
+	}
+
+	/**
+	 * {@inheritDoc}
+	 * <p> Time complexity: O(n + m)
+	 */
+	public static <T> SortedLinkedSet<T> intersection(
+		SortedSet<T> set1,
+		SortedSet<T> set2
+	) {
+		checkSameComparator(set1, set2, "intersection");
+		throw new UnsupportedOperationException("Not implemented yet");
+	}
+
+	/**
+	 * {@inheritDoc}
+	 * <p> Time complexity: O(n + m)
+	 */
+	public static <T> SortedLinkedSet<T> difference(
+		SortedSet<T> set1,
+		SortedSet<T> set2
+	) {
+		checkSameComparator(set1, set2, "difference");
+		throw new UnsupportedOperationException("Not implemented yet");
+	}
 }
