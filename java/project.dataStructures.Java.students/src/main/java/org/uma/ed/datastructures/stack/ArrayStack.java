@@ -213,9 +213,7 @@ public class ArrayStack<T> extends AbstractStack<T> implements Stack<T> {
 	 */
 	@Override
 	public void push(T element) {
-		if (elements.length == size) {
-			elements = Arrays.copyOf(elements, elements.length + 1);
-		}
+		ensureCapacity();
 		elements[size] = element;
 		size++;
 	}
@@ -226,7 +224,7 @@ public class ArrayStack<T> extends AbstractStack<T> implements Stack<T> {
 	 */
 	@Override
 	public T top() {
-		if (isEmpty()) throw new EmptyStackException("ArrayStack#top() called");
+		if (isEmpty()) throw new EmptyStackException("top on empty stack");
 		return elements[size - 1];
 	}
 
@@ -236,8 +234,8 @@ public class ArrayStack<T> extends AbstractStack<T> implements Stack<T> {
 	 */
 	@Override
 	public void pop() {
-		if (isEmpty()) throw new EmptyStackException("ArrayStack#pop() called");
-		elements[size] = null;
+		if (isEmpty()) throw new EmptyStackException("pop on empty stack");
+		elements[size - 1] = null;
 		size--;
 	}
 
@@ -248,8 +246,7 @@ public class ArrayStack<T> extends AbstractStack<T> implements Stack<T> {
 	@Override
 	public void clear() {
 		while (!isEmpty()) {
-			elements[size] = null;
-			size--;
+			pop();
 		}
 	}
 

@@ -287,7 +287,9 @@ public class MaxiphobicHeap<T> implements Heap<T> {
 		Node<T> tree2 = node1.right;
 		Node<T> tree3 = node2;
 		if (tree2.weight > weight(tree1)) {
+			return null;
 		}
+		return null;
 	}
 
 	/**
