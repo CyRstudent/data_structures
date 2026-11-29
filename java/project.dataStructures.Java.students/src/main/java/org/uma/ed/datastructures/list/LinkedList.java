@@ -215,6 +215,7 @@ public class LinkedList<T> extends AbstractList<T> implements List<T> {
 			Node<T> before = nodeAtIndex(index - 1);
 			Node<T> temp = new Node<T>(element, before.next);
 			before.next = temp;
+			if(index == size) last = temp;
 		}
 		size++;
 	}
@@ -224,7 +225,12 @@ public class LinkedList<T> extends AbstractList<T> implements List<T> {
 	 * <p> Time complexity: O(n)
 	 */
 	@Override
-	public void delete(int index) {}
+	public void delete(int index) {
+		checkIndex(index);
+		Node<T> temp = nodeAtIndex(index);
+		temp = temp.next;
+		size--;
+	}
 
 	/**
 	 * {@inheritDoc}
@@ -232,7 +238,8 @@ public class LinkedList<T> extends AbstractList<T> implements List<T> {
 	 */
 	@Override
 	public T get(int index) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		checkIndex(index);
+		return nodeAtIndex(index).element;
 	}
 
 	/**
@@ -241,7 +248,8 @@ public class LinkedList<T> extends AbstractList<T> implements List<T> {
 	 */
 	@Override
 	public void set(int index, T element) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		checkIndex(index);
+		nodeAtIndex(index).element = element;
 	}
 
 	/**
@@ -250,7 +258,10 @@ public class LinkedList<T> extends AbstractList<T> implements List<T> {
 	 */
 	@Override
 	public void append(T element) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		Node<T> temp = new Node<T>(element, null);
+		last.next = temp;
+		last = temp;
+		size++;
 	}
 
 	/**
@@ -259,7 +270,9 @@ public class LinkedList<T> extends AbstractList<T> implements List<T> {
 	 */
 	@Override
 	public void prepend(T element) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		Node<T> temp = new Node<T>(element, first);
+		first = temp;
+		size++;
 	}
 
 	/**
