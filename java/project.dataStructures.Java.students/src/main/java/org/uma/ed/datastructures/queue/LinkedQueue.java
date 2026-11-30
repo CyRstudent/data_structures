@@ -138,8 +138,9 @@ public class LinkedQueue<T> extends AbstractQueue<T> implements Queue<T> {
 	public static <T> LinkedQueue<T> copyOf(Queue<T> that) {
 		@SuppressWarnings("unchecked")
 		T[] temp = (T[]) new Object[that.size()];
+		int i = 0;
 		while (!that.isEmpty()) {
-			temp[that.size() - 1] = that.first();
+			temp[i++] = that.first();
 			that.dequeue();
 		}
 		for (T x : temp) {
@@ -172,6 +173,7 @@ public class LinkedQueue<T> extends AbstractQueue<T> implements Queue<T> {
 	 */
 	@Override
 	public T first() {
+		if(isEmpty()) throw new EmptyQueueException("first on empty queue");
 		return first.element;
 	}
 
@@ -182,7 +184,7 @@ public class LinkedQueue<T> extends AbstractQueue<T> implements Queue<T> {
 	@Override
 	public void dequeue() {
 		if (size == 0) {
-			throw new EmptyQueueException("Called at LinkedQueue#dequeue()");
+			throw new EmptyQueueException("dequeue on empty queue");
 		}
 		first = first.next;
 		if (size == 1) {
@@ -197,13 +199,13 @@ public class LinkedQueue<T> extends AbstractQueue<T> implements Queue<T> {
 	 */
 	@Override
 	public void enqueue(T element) {
-		if (size == 0) {
-			last = new Node<T>(element, null);
-			first = new Node<T>(element, last);
+		Node<T> node = new Node<>(element, null);
+		if (isEmpty()) {
+			first = node;
 		} else {
-			last.next = new Node<T>(element, null);
-			last = last.next;
+			last.next = node;
 		}
+		last = node;
 		size++;
 	}
 
