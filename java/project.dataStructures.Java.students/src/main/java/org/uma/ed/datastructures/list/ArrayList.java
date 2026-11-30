@@ -103,10 +103,7 @@ public class ArrayList<T> extends AbstractList<T> implements List<T> {
 		ArrayList<T> list = new ArrayList<>(
 			elements.length > 0 ? elements.length : DEFAULT_INITIAL_CAPACITY
 		);
-		for (T element : elements) {
-			list.elements[list.size] = element;
-			list.size++;
-		}
+		list.append(elements);
 		return list;
 	}
 
@@ -135,7 +132,7 @@ public class ArrayList<T> extends AbstractList<T> implements List<T> {
 	 * @return a new {@code ArrayList} with the same elements and order.
 	 */
 	public static <T> ArrayList<T> copyOf(ArrayList<T> that) {
-		return of(that.elements);
+		return of(Arrays.copyOf(that.elements, that.size));
 	}
 
 	/**
@@ -209,9 +206,15 @@ public class ArrayList<T> extends AbstractList<T> implements List<T> {
 	 */
 	@Override
 	public void insert(int index, T element) {
-		validateIndex(index);
+		if(index < 0 || index > size) {
+			throw new ListException("Invalid index " + index + " for a list of size " + size);
+		}
 		ensureCapacity();
+		for(int i = size; i > index; i--) {
+			elements[i] = elements[i - 1];
+		}
 		elements[index] = element;
+		size++;
 	}
 
 	/**
@@ -226,6 +229,7 @@ public class ArrayList<T> extends AbstractList<T> implements List<T> {
 			elements[i - 1] = elements[i];
 		}
 		size--;
+		elements[size] = null;
 	}
 
 	/**
@@ -265,10 +269,12 @@ public class ArrayList<T> extends AbstractList<T> implements List<T> {
 	 */
 	@Override
 	public void prepend(T element) {
+		ensureCapacity();
 		for (int i = size; i > 0; i--) {
 			elements[i] = elements[i - 1];
 		}
 		elements[0] = element;
+		size++;
 	}
 
 	/**
