@@ -259,8 +259,8 @@ public class ArrayQueue<T> extends AbstractQueue<T> implements Queue<T> {
 		if (isEmpty()) throw new EmptyQueueException(
 			"dequeue on empty queue"
 		);
-		elements[first] = elements[first + 1];
-		first++;
+		elements[first] = null;
+		first = (first + 1) % elements.length;
 		size--;
 	}
 
