@@ -245,7 +245,7 @@ public class ArrayQueue<T> extends AbstractQueue<T> implements Queue<T> {
 	@Override
 	public T first() {
 		if (isEmpty()) throw new EmptyQueueException(
-			"Called at ArrayQueue#first()"
+			"first on empty queue"
 		);
 		return elements[first];
 	}
@@ -257,7 +257,7 @@ public class ArrayQueue<T> extends AbstractQueue<T> implements Queue<T> {
 	@Override
 	public void dequeue() {
 		if (isEmpty()) throw new EmptyQueueException(
-			"Called at ArrayQueue#dequeue"
+			"dequeue on empty queue"
 		);
 		elements[first] = elements[first + 1];
 		first++;
