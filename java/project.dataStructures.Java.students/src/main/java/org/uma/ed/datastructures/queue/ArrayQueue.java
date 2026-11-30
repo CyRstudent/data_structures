@@ -149,7 +149,11 @@ public class ArrayQueue<T> extends AbstractQueue<T> implements Queue<T> {
 	 * @return a new {@code ArrayQueue} with the same elements and order.
 	 */
 	public static <T> ArrayQueue<T> copyOf(ArrayQueue<T> that) {
-		return from(that.elements());
+		ArrayQueue<T> copy = new ArrayQueue<>(that.size());
+		for(T e : that.elements()) {
+			copy.enqueue(e);
+		}
+		return copy;
 	}
 
 	/**
@@ -168,8 +172,9 @@ public class ArrayQueue<T> extends AbstractQueue<T> implements Queue<T> {
 	public static <T> ArrayQueue<T> copyOf(Queue<T> that) {
 		@SuppressWarnings("unchecked")
 		T[] temp = (T[]) new Object[that.size()];
+		int i = 0;
 		while (!that.isEmpty()) {
-			temp[that.size() - 1] = that.first();
+			temp[i++] = that.first();
 			that.dequeue();
 		}
 		for (T e : temp) that.enqueue(e);
@@ -233,9 +238,9 @@ public class ArrayQueue<T> extends AbstractQueue<T> implements Queue<T> {
 	@Override
 	public void enqueue(T element) {
 		ensureCapacity();
-		elements[size] = element;
+		last = advance(last);
+		elements[last] = element;
 		size++;
-		last = size - 1;
 	}
 
 	/**
@@ -260,13 +265,17 @@ public class ArrayQueue<T> extends AbstractQueue<T> implements Queue<T> {
 			"dequeue on empty queue"
 		);
 		elements[first] = null;
-		first = (first + 1) % elements.length;
+		first = advance(first);
 		size--;
+		if(size == 0) {
+			first = 0;
+			last = elements.length - 1;
+		}
 	}
 
 	/**
 	 * {@inheritDoc}
-	 * <p> Time complexity: O(n)
+	 * <p> Time complexity: O(n)d
 	 */
 	@Override
 	public void clear() {
