@@ -150,7 +150,7 @@ public class ArrayQueue<T> extends AbstractQueue<T> implements Queue<T> {
 	 */
 	public static <T> ArrayQueue<T> copyOf(ArrayQueue<T> that) {
 		ArrayQueue<T> copy = new ArrayQueue<>(that.size());
-		for(T e : that.elements()) {
+		for (T e : that.elements()) {
 			copy.enqueue(e);
 		}
 		return copy;
@@ -249,9 +249,7 @@ public class ArrayQueue<T> extends AbstractQueue<T> implements Queue<T> {
 	 */
 	@Override
 	public T first() {
-		if (isEmpty()) throw new EmptyQueueException(
-			"first on empty queue"
-		);
+		if (isEmpty()) throw new EmptyQueueException("first on empty queue");
 		return elements[first];
 	}
 
@@ -261,13 +259,11 @@ public class ArrayQueue<T> extends AbstractQueue<T> implements Queue<T> {
 	 */
 	@Override
 	public void dequeue() {
-		if (isEmpty()) throw new EmptyQueueException(
-			"dequeue on empty queue"
-		);
+		if (isEmpty()) throw new EmptyQueueException("dequeue on empty queue");
 		elements[first] = null;
 		first = advance(first);
 		size--;
-		if(size == 0) {
+		if (size == 0) {
 			first = 0;
 			last = elements.length - 1;
 		}

@@ -206,11 +206,13 @@ public class ArrayList<T> extends AbstractList<T> implements List<T> {
 	 */
 	@Override
 	public void insert(int index, T element) {
-		if(index < 0 || index > size) {
-			throw new ListException("Invalid index " + index + " for a list of size " + size);
+		if (index < 0 || index > size) {
+			throw new ListException(
+				"Invalid index " + index + " for a list of size " + size
+			);
 		}
 		ensureCapacity();
-		for(int i = size; i > index; i--) {
+		for (int i = size; i > index; i--) {
 			elements[i] = elements[i - 1];
 		}
 		elements[index] = element;

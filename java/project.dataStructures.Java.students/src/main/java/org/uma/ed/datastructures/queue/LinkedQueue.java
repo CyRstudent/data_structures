@@ -173,7 +173,7 @@ public class LinkedQueue<T> extends AbstractQueue<T> implements Queue<T> {
 	 */
 	@Override
 	public T first() {
-		if(isEmpty()) throw new EmptyQueueException("first on empty queue");
+		if (isEmpty()) throw new EmptyQueueException("first on empty queue");
 		return first.element;
 	}
 
