@@ -207,10 +207,14 @@ public class LinkedList<T> extends AbstractList<T> implements List<T> {
 	 */
 	@Override
 	public void insert(int index, T element) {
-		checkIndex(index);
+		if(index < 0 || index > size) {
+			throw new ListException(
+				"Invalid index " + index + " for a list of size " + size
+			);
+		}
 		if (index == 0) {
-			Node<T> temp = new Node<T>(element, first);
-			first = temp;
+			first = new Node<T>(element, first);
+			if(isEmpty()) last = first;
 		} else {
 			Node<T> before = nodeAtIndex(index - 1);
 			Node<T> temp = new Node<T>(element, before.next);
@@ -227,8 +231,18 @@ public class LinkedList<T> extends AbstractList<T> implements List<T> {
 	@Override
 	public void delete(int index) {
 		checkIndex(index);
-		Node<T> temp = nodeAtIndex(index);
-		temp = temp.next;
+		if(index == 0) {
+			first = first.next;
+			if(size == 1) {
+				last = null;
+			}
+		} else {
+			Node<T> before = nodeAtIndex(index - 1);
+			before.next = before.next.next;
+			if(index == size - 1) {
+				last = before;
+			}
+		}
 		size--;
 	}
 
@@ -259,7 +273,11 @@ public class LinkedList<T> extends AbstractList<T> implements List<T> {
 	@Override
 	public void append(T element) {
 		Node<T> temp = new Node<T>(element, null);
-		last.next = temp;
+		if(isEmpty()) {
+			first = temp;
+		} else {
+			last.next = temp;
+		}
 		last = temp;
 		size++;
 	}
@@ -270,8 +288,10 @@ public class LinkedList<T> extends AbstractList<T> implements List<T> {
 	 */
 	@Override
 	public void prepend(T element) {
-		Node<T> temp = new Node<T>(element, first);
-		first = temp;
+		first = new Node<T>(element, first);
+		if(isEmpty()) {
+			last = first;
+		}
 		size++;
 	}
 
