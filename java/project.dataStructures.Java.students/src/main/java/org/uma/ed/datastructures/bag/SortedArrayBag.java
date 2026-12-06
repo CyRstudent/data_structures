@@ -153,12 +153,53 @@ public class SortedArrayBag<T>
 	}
 
 	/**
+	* Changes by the desired amount that thing
+ 	*/
+ 	@SuppressWarnings("unchecked")
+	private static <T> void changeBy(int index, SortedArrayBag<T> target, int ch) {
+		if(index >= target.bins) {
+			throw new NoSuchElementException("Invalid index");
+		}
+		Bin<T> temp = target.elements[index];
+		if(ch < 0 && temp.occurrences() < (ch*-1)) {
+			throw new IllegalArgumentException("ocurrences cannot be lower than desired change amount");
+		}
+		target.elements[index] = Bin.of(temp.element(), temp.occurrences() + ch);
+		if(target.elements[index].occurrences() == 0) {
+			for(int i = index; i < target.bins - 1; i++) {
+				target.elements[i] = target.elements[i + 1];
+			}
+			target.elements[target.bins - 1] = null;
+			target.bins--;
+		}
+		target.size += ch;
+
+	}
+	/**
 	 * Creates a new {@code SortedArrayBag} from any {@code SortedBag}.
 	 * This is an efficient O(m) operation that leverages the sorted nature of the source.
 	 * <p>Time complexity: O(m), where m is the total number of elements in the source bag.</p>
 	 */
 	public static <T> SortedArrayBag<T> copyOf(SortedBag<T> that) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		SortedArrayBag<T> res = new SortedArrayBag<>(
+			that.comparator(),
+			that.size() > 0 ? that.size() : DEFAULT_INITIAL_CAPACITY
+		);
+		Iterator<T> it = that.iterator();
+		while(it.hasNext()) {
+			T e = it.next();
+			if(res.bins == 0
+				|| res.comparator()
+					.compare(e, res.elements[res.bins - 1].element()) > 0
+			) {
+				res.elements[res.bins] = Bin.of(e, 1);
+				res.bins++;
+				res.size++;
+			} else {
+				changeBy(res.bins - 1, res, 1);
+			}
+		}
+		return res;
 	}
 
 	@Override
@@ -168,12 +209,12 @@ public class SortedArrayBag<T>
 
 	@Override
 	public boolean isEmpty() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return size == 0;
 	}
 
 	@Override
 	public int size() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return size;
 	}
 
 	/**
@@ -206,32 +247,59 @@ public class SortedArrayBag<T>
 
 	@Override
 	public int occurrences(T element) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		Finder f = new Finder(element);
+		if(!f.found) return 0;
+		return elements[f.index].occurrences();
 	}
 
 	@Override
 	public void insert(T element) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		Finder f = new Finder(element);
+		if(f.found) {
+			changeBy(f.index, this, 1);
+		} else {
+			ensureCapacity();
+			Bin<T> temp = new Bin<T>(element, 1);
+			bins++;
+			for(int i = bins - 1; i >= f.index; i--) {
+				elements[i + 1] = elements[i];
+			}
+			elements[f.index] = temp;
+			size++;
+		}
 	}
 
 	@Override
 	public void delete(T element) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		Finder f = new Finder(element);
+		if(f.found) {
+			changeBy(f.index, this, -1);
+		}
 	}
 
 	@Override
 	public void clear() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		for(int i = 0; i < bins; i++) {
+			elements[i] = null;
+		}
+		size = 0;
+		bins = 0;
 	}
 
 	@Override
 	public T minimum() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		if(bins == 0) {
+			throw new NoSuchElementException("minimum on empty bag");
+		}
+		return elements[0].element();
 	}
 
 	@Override
 	public T maximum() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		if(bins == 0) {
+			throw new NoSuchElementException("maximum on empty bag");
+		}
+		return elements[bins - 1].element();
 	}
 
 	@Override
@@ -260,7 +328,18 @@ public class SortedArrayBag<T>
 
 		@Override
 		public T next() {
-			throw new UnsupportedOperationException("Not implemented yet");
+			if(occurrencesLeft > 0) {
+				occurrencesLeft--;
+				T e = elements[binIndex].element();
+				if(occurrencesLeft == 0) binIndex++;
+				return e;
+			} else {
+				if(!hasNext()) {
+					throw new NoSuchElementException("next on empty iterator");
+				}
+				occurrencesLeft = elements[binIndex].occurrences();
+				return next();
+			}
 		}
 	}
 }

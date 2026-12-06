@@ -220,9 +220,12 @@ public class SortedArraySet<T>
 	 * @return a new {@code SortedArraySet} with the same elements.
 	 */
 	public static <T> SortedArraySet<T> copyOf(SortedSet<T> that) {
-		SortedArraySet<T> res = new SortedArraySet<>(that.comparator(), that.size() > 0 ? that.size() : DEFAULT_INITIAL_CAPACITY);
+		SortedArraySet<T> res = new SortedArraySet<>(
+			that.comparator(),
+			that.size() > 0 ? that.size() : DEFAULT_INITIAL_CAPACITY
+		);
 		int i = 0;
-		for(T e : that) {
+		for (T e : that) {
 			res.elements[i++] = e;
 		}
 		res.size = i;
@@ -235,7 +238,7 @@ public class SortedArraySet<T>
 	 */
 	@Override
 	public void clear() {
-		for(int i = 0; i < size; i++) {
+		for (int i = 0; i < size; i++) {
 			elements[i] = null;
 		}
 		size = 0;
@@ -256,7 +259,7 @@ public class SortedArraySet<T>
 	 */
 	@Override
 	public boolean isEmpty() {
-		return (size == 0);
+		return size == 0;
 	}
 
 	/**
@@ -318,9 +321,9 @@ public class SortedArraySet<T>
 	@Override
 	public void insert(T element) {
 		Finder t = new Finder(element);
-		if(!t.found) {
+		if (!t.found) {
 			ensureCapacity();
-			for(int i = size; i > t.index; i--) {
+			for (int i = size; i > t.index; i--) {
 				elements[i] = elements[i - 1];
 			}
 			elements[t.index] = element;
@@ -346,14 +349,13 @@ public class SortedArraySet<T>
 	@Override
 	public void delete(T element) {
 		Finder t = new Finder(element);
-		if(t.found) {
-			for(int i = t.index; i < size - 1; i++) {
+		if (t.found) {
+			for (int i = t.index; i < size - 1; i++) {
 				elements[i] = elements[i + 1];
 			}
 			size--;
 			elements[size] = null;
 		}
-
 	}
 
 	/**
@@ -362,7 +364,7 @@ public class SortedArraySet<T>
 	 */
 	@Override
 	public T minimum() {
-		if(isEmpty()) {
+		if (isEmpty()) {
 			throw new NoSuchElementException("minimum on empty set");
 		}
 		return elements[0];
@@ -374,7 +376,7 @@ public class SortedArraySet<T>
 	 */
 	@Override
 	public T maximum() {
-		if(isEmpty()) {
+		if (isEmpty()) {
 			throw new NoSuchElementException("maximum on empty set");
 		}
 		return elements[size - 1];
@@ -402,7 +404,7 @@ public class SortedArraySet<T>
 
 		@Override
 		public T next() {
-			if(!hasNext()) {
+			if (!hasNext()) {
 				throw new NoSuchElementException("No remaining elements");
 			}
 			return elements[currentIndex++];
@@ -447,12 +449,14 @@ public class SortedArraySet<T>
 			);
 		}
 	}
+
 	private static <T> void fillUp(T e, Iterator<T> it, SortedArraySet<T> res) {
-		while(e != null) {
+		while (e != null) {
 			res.append(e);
 			e = nextOrNull(it);
 		}
 	}
+
 	/**
 	 * {@inheritDoc}
 	 * <p> Time complexity: O(n + m)
@@ -468,11 +472,11 @@ public class SortedArraySet<T>
 		Iterator<T> it2 = set2.iterator();
 		T e1 = nextOrNull(it1);
 		T e2 = nextOrNull(it2);
-		while(e1 != null && e2 != null) {
-			if(res.comparator.compare(e1, e2) < 0) {
+		while (e1 != null && e2 != null) {
+			if (res.comparator.compare(e1, e2) < 0) {
 				res.append(e1);
 				e1 = nextOrNull(it1);
-			} else if(res.comparator.compare(e1, e2) > 0){
+			} else if (res.comparator.compare(e1, e2) > 0) {
 				e2 = nextOrNull(it2);
 			} else {
 				e1 = nextOrNull(it1);
@@ -497,12 +501,12 @@ public class SortedArraySet<T>
 		Iterator<T> it2 = set2.iterator();
 		T e1 = nextOrNull(it1);
 		T e2 = nextOrNull(it2);
-		while(e1 != null && e2 != null) {
-			if(res.comparator().compare(e1, e2) == 0) {
+		while (e1 != null && e2 != null) {
+			if (res.comparator().compare(e1, e2) == 0) {
 				res.append(e1);
 				e1 = nextOrNull(it1);
 				e2 = nextOrNull(it2);
-			} else if(res.comparator().compare(e1, e2) < 0) {
+			} else if (res.comparator().compare(e1, e2) < 0) {
 				e1 = nextOrNull(it1);
 			} else {
 				e2 = nextOrNull(it2);
@@ -525,12 +529,12 @@ public class SortedArraySet<T>
 		Iterator<T> it2 = set2.iterator();
 		T e1 = nextOrNull(it1);
 		T e2 = nextOrNull(it2);
-		while(e1 != null && e2 != null) {
-			if(res.comparator().compare(e1, e2) == 0) {
+		while (e1 != null && e2 != null) {
+			if (res.comparator().compare(e1, e2) == 0) {
 				res.append(e1);
 				e1 = nextOrNull(it1);
 				e2 = nextOrNull(it2);
-			} else if(res.comparator().compare(e1, e2) < 0) {
+			} else if (res.comparator().compare(e1, e2) < 0) {
 				res.append(e1);
 				e1 = nextOrNull(it1);
 			} else {
