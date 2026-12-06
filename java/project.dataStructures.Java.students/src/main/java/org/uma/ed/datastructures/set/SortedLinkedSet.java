@@ -184,7 +184,12 @@ public class SortedLinkedSet<T>
 	 * @return a new {@code SortedLinkedSet} with the same elements.
 	 */
 	public static <T> SortedLinkedSet<T> copyOf(SortedSet<T> that) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		SortedLinkedSetBuilder<T> res = new SortedLinkedSetBuilder<>(that.comparator());
+		Iterator<T> it = that.iterator();
+		while(it.hasNext()) {
+			res.append(it.next());
+		}
+		return res.toSortedLinkedSet();
 	}
 
 	/**
@@ -193,7 +198,8 @@ public class SortedLinkedSet<T>
 	 */
 	@Override
 	public void clear() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		first = null;
+		size = 0;
 	}
 
 	/**
@@ -211,7 +217,7 @@ public class SortedLinkedSet<T>
 	 */
 	@Override
 	public boolean isEmpty() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return (size == 0);
 	}
 
 	/**
@@ -220,7 +226,7 @@ public class SortedLinkedSet<T>
 	 */
 	@Override
 	public int size() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return size;
 	}
 
 	/**
@@ -259,7 +265,19 @@ public class SortedLinkedSet<T>
 	 */
 	@Override
 	public void insert(T element) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		Finder f = new Finder(element);
+		if(f.found) {
+			f.current.element = element;
+		} else {
+			Node<T> temp = new Node<T>(element, f.current);
+			if(f.previous != null) {
+				f.previous.next = temp;
+			} else {
+				first = temp;
+			}
+			size++;
+		}
+
 	}
 
 	/**
@@ -268,7 +286,8 @@ public class SortedLinkedSet<T>
 	 */
 	@Override
 	public boolean contains(T element) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		Finder f = new Finder(element);
+		return f.found;
 	}
 
 	/**
@@ -277,7 +296,16 @@ public class SortedLinkedSet<T>
 	 */
 	@Override
 	public void delete(T element) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		Finder f = new Finder(element);
+		if(f.found) {
+			if(f.previous != null) {
+				f.previous.next = f.current.next;
+			} else {
+				first = f.current.next;
+			}
+			f.current = null;
+			size--;
+		}
 	}
 
 	/**
@@ -286,7 +314,10 @@ public class SortedLinkedSet<T>
 	 */
 	@Override
 	public T minimum() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		if(isEmpty()) {
+			throw new NoSuchElementException("minimum on empty set");
+		}
+		return first.element;
 	}
 
 	/**
@@ -295,7 +326,14 @@ public class SortedLinkedSet<T>
 	 */
 	@Override
 	public T maximum() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		if(isEmpty()) {
+			throw new NoSuchElementException("maximum on empty set");
+		}
+		Node<T> temp = first;
+		while(temp.next != null) {
+			temp = temp.next;
+		}
+		return temp.element;
 	}
 
 	/**
@@ -315,12 +353,17 @@ public class SortedLinkedSet<T>
 
 		@Override
 		public boolean hasNext() {
-			throw new UnsupportedOperationException("Not implemented yet");
+			return (current != null);
 		}
 
 		@Override
 		public T next() {
-			throw new UnsupportedOperationException("Not implemented yet");
+			if(!hasNext()) {
+				throw new NoSuchElementException("No more elements left");
+			}
+			T e = current.element;
+			current = current.next;
+			return e;
 		}
 	}
 
@@ -394,6 +437,12 @@ public class SortedLinkedSet<T>
 		}
 	}
 
+	private static <T> void fillUp(T e, Iterator<T> it, SortedLinkedSetBuilder<T> res) {
+		while(e != null) {
+			res.append(e);
+			e = nextOrNull(it);
+		}
+	}
 	/**
 	 * {@inheritDoc}
 	 * <p> Time complexity: O(n + m)
@@ -403,7 +452,30 @@ public class SortedLinkedSet<T>
 		SortedSet<T> set2
 	) {
 		checkSameComparator(set1, set2, "union");
-		throw new UnsupportedOperationException("Not implemented yet");
+		SortedLinkedSetBuilder<T> res = new SortedLinkedSetBuilder<>(set1.comparator());
+
+		Iterator<T> it1 = set1.iterator();
+		Iterator<T> it2 = set2.iterator();
+
+		T e1 = nextOrNull(it1);
+		T e2 = nextOrNull(it2);
+		while(e1 != null && e2 != null) {
+			int cmp = res.comparator.compare(e1, e2);
+			if(cmp < 0) {
+				res.append(e1);
+				e1 = nextOrNull(it1);
+			} else if(cmp > 0) {
+				res.append(e2);
+				e2 = nextOrNull(it2);
+			} else {
+				res.append(e1);
+				e1 = nextOrNull(it1);
+				e2 = nextOrNull(it2);
+			}
+		}
+		fillUp(e1, it1, res);
+		fillUp(e2, it2, res);
+		return res.toSortedLinkedSet();
 	}
 
 	/**
@@ -415,7 +487,26 @@ public class SortedLinkedSet<T>
 		SortedSet<T> set2
 	) {
 		checkSameComparator(set1, set2, "intersection");
-		throw new UnsupportedOperationException("Not implemented yet");
+		SortedLinkedSetBuilder<T> res = new SortedLinkedSetBuilder<>(set1.comparator());
+
+		Iterator<T> it1 = set1.iterator();
+		Iterator<T> it2 = set2.iterator();
+
+		T e1 = nextOrNull(it1);
+		T e2 = nextOrNull(it2);
+		while(e1 != null && e2 != null) {
+			int cmp = res.comparator.compare(e1, e2);
+			if(cmp < 0) {
+				e1 = nextOrNull(it1);
+			} else if(cmp > 0) {
+				e2 = nextOrNull(it2);
+			} else {
+				res.append(e1);
+				e1 = nextOrNull(it1);
+				e2 = nextOrNull(it2);
+			}
+		}
+		return res.toSortedLinkedSet();
 	}
 
 	/**
@@ -427,6 +518,26 @@ public class SortedLinkedSet<T>
 		SortedSet<T> set2
 	) {
 		checkSameComparator(set1, set2, "difference");
-		throw new UnsupportedOperationException("Not implemented yet");
+		SortedLinkedSetBuilder<T> res = new SortedLinkedSetBuilder<>(set1.comparator());
+
+		Iterator<T> it1 = set1.iterator();
+		Iterator<T> it2 = set2.iterator();
+
+		T e1 = nextOrNull(it1);
+		T e2 = nextOrNull(it2);
+		while(e1 != null && e2 != null) {
+			int cmp = res.comparator.compare(e1, e2);
+			if(cmp < 0) {
+				res.append(e1);
+				e1 = nextOrNull(it1);
+			} else if(cmp > 0) {
+				e2 = nextOrNull(it2);
+			} else {
+				e1 = nextOrNull(it1);
+				e2 = nextOrNull(it2);
+			}
+		}
+		fillUp(e1, it1, res);
+		return res.toSortedLinkedSet();
 	}
 }
