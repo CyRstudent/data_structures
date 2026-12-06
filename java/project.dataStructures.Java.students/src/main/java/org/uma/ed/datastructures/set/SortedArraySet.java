@@ -220,7 +220,13 @@ public class SortedArraySet<T>
 	 * @return a new {@code SortedArraySet} with the same elements.
 	 */
 	public static <T> SortedArraySet<T> copyOf(SortedSet<T> that) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		SortedArraySet<T> res = new SortedArraySet<>(that.comparator(), that.size() > 0 ? that.size() : DEFAULT_INITIAL_CAPACITY);
+		int i = 0;
+		for(T e : that) {
+			res.elements[i++] = e;
+		}
+		res.size = i;
+		return res;
 	}
 
 	/**
@@ -229,7 +235,10 @@ public class SortedArraySet<T>
 	 */
 	@Override
 	public void clear() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		for(int i = 0; i < size; i++) {
+			elements[i] = null;
+		}
+		size = 0;
 	}
 
 	/**
@@ -247,7 +256,7 @@ public class SortedArraySet<T>
 	 */
 	@Override
 	public boolean isEmpty() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return (size == 0);
 	}
 
 	/**
@@ -256,7 +265,7 @@ public class SortedArraySet<T>
 	 */
 	@Override
 	public int size() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return size;
 	}
 
 	/**
@@ -308,7 +317,15 @@ public class SortedArraySet<T>
 	 */
 	@Override
 	public void insert(T element) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		Finder t = new Finder(element);
+		if(!t.found) {
+			ensureCapacity();
+			for(int i = size; i > t.index; i--) {
+				elements[i] = elements[i - 1];
+			}
+			elements[t.index] = element;
+			size++;
+		}
 	}
 
 	/**
@@ -317,7 +334,8 @@ public class SortedArraySet<T>
 	 */
 	@Override
 	public boolean contains(T element) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		Finder t = new Finder(element);
+		return t.found;
 	}
 
 	/**
@@ -327,7 +345,15 @@ public class SortedArraySet<T>
 	 */
 	@Override
 	public void delete(T element) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		Finder t = new Finder(element);
+		if(t.found) {
+			for(int i = t.index; i < size - 1; i++) {
+				elements[i] = elements[i + 1];
+			}
+			size--;
+			elements[size] = null;
+		}
+
 	}
 
 	/**
@@ -336,7 +362,10 @@ public class SortedArraySet<T>
 	 */
 	@Override
 	public T minimum() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		if(isEmpty()) {
+			throw new NoSuchElementException("minimum on empty set");
+		}
+		return elements[0];
 	}
 
 	/**
@@ -345,7 +374,10 @@ public class SortedArraySet<T>
 	 */
 	@Override
 	public T maximum() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		if(isEmpty()) {
+			throw new NoSuchElementException("maximum on empty set");
+		}
+		return elements[size - 1];
 	}
 
 	/**
@@ -365,12 +397,15 @@ public class SortedArraySet<T>
 
 		@Override
 		public boolean hasNext() {
-			throw new UnsupportedOperationException("Not implemented yet");
+			return currentIndex < size;
 		}
 
 		@Override
 		public T next() {
-			throw new UnsupportedOperationException("Not implemented yet");
+			if(!hasNext()) {
+				throw new NoSuchElementException("No remaining elements");
+			}
+			return elements[currentIndex++];
 		}
 	}
 
@@ -412,7 +447,12 @@ public class SortedArraySet<T>
 			);
 		}
 	}
-
+	private static <T> void fillUp(T e, Iterator<T> it, SortedArraySet<T> res) {
+		while(e != null) {
+			res.append(e);
+			e = nextOrNull(it);
+		}
+	}
 	/**
 	 * {@inheritDoc}
 	 * <p> Time complexity: O(n + m)
@@ -422,7 +462,25 @@ public class SortedArraySet<T>
 		SortedSet<T> set2
 	) {
 		checkSameComparator(set1, set2, "difference");
-		throw new UnsupportedOperationException("Not implemented yet");
+		SortedArraySet<T> res = empty(set1.comparator());
+
+		Iterator<T> it1 = set1.iterator();
+		Iterator<T> it2 = set2.iterator();
+		T e1 = nextOrNull(it1);
+		T e2 = nextOrNull(it2);
+		while(e1 != null && e2 != null) {
+			if(res.comparator.compare(e1, e2) < 0) {
+				res.append(e1);
+				e1 = nextOrNull(it1);
+			} else if(res.comparator.compare(e1, e2) > 0){
+				e2 = nextOrNull(it2);
+			} else {
+				e1 = nextOrNull(it1);
+				e2 = nextOrNull(it2);
+			}
+		}
+		fillUp(e1, it1, res);
+		return res;
 	}
 
 	/**
@@ -434,7 +492,23 @@ public class SortedArraySet<T>
 		SortedSet<T> set2
 	) {
 		checkSameComparator(set1, set2, "intersection");
-		throw new UnsupportedOperationException("Not implemented yet");
+		SortedArraySet<T> res = empty(set1.comparator());
+		Iterator<T> it1 = set1.iterator();
+		Iterator<T> it2 = set2.iterator();
+		T e1 = nextOrNull(it1);
+		T e2 = nextOrNull(it2);
+		while(e1 != null && e2 != null) {
+			if(res.comparator().compare(e1, e2) == 0) {
+				res.append(e1);
+				e1 = nextOrNull(it1);
+				e2 = nextOrNull(it2);
+			} else if(res.comparator().compare(e1, e2) < 0) {
+				e1 = nextOrNull(it1);
+			} else {
+				e2 = nextOrNull(it2);
+			}
+		}
+		return res;
 	}
 
 	/**
@@ -446,6 +520,26 @@ public class SortedArraySet<T>
 		SortedSet<T> set2
 	) {
 		checkSameComparator(set1, set2, "union");
-		throw new UnsupportedOperationException("Not implemented yet");
+		SortedArraySet<T> res = empty(set1.comparator());
+		Iterator<T> it1 = set1.iterator();
+		Iterator<T> it2 = set2.iterator();
+		T e1 = nextOrNull(it1);
+		T e2 = nextOrNull(it2);
+		while(e1 != null && e2 != null) {
+			if(res.comparator().compare(e1, e2) == 0) {
+				res.append(e1);
+				e1 = nextOrNull(it1);
+				e2 = nextOrNull(it2);
+			} else if(res.comparator().compare(e1, e2) < 0) {
+				res.append(e1);
+				e1 = nextOrNull(it1);
+			} else {
+				res.append(e2);
+				e2 = nextOrNull(it2);
+			}
+		}
+		fillUp(e1, it1, res);
+		fillUp(e2, it2, res);
+		return res;
 	}
 }
