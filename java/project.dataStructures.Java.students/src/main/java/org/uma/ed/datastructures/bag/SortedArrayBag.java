@@ -155,7 +155,6 @@ public class SortedArrayBag<T>
 	/**
 	* Changes by the desired amount that thing
  	*/
- 	@SuppressWarnings("unchecked")
 	private static <T> void changeBy(int index, SortedArrayBag<T> target, int ch) {
 		if(index >= target.bins) {
 			throw new NoSuchElementException("Invalid index");
@@ -173,7 +172,9 @@ public class SortedArrayBag<T>
 			target.bins--;
 		}
 		target.size += ch;
-
+	}
+	private void changeBy(int index, int ch) {
+		changeBy(index, this, ch);
 	}
 	/**
 	 * Creates a new {@code SortedArrayBag} from any {@code SortedBag}.
@@ -256,7 +257,7 @@ public class SortedArrayBag<T>
 	public void insert(T element) {
 		Finder f = new Finder(element);
 		if(f.found) {
-			changeBy(f.index, this, 1);
+			changeBy(f.index, 1);
 		} else {
 			ensureCapacity();
 			Bin<T> temp = new Bin<T>(element, 1);
@@ -273,7 +274,7 @@ public class SortedArrayBag<T>
 	public void delete(T element) {
 		Finder f = new Finder(element);
 		if(f.found) {
-			changeBy(f.index, this, -1);
+			changeBy(f.index, -1);
 		}
 	}
 
