@@ -149,7 +149,22 @@ public class SortedLinkedDictionary<K, V>
 	public static <K, V> SortedLinkedDictionary<K, V> copyOf(
 		SortedDictionary<K, V> that
 	) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		SortedLinkedDictionary<K, V> res = empty(that.comparator());
+		if(that.isEmpty()) {
+			return res;
+		}
+		Iterator<Entry<K, V>> it = that.iterator();
+		Node<K, V> sentinel = new Node<K, V>(it.next(), null);
+		res.first = sentinel;
+		res.size = 1;
+		while(it.hasNext()) {
+			sentinel.next = new Node<K, V>(it.next(), null);
+			sentinel = sentinel.next;
+			res.size++;
+		}
+		res.last = sentinel;
+		return res;
+
 	}
 
 	/**
@@ -158,7 +173,7 @@ public class SortedLinkedDictionary<K, V>
 	 */
 	@Override
 	public boolean isEmpty() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return (size == 0);
 	}
 
 	/**
@@ -167,7 +182,7 @@ public class SortedLinkedDictionary<K, V>
 	 */
 	@Override
 	public int size() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return size;
 	}
 
 	/**
@@ -208,7 +223,14 @@ public class SortedLinkedDictionary<K, V>
 	 */
 	@Override
 	public void insert(Entry<K, V> entry) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		Finder f = new Finder(entry.key());
+		if(f.found) {
+			f.current.entry = entry;
+		} else {
+			Node<K, V> temp = new Node<>(entry, f.current);
+			f.previous.next = temp;
+		}
+		size++;
 	}
 
 	/**
@@ -217,7 +239,9 @@ public class SortedLinkedDictionary<K, V>
 	 */
 	@Override
 	public V valueOf(K key) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		Finder f = new Finder(key);
+		if(!f.found) return null;
+		return f.current.entry.value();
 	}
 
 	/**
@@ -226,7 +250,8 @@ public class SortedLinkedDictionary<K, V>
 	 */
 	@Override
 	public boolean isDefinedAt(K key) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		Finder f = new Finder(key);
+		return f.found;
 	}
 
 	/**
@@ -235,7 +260,11 @@ public class SortedLinkedDictionary<K, V>
 	 */
 	@Override
 	public void delete(K key) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		Finder f = new Finder(key);
+		if(f.found) {
+			f.previous.next = f.current.next;
+			size--;
+		}
 	}
 
 	/**
@@ -244,7 +273,9 @@ public class SortedLinkedDictionary<K, V>
 	 */
 	@Override
 	public void clear() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		first = null;
+		last = null;
+		size = 0;
 	}
 
 	/**
@@ -253,7 +284,7 @@ public class SortedLinkedDictionary<K, V>
 	 */
 	@Override
 	public Entry<K, V> minimum() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return first.entry;
 	}
 
 	/**
@@ -262,7 +293,7 @@ public class SortedLinkedDictionary<K, V>
 	 */
 	@Override
 	public Entry<K, V> maximum() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return last.entry;
 	}
 
 	@Override
