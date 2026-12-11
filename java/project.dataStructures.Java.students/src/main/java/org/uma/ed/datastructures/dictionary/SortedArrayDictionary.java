@@ -171,7 +171,12 @@ public class SortedArrayDictionary<K, V>
 	public static <K, V> SortedArrayDictionary<K, V> copyOf(
 		SortedArrayDictionary<K, V> dict
 	) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		SortedArrayDictionary<K, V> res = empty(dict.comparator());
+		res.size = dict.size;
+		for(int i = 0; i < dict.size; i++) {
+			res.elements[i] = dict.elements[i];
+		}
+		return res;
 	}
 
 	@Override
@@ -181,12 +186,12 @@ public class SortedArrayDictionary<K, V>
 
 	@Override
 	public boolean isEmpty() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return (size == 0);
 	}
 
 	@Override
 	public int size() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return size;
 	}
 
 	/**
@@ -212,12 +217,15 @@ public class SortedArrayDictionary<K, V>
 
 	@Override
 	public V valueOf(K key) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		Finder f = new Finder(key);
+		if(!f.found) return null;
+		return elements[f.index].value();
 	}
 
 	@Override
 	public boolean isDefinedAt(K key) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		Finder f = new Finder(key);
+		return f.found;
 	}
 
 	private void ensureCapacity() {
@@ -228,27 +236,54 @@ public class SortedArrayDictionary<K, V>
 
 	@Override
 	public void insert(Entry<K, V> entry) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		Finder f = new Finder(entry.key());
+		if(f.found) {
+			elements[f.index] = entry;
+		} else {
+			ensureCapacity();
+			for(int i = size; i > f.index; i--) {
+				elements[i] = elements[i - 1];
+			}
+			elements[f.index] = entry;
+			size++;
+
+		}
 	}
 
 	@Override
 	public void delete(K key) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		Finder f = new Finder(key);
+		if(f.found) {
+			for(int i = f.index; i < size - 1; i++) {
+				elements[i] = elements[i + 1];
+			}
+			size--;
+			elements[size] = null;
+		}
 	}
 
 	@Override
 	public void clear() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		for(int i = 0; i < size; i++) {
+			elements[i] = null;
+		}
+		size = 0;
 	}
 
 	@Override
 	public Entry<K, V> minimum() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		if(isEmpty()) {
+			throw new NoSuchElementException("minimum on empty dictionary");
+		}
+		return elements[0];
 	}
 
 	@Override
 	public Entry<K, V> maximum() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		if(isEmpty()) {
+			throw new NoSuchElementException("maximum on empty dictionary");
+		}
+		return elements[size - 1];
 	}
 
 	@Override
