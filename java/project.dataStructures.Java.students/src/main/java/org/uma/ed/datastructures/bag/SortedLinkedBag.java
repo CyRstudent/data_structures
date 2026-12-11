@@ -48,7 +48,7 @@ public class SortedLinkedBag<T>
 	 *  - Each node contains a unique element; no two nodes store the same element.
 	 *  - Each node's `occurrences` count is always greater than zero.
 	 *  - `first` points to the first node (smallest element) or is null if the bag is empty.
-	 *  - `last` points to the last node (largest element) or is null if the bag is empty.
+	 *  - `last` elementpoints to the last node (largest element) or is null if the bag is empty.
 	 *  - `size` stores the total number of elements in the bag (the sum of all occurrences).
 	 */
 
@@ -56,6 +56,15 @@ public class SortedLinkedBag<T>
 	private Node<T> first;
 	private Node<T> last;
 	private int size;
+
+	private void deleteNode(Node<T> previous) {
+		Node<T> target = previous.next;
+		previous.next = target.next;
+		if(target.equals(last)) {
+			last = previous;
+		}
+		target = null;
+	}
 
 	/**
 	 * Constructs an empty {@code SortedLinkedBag} with a specified comparator.
@@ -164,7 +173,7 @@ public class SortedLinkedBag<T>
 	 */
 	@Override
 	public boolean isEmpty() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return (size == 0);
 	}
 
 	/**
@@ -173,7 +182,7 @@ public class SortedLinkedBag<T>
 	 */
 	@Override
 	public int size() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return size;
 	}
 
 	/**
@@ -182,7 +191,9 @@ public class SortedLinkedBag<T>
 	 */
 	@Override
 	public void clear() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		first = null;
+		last = null;
+		size = 0;
 	}
 
 	/**
@@ -245,7 +256,22 @@ public class SortedLinkedBag<T>
 	 */
 	@Override
 	public void insert(T element) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		Finder f = new Finder(element);
+		if(f.found) {
+			f.current.occurrences++;
+		} else {
+			Node<T> el = new Node<T>(element, 1, f.current);
+			if(f.previous == null) {
+				first = el;
+			} else {
+				f.previous.next = el;
+			}
+			if(el.next == null) {
+				last = el;
+			}
+
+		}
+		size++;
 	}
 
 	/**
@@ -254,7 +280,14 @@ public class SortedLinkedBag<T>
 	 */
 	@Override
 	public void delete(T element) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		Finder f = new Finder(element);
+		if(f.found) {
+			f.current.occurrences--;
+			if(f.current.occurrences == 0) {
+				f.current = f.current.next;
+			}
+			size--;
+		}
 	}
 
 	/**
@@ -263,7 +296,11 @@ public class SortedLinkedBag<T>
 	 */
 	@Override
 	public int occurrences(T element) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		Finder f = new Finder(element);
+		if(!f.found) {
+			return 0;
+		}
+		return f.current.occurrences;
 	}
 
 	/**
@@ -272,7 +309,10 @@ public class SortedLinkedBag<T>
 	 */
 	@Override
 	public T minimum() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		if(isEmpty()) {
+			throw new NoSuchElementException("minimum on empty bag");
+		}
+		return first.element;
 	}
 
 	/**
@@ -281,7 +321,10 @@ public class SortedLinkedBag<T>
 	 */
 	@Override
 	public T maximum() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		if(isEmpty()) {
+			throw new NoSuchElementException("maximum on empty bag");
+		}
+		return last.element;
 	}
 
 	@Override
@@ -311,7 +354,18 @@ public class SortedLinkedBag<T>
 
 		@Override
 		public T next() {
-			throw new UnsupportedOperationException("Not implemented yet");
+			if(occurrencesLeft > 0) {
+				occurrencesLeft--;
+				T e = currentNode.element;
+				if(occurrencesLeft == 0) currentNode = currentNode.next;
+				return e;
+			} else {
+				if(!hasNext()) {
+					throw new NoSuchElementException("next on empty iterator");
+				}
+				occurrencesLeft = currentNode.occurrences;
+				return next();
+			}
 		}
 	}
 
@@ -351,34 +405,150 @@ public class SortedLinkedBag<T>
 	 * Efficiently modifies this bag to be the union with another {@code SortedLinkedBag}.
 	 */
 	public void union(SortedLinkedBag<T> that) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		if(that.isEmpty()) return;
+		if(!that.comparator().equals(comparator())) {
+			throw new IllegalArgumentException("union with different comparator");
+		}
+		Comparator<T> cmp = comparator();
+		Node<T> sentinel = new Node<T>(null, 0, first);
+		Node<T> prev = sentinel;
+		Node<T> track1 = first;
+		Node<T> track2 = that.first;
+		while(track1 != null && track2 != null) {
+			int res = cmp.compare(track1.element, track2.element);
+			if(res > 0) {
+				size += track2.occurrences;
+				Node<T> temp = new Node<T>(track2.element, track2.occurrences, prev.next);
+				prev.next = temp;
+				prev = prev.next;
+				track2 = track2.next;
+			} else if(res == 0) {
+				track1.occurrences += track2.occurrences;
+				size += track2.occurrences;
+				prev = track1;
+				track1 = track1.next;
+				track2 = track2.next;
+			} else {
+				prev = track1;
+				track1 = track1.next;
+			}
+		}
+		while(track2 != null) {
+			Node<T> temp = new Node<T>(track2.element, track2.occurrences, prev.next);
+			prev.next = temp;
+			prev = prev.next;
+			track2 = track2.next;
+			last = prev;
+			size += temp.occurrences;
+		}
+		first = sentinel.next;
 	}
 
 	/**
 	 * Modifies this bag to be the intersection with the given bag. Inefficient.
 	 */
 	public void intersection(Bag<T> bag) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		T current = null;
+		for(T x : bag) {
+			if(!x.equals(current)) {
+				current = x;
+				Finder f = new Finder(current);
+				if(f.found) {
+					f.current.occurrences = Math.min(bag.occurrences(current), f.current.occurrences);
+				}
+			}
+		}
 	}
 
 	/**
 	 * Efficiently modifies this bag to be the intersection with another {@code SortedLinkedBag}.
 	 */
 	public void intersection(SortedLinkedBag<T> that) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		if(that.isEmpty()) {
+			clear();
+		}
+		if(!that.comparator().equals(comparator())) {
+			throw new IllegalArgumentException("intersection with different comparator");
+		}
+		Node<T> track1 = first;
+		Node<T> track2 = that.first;
+		Node<T> sentinel = new Node<T>(null, 0, first);
+		Node<T> prev = sentinel;
+		size = 0;
+		while(track1 != null && track2 != null) {
+			int cmp = comparator().compare(track1.element, track2.element);
+			if(cmp == 0) {
+				track1.occurrences = Math.min(track1.occurrences, track2.occurrences);
+				size += track1.occurrences;
+				track1 = track1.next;
+				track2 = track2.next;
+				prev = prev.next;
+			} else if(cmp > 0) {
+				track2 = track2.next;
+			} else {
+				track1 = track1.next;
+				deleteNode(prev);
+				prev.next = track1;
+			}
+		}
+		while(track1 != null) {
+			track1 = track1.next;
+			deleteNode(prev);
+			prev.next = track1;
+		}
+		first = sentinel.next;
 	}
 
 	/**
 	 * Modifies this bag to be the difference with the given bag. Inefficient.
 	 */
 	public void difference(Bag<T> bag) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		for(T x : bag) {
+			delete(x);
+		}
 	}
 
 	/**
 	 * Efficiently modifies this bag to be the difference with another {@code SortedLinkedBag}.
 	 */
 	public void difference(SortedLinkedBag<T> that) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		if(that.isEmpty()) return;
+		if(!that.comparator().equals(comparator())) {
+			throw new IllegalArgumentException("difference with different comparator");
+		}
+		Comparator<T> cmp = comparator();
+		Node<T> sentinel = new Node<T>(null, 0, first);
+		Node<T> prev = sentinel;
+		Node<T> track1 = first;
+		Node<T> track2 = that.first;
+		size = 0;
+		while(track1 != null && track2 != null) {
+			int res = cmp.compare(track1.element, track2.element);
+			if(res == 0) {
+				track1.occurrences -= track2.occurrences;
+				if(track1.occurrences <= 0) {
+					deleteNode(prev);
+					track1 = track1.next;
+				} else {
+					size += track1.occurrences;
+					track1 = track1.next;
+					prev = prev.next;
+				}
+				track2 = track2.next;
+			} else if(res < 0) {
+				size += track1.occurrences;
+				track1 = track1.next;
+				prev = prev.next;
+			} else {
+				track2 = track2.next;
+			}
+		}
+		while(track1 != null) {
+			size += track1.occurrences;
+			track1 = track1.next;
+			prev = prev.next;
+		}
+		first = sentinel.next;
+
 	}
 }
