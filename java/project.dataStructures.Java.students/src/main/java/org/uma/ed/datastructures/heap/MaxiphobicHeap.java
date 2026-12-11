@@ -296,7 +296,7 @@ public class MaxiphobicHeap<T> implements Heap<T> {
 	 * {@inheritDoc}
 	 * <p> Time complexity: O(1)
 	 *
-	 * @throws <code>EmptyHeapException</code> if heap stores no element.
+	 * @throws EmptyHeapException if heap stores no element.
 	 */
 	@Override
 	public T minimum() {
@@ -307,7 +307,7 @@ public class MaxiphobicHeap<T> implements Heap<T> {
 	 * {@inheritDoc}
 	 * <p> Time complexity: O(log n)
 	 *
-	 * @throws <code>EmptyHeapException</code> if heap stores no element.
+	 * @throws EmptyHeapException if heap stores no element.
 	 */
 	@Override
 	public void deleteMinimum() {

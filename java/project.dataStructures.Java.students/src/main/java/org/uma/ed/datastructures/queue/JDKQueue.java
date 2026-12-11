@@ -39,7 +39,7 @@ public class JDKQueue<T> extends AbstractQueue<T> implements Queue<T> {
 	 * <p> Time complexity: O(1)
 	 *
 	 * @param initialCapacity the initial capacity hint for the queue.
-	 * @throws IllegalArgumentException if the specified initial capacity is <= 0.
+	 * @throws IllegalArgumentException if the specified initial capacity is {@code <= 0}.
 	 */
 	public JDKQueue(int initialCapacity) {
 		if (initialCapacity <= 0) {
