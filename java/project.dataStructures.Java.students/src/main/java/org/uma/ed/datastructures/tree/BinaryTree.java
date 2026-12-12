@@ -96,7 +96,13 @@ public final class BinaryTree {
 	 * @return the total number of nodes in the tree.
 	 */
 	public static <T> int size(Node<T> root) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		if(root == null) {
+			return 0;
+		}
+		int res = 1;
+		res += size(root.left);
+		res += size(root.right);
+		return res;
 	}
 
 	/**
@@ -110,7 +116,11 @@ public final class BinaryTree {
 	 * @return the height of the tree.
 	 */
 	public static <T> int height(Node<T> root) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		if(root == null) {
+			return 0;
+		}
+		int res = 1 + Math.max(height(root.left), height(root.right));
+		return res;
 	}
 
 	/**
@@ -120,7 +130,14 @@ public final class BinaryTree {
 	 * @return the sum of all integer elements in the tree.
 	 */
 	public static int sum(Node<Integer> root) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		int res = root.element;
+		if(root.left != null) {
+			res += sum(root.left);
+		}
+		if(root.right != null) {
+			res += sum(root.right);
+		}
+		return res;
 	}
 
 	/**
@@ -133,7 +150,19 @@ public final class BinaryTree {
 	 * @throws NoSuchElementException if the tree is empty.
 	 */
 	public static <T> T maximum(Node<T> root, Comparator<T> comparator) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		if(root == null) {
+			throw new NoSuchElementException("maximum on empty tree");
+		}
+		T res = root.element;
+		T temp = maximum(root.left, comparator);
+		if(root.left != null && comparator.compare(res, temp) < 0) {
+			res = temp;
+		}
+		temp = maximum(root.right, comparator);
+		if(root.left != null && comparator.compare(res, temp) < 0) {
+			res = temp;
+		}
+		return res;
 	}
 
 	/**
@@ -145,7 +174,16 @@ public final class BinaryTree {
 	 * @return the number of times the element appears in the tree.
 	 */
 	public static <T> int count(Node<T> root, T element) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		int res = 0;
+		if(root == null) {
+			return res;
+		}
+		if(element.equals(root.element)) {
+			res++;
+		}
+		res += count(root.left, element);
+		res += count(root.right, element);
+		return res;
 	}
 
 	/**
@@ -161,6 +199,16 @@ public final class BinaryTree {
 		return leavesList;
 	}
 
+	private static <T> List<Node<T>> getChild(Node<T> root) {
+		List<Node<T>> res = JDKArrayList.empty();
+		if(root.left != null) {
+			res.append(root.left);
+		}
+		if(root.right != null) {
+			res.append(root.right);
+		}
+		return res;
+	}
 	/**
 	 * Helper method to recursively collect leaf elements.
 	 *
@@ -168,7 +216,14 @@ public final class BinaryTree {
 	 * @param leavesList the list where leaf elements are collected.
 	 */
 	private static <T> void collectLeaves(Node<T> node, List<T> leavesList) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		List<Node<T>> nonNullChild = getChild(node);
+		if(nonNullChild.isEmpty()) {
+			leavesList.append(node.element);
+		} else {
+			for(Node<T> child : nonNullChild) {
+				collectLeaves(child, leavesList);
+			}
+		}
 	}
 
 	/**
@@ -185,7 +240,11 @@ public final class BinaryTree {
 	}
 
 	private static <T> void buildPreorder(Node<T> node, List<T> traversal) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		traversal.append(node.element);
+		List<Node<T>> nch = getChild(node);
+		for(Node<T> ch : nch) {
+			buildPreorder(ch, traversal);
+		}
 	}
 
 	/**
@@ -202,7 +261,11 @@ public final class BinaryTree {
 	}
 
 	private static <T> void buildPostorder(Node<T> node, List<T> traversal) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		List<Node<T>> nch = getChild(node);
+		for(Node<T> ch : nch) {
+			buildPreorder(ch, traversal);
+		}
+		traversal.append(node.element);
 	}
 
 	/**
@@ -219,7 +282,13 @@ public final class BinaryTree {
 	}
 
 	private static <T> void buildInorder(Node<T> node, List<T> traversal) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		if(node.left != null) {
+			buildInorder(node.left, traversal);
+		}
+		traversal.append(node.element);
+		if(node.right != null) {
+			buildInorder(node.right, traversal);
+		}
 	}
 
 	/**
@@ -230,6 +299,22 @@ public final class BinaryTree {
 	 * @return a {@code List} containing the elements in breadth-first sequence.
 	 */
 	public static <T> List<T> breadthFirst(Node<T> root) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		List<T> res = JDKArrayList.empty();
+		res.append(root.element);
+		List<Node<T>> nch = getChild(root);
+		while(!nch.isEmpty()) {
+			List<Node<T>> cp = JDKArrayList.copyOf(nch);
+			nch.clear();
+			for(Node<T> child : cp) {
+				res.append(child.element);
+				List<Node<T>> temp = getChild(child);
+				if(!temp.isEmpty()) {
+					for(Node<T> child2 : temp) {
+						nch.append(child2);
+					}
+				}
+			}
+		}
+		return res;
 	}
 }
