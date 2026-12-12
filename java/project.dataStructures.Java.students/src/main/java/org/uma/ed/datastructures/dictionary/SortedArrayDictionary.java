@@ -246,7 +246,6 @@ public class SortedArrayDictionary<K, V>
 			}
 			elements[f.index] = entry;
 			size++;
-
 		}
 	}
 

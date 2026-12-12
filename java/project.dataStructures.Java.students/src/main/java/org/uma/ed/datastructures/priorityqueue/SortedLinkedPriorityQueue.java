@@ -204,7 +204,7 @@ public class SortedLinkedPriorityQueue<T>
 	 */
 	@Override
 	public boolean isEmpty() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return(size == 0);
 	}
 
 	/**
@@ -213,7 +213,8 @@ public class SortedLinkedPriorityQueue<T>
 	 */
 	@Override
 	public void clear() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		first = null;
+		size = 0;
 	}
 
 	/**
@@ -222,7 +223,7 @@ public class SortedLinkedPriorityQueue<T>
 	 */
 	@Override
 	public int size() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return size;
 	}
 
 	/**
@@ -231,7 +232,7 @@ public class SortedLinkedPriorityQueue<T>
 	 */
 	@Override
 	public T first() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return first.element;
 	}
 
 	/**
@@ -240,7 +241,11 @@ public class SortedLinkedPriorityQueue<T>
 	 */
 	@Override
 	public void dequeue() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		if(isEmpty()) {
+			throw new EmptyPriorityQueueException("dequeue on empty queue");
+		}
+		first = first.next;
+		size--;
 	}
 
 	/**
@@ -251,7 +256,17 @@ public class SortedLinkedPriorityQueue<T>
 	 */
 	@Override
 	public void enqueue(T element) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		Node<T> temp = first;
+		while(temp != null && temp.next != null && comparator().compare(temp.element, element) > 0) {
+			temp = temp.next;
+		}
+		if(temp == null) {
+			first = new Node<T>(element, null);
+		} else {
+			Node<T> temp2 = new Node<T>(element, temp.next);
+			temp.next = temp2;
+		}
+		size++;
 	}
 
 	/**
