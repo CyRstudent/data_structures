@@ -1,5 +1,6 @@
 package org.uma.ed.datastructures.tree;
 
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.NoSuchElementException;
 import org.uma.ed.datastructures.list.JDKArrayList;
@@ -76,7 +77,12 @@ public final class Tree {
 	 * @return the total number of nodes in the tree.
 	 */
 	public static <T> int size(Node<T> root) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		if(root == null) return 0;
+		int res = 1;
+		for(Node<T> child : root.children) {
+			res += size(child);
+		}
+		return res;
 	}
 
 	/**
@@ -90,7 +96,14 @@ public final class Tree {
 	 * @return the height of the tree.
 	 */
 	public static <T> int height(Node<T> root) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		int res = 0;
+		for(Node<T> child : root.children) {
+			int n = height(child);
+			if(n > res) {
+				res = n;
+			}
+		}
+		return res + 1;
 	}
 
 	/**
@@ -100,7 +113,11 @@ public final class Tree {
 	 * @return the sum of all integer elements in the tree.
 	 */
 	public static int sum(Node<Integer> root) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		int res = root.element;
+		for(Node<Integer> child : root.children) {
+			res += sum(child);
+		}
+		return res;
 	}
 
 	/**
@@ -113,7 +130,17 @@ public final class Tree {
 	 * @throws NoSuchElementException if the tree is empty.
 	 */
 	public static <T> T maximum(Node<T> root, Comparator<T> comparator) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		if(root == null) {
+			throw new NoSuchElementException("maximum on empty tree");
+		}
+		T res = root.element;
+		for(Node<T> child : root.children) {
+			T temp = maximum(child, comparator);
+			if(comparator.compare(res, temp) < 0) {
+				res = temp;
+			}
+		}
+		return res;
 	}
 
 	/**
@@ -125,7 +152,14 @@ public final class Tree {
 	 * @return the number of times the element appears in the tree.
 	 */
 	public static <T> int count(Node<T> root, T element) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		int res = 0;
+		if(element.equals(root)) {
+			res++;
+		}
+		for(Node<T> child : root.children) {
+			res += count(child, element);
+		}
+		return res;
 	}
 
 	/**
@@ -142,7 +176,13 @@ public final class Tree {
 	}
 
 	private static <T> void collectLeaves(Node<T> node, List<T> leavesList) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		if(node.children.isEmpty()) {
+			leavesList.append(node.element);
+		} else {
+			for(Node<T> child : node.children) {
+				collectLeaves(child, leavesList);
+			}
+		}
 	}
 
 	/**
@@ -159,7 +199,10 @@ public final class Tree {
 	}
 
 	private static <T> void buildPreorder(Node<T> node, List<T> traversal) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		traversal.append(node.element);
+		for(Node<T> child : node.children) {
+			buildPreorder(child, traversal);
+		}
 	}
 
 	/**
@@ -176,7 +219,10 @@ public final class Tree {
 	}
 
 	private static <T> void buildPostorder(Node<T> node, List<T> traversal) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		for(Node<T> child : node.children) {
+			buildPostorder(child, traversal);
+		}
+		traversal.append(node.element);
 	}
 
 	/**
@@ -187,6 +233,21 @@ public final class Tree {
 	 * @return a {@code List} containing the elements in breadth-first sequence.
 	 */
 	public static <T> List<T> breadthFirst(Node<T> root) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		List<T> res = JDKArrayList.empty();
+		res.append(root.element);
+		List<Node<T>> toVisit = root.children;
+		while(!toVisit.isEmpty()) {
+			List<Node<T>> cp = JDKArrayList.copyOf(toVisit);
+			toVisit.clear();
+			for(Node<T> child : cp) {
+				res.append(child.element);
+				if(!child.children.isEmpty()) {
+					for(Node<T> child2 : child.children) {
+						toVisit.append(child2);
+					}
+				}
+			}
+		}
+		return res;
 	}
 }
