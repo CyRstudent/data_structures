@@ -1,7 +1,9 @@
 package org.uma.ed.datastructures.searchtree;
 
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.Iterator;
+import java.util.List;
 import java.util.NoSuchElementException;
 import org.uma.ed.datastructures.either.Either;
 import org.uma.ed.datastructures.stack.JDKStack;
@@ -92,7 +94,11 @@ public class BST<K> implements SearchTree<K> {
 	 * <p> Time complexity: O(n^2) in the worst case, due to repeated insertions.
 	 */
 	public static <K> BST<K> copyOf(SearchTree<K> that) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		BST<K> res = new BST<>(that.comparator());
+		for (K key : that.preOrder()) {
+			res.insert(key);
+		}
+		return res;
 	}
 
 	/**
@@ -100,11 +106,15 @@ public class BST<K> implements SearchTree<K> {
 	 * <p> Time complexity: O(n), where n is the number of nodes.
 	 */
 	public static <K> BST<K> copyOf(BST<K> that) {
-		return new BST<>(that.comparator, copyOf(that.root), that.size);
+		return new BST<>(that.comparator(), copyOf(that.root), that.size());
 	}
 
 	private static <K> Node<K> copyOf(Node<K> node) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		if (node == null) return null;
+		Node<K> res = new Node<K>(node.key);
+		res.left = copyOf(node.left);
+		res.right = copyOf(node.right);
+		return res;
 	}
 
 	/**
@@ -113,7 +123,8 @@ public class BST<K> implements SearchTree<K> {
 	 */
 	@Override
 	public void clear() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		root = null;
+		size = 0;
 	}
 
 	/**
@@ -131,7 +142,7 @@ public class BST<K> implements SearchTree<K> {
 	 */
 	@Override
 	public boolean isEmpty() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return size == 0;
 	}
 
 	/**
@@ -140,7 +151,7 @@ public class BST<K> implements SearchTree<K> {
 	 */
 	@Override
 	public int size() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return size;
 	}
 
 	/**
@@ -168,7 +179,17 @@ public class BST<K> implements SearchTree<K> {
 	}
 
 	private Node<K> insert(Node<K> node, K key) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		if (node == null) {
+			size++;
+			return new Node<K>(key);
+		}
+		int cmp = comparator().compare(key, node.key);
+		if (cmp < 0) {
+			node.left = insert(node.left, key);
+		} else if (cmp > 0) {
+			node.right = insert(node.right, key);
+		}
+		return node;
 	}
 
 	/**
@@ -177,7 +198,21 @@ public class BST<K> implements SearchTree<K> {
 	 */
 	@Override
 	public K search(K key) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		if (isEmpty()) {
+			return null;
+		}
+		Node<K> temp = root;
+		while (!temp.key.equals(key)) {
+			if (comparator.compare(key, temp.key) < 0) {
+				temp = temp.left;
+			} else {
+				temp = temp.right;
+			}
+			if (temp == null) {
+				return null;
+			}
+		}
+		return temp.key;
 	}
 
 	/**
@@ -186,7 +221,7 @@ public class BST<K> implements SearchTree<K> {
 	 */
 	@Override
 	public boolean contains(K key) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return search(key) != null;
 	}
 
 	/**
@@ -198,9 +233,41 @@ public class BST<K> implements SearchTree<K> {
 		root = delete(root, key);
 	}
 
+	private List<Node<K>> generateChildren(Node<K> parent) {
+		List<Node<K>> res = new ArrayList<>();
+		if (parent.left != null) {
+			res.add(parent.left);
+		}
+		if (parent.right != null) {
+			res.add(parent.right);
+		}
+		return res;
+	}
+
 	// returns modified tree
 	private Node<K> delete(Node<K> node, K key) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		if (node == null) {
+			return node;
+		}
+		int cmp = comparator.compare(node.key, key);
+		if (cmp > 0) {
+			node.left = delete(node.left, key);
+			return node;
+		} else if (cmp < 0) {
+			node.right = delete(node.right, key);
+			return node;
+		} else {
+			size--;
+			List<Node<K>> existingChildren = generateChildren(node);
+			if (existingChildren.isEmpty()) {
+				return null;
+			} else if (existingChildren.size() == 1) {
+				return existingChildren.get(0);
+			} else {
+				node.right = split(node.right, node);
+				return node;
+			}
+		}
 	}
 
 	/**
@@ -225,7 +292,14 @@ public class BST<K> implements SearchTree<K> {
 	 */
 	@Override
 	public K minimum() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		if (isEmpty()) {
+			throw new EmptySearchTreeException("minimum on empty bst");
+		}
+		Node<K> temp = root;
+		while (temp.left != null) {
+			temp = temp.left;
+		}
+		return temp.key;
 	}
 
 	/**
@@ -234,7 +308,14 @@ public class BST<K> implements SearchTree<K> {
 	 */
 	@Override
 	public K maximum() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		if (isEmpty()) {
+			throw new EmptySearchTreeException("maximum on empty bst");
+		}
+		Node<K> temp = root;
+		while (temp.right != null) {
+			temp = temp.right;
+		}
+		return temp.key;
 	}
 
 	/**
@@ -243,7 +324,7 @@ public class BST<K> implements SearchTree<K> {
 	 */
 	@Override
 	public void deleteMinimum() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		delete(minimum());
 	}
 
 	/**
@@ -252,7 +333,7 @@ public class BST<K> implements SearchTree<K> {
 	 */
 	@Override
 	public void deleteMaximum() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		delete(maximum());
 	}
 
 	// An abstract base for traversal iterators

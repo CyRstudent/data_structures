@@ -154,17 +154,17 @@ public class WBLeftistHeap<T> implements Heap<T> {
 		JDKArrayList<Node<T>> nodes
 	) {
 		WBLeftistHeap<T> res = new WBLeftistHeap<>(comparator);
-		if(nodes.isEmpty()) {
+		if (nodes.isEmpty()) {
 			return res;
 		}
-		while(nodes.size() > 1) {
+		while (nodes.size() > 1) {
 			JDKArrayList<Node<T>> nextRound = JDKArrayList.empty();
 			int i = 0;
-			while(i < nodes.size() - 1) {
+			while (i < nodes.size() - 1) {
 				nextRound.append(res.merge(nodes.get(i), nodes.get(i + 1)));
 				i += 2;
 			}
-			if(i == nodes.size() - 1) {
+			if (i == nodes.size() - 1) {
 				nextRound.append(nodes.get(i));
 			}
 			nodes = nextRound;
@@ -182,7 +182,7 @@ public class WBLeftistHeap<T> implements Heap<T> {
 	}
 
 	private static <T> Node<T> copyOf(Node<T> node) {
-		if(node == null) return node;
+		if (node == null) return node;
 		return new Node<T>(
 			node.element,
 			node.weight,
@@ -287,7 +287,7 @@ public class WBLeftistHeap<T> implements Heap<T> {
 	 */
 	@Override
 	public T minimum() {
-		if(isEmpty()) {
+		if (isEmpty()) {
 			throw new EmptyHeapException("minimum on empty heap");
 		}
 		return root.element;
@@ -299,11 +299,10 @@ public class WBLeftistHeap<T> implements Heap<T> {
 	 */
 	@Override
 	public void deleteMinimum() {
-		if(isEmpty()) {
+		if (isEmpty()) {
 			throw new EmptyHeapException("minimum on empty heap");
 		}
 		root = merge(root.right, root.left);
-
 	}
 
 	@Override
