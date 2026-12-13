@@ -204,7 +204,7 @@ public class SortedLinkedPriorityQueue<T>
 	 */
 	@Override
 	public boolean isEmpty() {
-		return(size == 0);
+		return size == 0;
 	}
 
 	/**
@@ -241,7 +241,7 @@ public class SortedLinkedPriorityQueue<T>
 	 */
 	@Override
 	public void dequeue() {
-		if(isEmpty()) {
+		if (isEmpty()) {
 			throw new EmptyPriorityQueueException("dequeue on empty queue");
 		}
 		first = first.next;
@@ -257,10 +257,14 @@ public class SortedLinkedPriorityQueue<T>
 	@Override
 	public void enqueue(T element) {
 		Node<T> temp = first;
-		while(temp != null && temp.next != null && comparator().compare(temp.element, element) > 0) {
+		while (
+			temp != null &&
+			temp.next != null &&
+			comparator().compare(temp.element, element) > 0
+		) {
 			temp = temp.next;
 		}
-		if(temp == null) {
+		if (temp == null) {
 			first = new Node<T>(element, null);
 		} else {
 			Node<T> temp2 = new Node<T>(element, temp.next);

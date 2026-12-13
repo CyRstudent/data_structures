@@ -96,7 +96,7 @@ public final class BinaryTree {
 	 * @return the total number of nodes in the tree.
 	 */
 	public static <T> int size(Node<T> root) {
-		if(root == null) {
+		if (root == null) {
 			return 0;
 		}
 		int res = 1;
@@ -116,7 +116,7 @@ public final class BinaryTree {
 	 * @return the height of the tree.
 	 */
 	public static <T> int height(Node<T> root) {
-		if(root == null) {
+		if (root == null) {
 			return 0;
 		}
 		int res = 1 + Math.max(height(root.left), height(root.right));
@@ -131,10 +131,10 @@ public final class BinaryTree {
 	 */
 	public static int sum(Node<Integer> root) {
 		int res = root.element;
-		if(root.left != null) {
+		if (root.left != null) {
 			res += sum(root.left);
 		}
-		if(root.right != null) {
+		if (root.right != null) {
 			res += sum(root.right);
 		}
 		return res;
@@ -150,16 +150,16 @@ public final class BinaryTree {
 	 * @throws NoSuchElementException if the tree is empty.
 	 */
 	public static <T> T maximum(Node<T> root, Comparator<T> comparator) {
-		if(root == null) {
+		if (root == null) {
 			throw new NoSuchElementException("maximum on empty tree");
 		}
 		T res = root.element;
 		T temp = maximum(root.left, comparator);
-		if(root.left != null && comparator.compare(res, temp) < 0) {
+		if (root.left != null && comparator.compare(res, temp) < 0) {
 			res = temp;
 		}
 		temp = maximum(root.right, comparator);
-		if(root.left != null && comparator.compare(res, temp) < 0) {
+		if (root.left != null && comparator.compare(res, temp) < 0) {
 			res = temp;
 		}
 		return res;
@@ -175,10 +175,10 @@ public final class BinaryTree {
 	 */
 	public static <T> int count(Node<T> root, T element) {
 		int res = 0;
-		if(root == null) {
+		if (root == null) {
 			return res;
 		}
-		if(element.equals(root.element)) {
+		if (element.equals(root.element)) {
 			res++;
 		}
 		res += count(root.left, element);
@@ -201,14 +201,15 @@ public final class BinaryTree {
 
 	private static <T> List<Node<T>> getChild(Node<T> root) {
 		List<Node<T>> res = JDKArrayList.empty();
-		if(root.left != null) {
+		if (root.left != null) {
 			res.append(root.left);
 		}
-		if(root.right != null) {
+		if (root.right != null) {
 			res.append(root.right);
 		}
 		return res;
 	}
+
 	/**
 	 * Helper method to recursively collect leaf elements.
 	 *
@@ -217,10 +218,10 @@ public final class BinaryTree {
 	 */
 	private static <T> void collectLeaves(Node<T> node, List<T> leavesList) {
 		List<Node<T>> nonNullChild = getChild(node);
-		if(nonNullChild.isEmpty()) {
+		if (nonNullChild.isEmpty()) {
 			leavesList.append(node.element);
 		} else {
-			for(Node<T> child : nonNullChild) {
+			for (Node<T> child : nonNullChild) {
 				collectLeaves(child, leavesList);
 			}
 		}
@@ -242,7 +243,7 @@ public final class BinaryTree {
 	private static <T> void buildPreorder(Node<T> node, List<T> traversal) {
 		traversal.append(node.element);
 		List<Node<T>> nch = getChild(node);
-		for(Node<T> ch : nch) {
+		for (Node<T> ch : nch) {
 			buildPreorder(ch, traversal);
 		}
 	}
@@ -262,7 +263,7 @@ public final class BinaryTree {
 
 	private static <T> void buildPostorder(Node<T> node, List<T> traversal) {
 		List<Node<T>> nch = getChild(node);
-		for(Node<T> ch : nch) {
+		for (Node<T> ch : nch) {
 			buildPreorder(ch, traversal);
 		}
 		traversal.append(node.element);
@@ -282,11 +283,11 @@ public final class BinaryTree {
 	}
 
 	private static <T> void buildInorder(Node<T> node, List<T> traversal) {
-		if(node.left != null) {
+		if (node.left != null) {
 			buildInorder(node.left, traversal);
 		}
 		traversal.append(node.element);
-		if(node.right != null) {
+		if (node.right != null) {
 			buildInorder(node.right, traversal);
 		}
 	}
@@ -302,14 +303,14 @@ public final class BinaryTree {
 		List<T> res = JDKArrayList.empty();
 		res.append(root.element);
 		List<Node<T>> nch = getChild(root);
-		while(!nch.isEmpty()) {
+		while (!nch.isEmpty()) {
 			List<Node<T>> cp = JDKArrayList.copyOf(nch);
 			nch.clear();
-			for(Node<T> child : cp) {
+			for (Node<T> child : cp) {
 				res.append(child.element);
 				List<Node<T>> temp = getChild(child);
-				if(!temp.isEmpty()) {
-					for(Node<T> child2 : temp) {
+				if (!temp.isEmpty()) {
+					for (Node<T> child2 : temp) {
 						nch.append(child2);
 					}
 				}

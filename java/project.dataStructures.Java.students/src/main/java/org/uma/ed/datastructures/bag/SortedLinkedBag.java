@@ -60,7 +60,7 @@ public class SortedLinkedBag<T>
 	private void deleteNode(Node<T> previous) {
 		Node<T> target = previous.next;
 		previous.next = target.next;
-		if(target.equals(last)) {
+		if (target.equals(last)) {
 			last = previous;
 		}
 		target = null;
@@ -173,7 +173,7 @@ public class SortedLinkedBag<T>
 	 */
 	@Override
 	public boolean isEmpty() {
-		return (size == 0);
+		return size == 0;
 	}
 
 	/**
@@ -257,19 +257,18 @@ public class SortedLinkedBag<T>
 	@Override
 	public void insert(T element) {
 		Finder f = new Finder(element);
-		if(f.found) {
+		if (f.found) {
 			f.current.occurrences++;
 		} else {
 			Node<T> el = new Node<T>(element, 1, f.current);
-			if(f.previous == null) {
+			if (f.previous == null) {
 				first = el;
 			} else {
 				f.previous.next = el;
 			}
-			if(el.next == null) {
+			if (el.next == null) {
 				last = el;
 			}
-
 		}
 		size++;
 	}
@@ -281,9 +280,9 @@ public class SortedLinkedBag<T>
 	@Override
 	public void delete(T element) {
 		Finder f = new Finder(element);
-		if(f.found) {
+		if (f.found) {
 			f.current.occurrences--;
-			if(f.current.occurrences == 0) {
+			if (f.current.occurrences == 0) {
 				f.current = f.current.next;
 			}
 			size--;
@@ -297,7 +296,7 @@ public class SortedLinkedBag<T>
 	@Override
 	public int occurrences(T element) {
 		Finder f = new Finder(element);
-		if(!f.found) {
+		if (!f.found) {
 			return 0;
 		}
 		return f.current.occurrences;
@@ -309,7 +308,7 @@ public class SortedLinkedBag<T>
 	 */
 	@Override
 	public T minimum() {
-		if(isEmpty()) {
+		if (isEmpty()) {
 			throw new NoSuchElementException("minimum on empty bag");
 		}
 		return first.element;
@@ -321,7 +320,7 @@ public class SortedLinkedBag<T>
 	 */
 	@Override
 	public T maximum() {
-		if(isEmpty()) {
+		if (isEmpty()) {
 			throw new NoSuchElementException("maximum on empty bag");
 		}
 		return last.element;
@@ -354,13 +353,13 @@ public class SortedLinkedBag<T>
 
 		@Override
 		public T next() {
-			if(occurrencesLeft > 0) {
+			if (occurrencesLeft > 0) {
 				occurrencesLeft--;
 				T e = currentNode.element;
-				if(occurrencesLeft == 0) currentNode = currentNode.next;
+				if (occurrencesLeft == 0) currentNode = currentNode.next;
 				return e;
 			} else {
-				if(!hasNext()) {
+				if (!hasNext()) {
 					throw new NoSuchElementException("next on empty iterator");
 				}
 				occurrencesLeft = currentNode.occurrences;
@@ -405,24 +404,30 @@ public class SortedLinkedBag<T>
 	 * Efficiently modifies this bag to be the union with another {@code SortedLinkedBag}.
 	 */
 	public void union(SortedLinkedBag<T> that) {
-		if(that.isEmpty()) return;
-		if(!that.comparator().equals(comparator())) {
-			throw new IllegalArgumentException("union with different comparator");
+		if (that.isEmpty()) return;
+		if (!that.comparator().equals(comparator())) {
+			throw new IllegalArgumentException(
+				"union with different comparator"
+			);
 		}
 		Comparator<T> cmp = comparator();
 		Node<T> sentinel = new Node<T>(null, 0, first);
 		Node<T> prev = sentinel;
 		Node<T> track1 = first;
 		Node<T> track2 = that.first;
-		while(track1 != null && track2 != null) {
+		while (track1 != null && track2 != null) {
 			int res = cmp.compare(track1.element, track2.element);
-			if(res > 0) {
+			if (res > 0) {
 				size += track2.occurrences;
-				Node<T> temp = new Node<T>(track2.element, track2.occurrences, prev.next);
+				Node<T> temp = new Node<T>(
+					track2.element,
+					track2.occurrences,
+					prev.next
+				);
 				prev.next = temp;
 				prev = prev.next;
 				track2 = track2.next;
-			} else if(res == 0) {
+			} else if (res == 0) {
 				track1.occurrences += track2.occurrences;
 				size += track2.occurrences;
 				prev = track1;
@@ -433,8 +438,12 @@ public class SortedLinkedBag<T>
 				track1 = track1.next;
 			}
 		}
-		while(track2 != null) {
-			Node<T> temp = new Node<T>(track2.element, track2.occurrences, prev.next);
+		while (track2 != null) {
+			Node<T> temp = new Node<T>(
+				track2.element,
+				track2.occurrences,
+				prev.next
+			);
 			prev.next = temp;
 			prev = prev.next;
 			track2 = track2.next;
@@ -449,12 +458,15 @@ public class SortedLinkedBag<T>
 	 */
 	public void intersection(Bag<T> bag) {
 		T current = null;
-		for(T x : bag) {
-			if(!x.equals(current)) {
+		for (T x : bag) {
+			if (!x.equals(current)) {
 				current = x;
 				Finder f = new Finder(current);
-				if(f.found) {
-					f.current.occurrences = Math.min(bag.occurrences(current), f.current.occurrences);
+				if (f.found) {
+					f.current.occurrences = Math.min(
+						bag.occurrences(current),
+						f.current.occurrences
+					);
 				}
 			}
 		}
@@ -464,26 +476,31 @@ public class SortedLinkedBag<T>
 	 * Efficiently modifies this bag to be the intersection with another {@code SortedLinkedBag}.
 	 */
 	public void intersection(SortedLinkedBag<T> that) {
-		if(that.isEmpty()) {
+		if (that.isEmpty()) {
 			clear();
 		}
-		if(!that.comparator().equals(comparator())) {
-			throw new IllegalArgumentException("intersection with different comparator");
+		if (!that.comparator().equals(comparator())) {
+			throw new IllegalArgumentException(
+				"intersection with different comparator"
+			);
 		}
 		Node<T> track1 = first;
 		Node<T> track2 = that.first;
 		Node<T> sentinel = new Node<T>(null, 0, first);
 		Node<T> prev = sentinel;
 		size = 0;
-		while(track1 != null && track2 != null) {
+		while (track1 != null && track2 != null) {
 			int cmp = comparator().compare(track1.element, track2.element);
-			if(cmp == 0) {
-				track1.occurrences = Math.min(track1.occurrences, track2.occurrences);
+			if (cmp == 0) {
+				track1.occurrences = Math.min(
+					track1.occurrences,
+					track2.occurrences
+				);
 				size += track1.occurrences;
 				track1 = track1.next;
 				track2 = track2.next;
 				prev = prev.next;
-			} else if(cmp > 0) {
+			} else if (cmp > 0) {
 				track2 = track2.next;
 			} else {
 				track1 = track1.next;
@@ -491,7 +508,7 @@ public class SortedLinkedBag<T>
 				prev.next = track1;
 			}
 		}
-		while(track1 != null) {
+		while (track1 != null) {
 			track1 = track1.next;
 			deleteNode(prev);
 			prev.next = track1;
@@ -503,7 +520,7 @@ public class SortedLinkedBag<T>
 	 * Modifies this bag to be the difference with the given bag. Inefficient.
 	 */
 	public void difference(Bag<T> bag) {
-		for(T x : bag) {
+		for (T x : bag) {
 			delete(x);
 		}
 	}
@@ -512,9 +529,11 @@ public class SortedLinkedBag<T>
 	 * Efficiently modifies this bag to be the difference with another {@code SortedLinkedBag}.
 	 */
 	public void difference(SortedLinkedBag<T> that) {
-		if(that.isEmpty()) return;
-		if(!that.comparator().equals(comparator())) {
-			throw new IllegalArgumentException("difference with different comparator");
+		if (that.isEmpty()) return;
+		if (!that.comparator().equals(comparator())) {
+			throw new IllegalArgumentException(
+				"difference with different comparator"
+			);
 		}
 		Comparator<T> cmp = comparator();
 		Node<T> sentinel = new Node<T>(null, 0, first);
@@ -522,11 +541,11 @@ public class SortedLinkedBag<T>
 		Node<T> track1 = first;
 		Node<T> track2 = that.first;
 		size = 0;
-		while(track1 != null && track2 != null) {
+		while (track1 != null && track2 != null) {
 			int res = cmp.compare(track1.element, track2.element);
-			if(res == 0) {
+			if (res == 0) {
 				track1.occurrences -= track2.occurrences;
-				if(track1.occurrences <= 0) {
+				if (track1.occurrences <= 0) {
 					deleteNode(prev);
 					track1 = track1.next;
 				} else {
@@ -535,7 +554,7 @@ public class SortedLinkedBag<T>
 					prev = prev.next;
 				}
 				track2 = track2.next;
-			} else if(res < 0) {
+			} else if (res < 0) {
 				size += track1.occurrences;
 				track1 = track1.next;
 				prev = prev.next;
@@ -543,12 +562,11 @@ public class SortedLinkedBag<T>
 				track2 = track2.next;
 			}
 		}
-		while(track1 != null) {
+		while (track1 != null) {
 			size += track1.occurrences;
 			track1 = track1.next;
 			prev = prev.next;
 		}
 		first = sentinel.next;
-
 	}
 }

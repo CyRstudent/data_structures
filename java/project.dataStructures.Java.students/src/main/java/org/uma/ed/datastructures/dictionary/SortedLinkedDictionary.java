@@ -150,21 +150,20 @@ public class SortedLinkedDictionary<K, V>
 		SortedDictionary<K, V> that
 	) {
 		SortedLinkedDictionary<K, V> res = empty(that.comparator());
-		if(that.isEmpty()) {
+		if (that.isEmpty()) {
 			return res;
 		}
 		Iterator<Entry<K, V>> it = that.iterator();
 		Node<K, V> sentinel = new Node<K, V>(it.next(), null);
 		res.first = sentinel;
 		res.size = 1;
-		while(it.hasNext()) {
+		while (it.hasNext()) {
 			sentinel.next = new Node<K, V>(it.next(), null);
 			sentinel = sentinel.next;
 			res.size++;
 		}
 		res.last = sentinel;
 		return res;
-
 	}
 
 	/**
@@ -173,7 +172,7 @@ public class SortedLinkedDictionary<K, V>
 	 */
 	@Override
 	public boolean isEmpty() {
-		return (size == 0);
+		return size == 0;
 	}
 
 	/**
@@ -224,7 +223,7 @@ public class SortedLinkedDictionary<K, V>
 	@Override
 	public void insert(Entry<K, V> entry) {
 		Finder f = new Finder(entry.key());
-		if(f.found) {
+		if (f.found) {
 			f.current.entry = entry;
 		} else {
 			Node<K, V> temp = new Node<>(entry, f.current);
@@ -240,7 +239,7 @@ public class SortedLinkedDictionary<K, V>
 	@Override
 	public V valueOf(K key) {
 		Finder f = new Finder(key);
-		if(!f.found) return null;
+		if (!f.found) return null;
 		return f.current.entry.value();
 	}
 
@@ -261,7 +260,7 @@ public class SortedLinkedDictionary<K, V>
 	@Override
 	public void delete(K key) {
 		Finder f = new Finder(key);
-		if(f.found) {
+		if (f.found) {
 			f.previous.next = f.current.next;
 			size--;
 		}

@@ -153,19 +153,28 @@ public class SortedArrayBag<T>
 	}
 
 	/**
-	* Changes by the desired amount that thing
- 	*/
-	private static <T> void changeBy(int index, SortedArrayBag<T> target, int ch) {
-		if(index >= target.bins) {
+	 * Changes by the desired amount that thing
+	 */
+	private static <T> void changeBy(
+		int index,
+		SortedArrayBag<T> target,
+		int ch
+	) {
+		if (index >= target.bins) {
 			throw new NoSuchElementException("Invalid index");
 		}
 		Bin<T> temp = target.elements[index];
-		if(ch < 0 && temp.occurrences() < (ch*-1)) {
-			throw new IllegalArgumentException("ocurrences cannot be lower than desired change amount");
+		if (ch < 0 && temp.occurrences() < ch * -1) {
+			throw new IllegalArgumentException(
+				"ocurrences cannot be lower than desired change amount"
+			);
 		}
-		target.elements[index] = Bin.of(temp.element(), temp.occurrences() + ch);
-		if(target.elements[index].occurrences() == 0) {
-			for(int i = index; i < target.bins - 1; i++) {
+		target.elements[index] = Bin.of(
+			temp.element(),
+			temp.occurrences() + ch
+		);
+		if (target.elements[index].occurrences() == 0) {
+			for (int i = index; i < target.bins - 1; i++) {
 				target.elements[i] = target.elements[i + 1];
 			}
 			target.elements[target.bins - 1] = null;
@@ -173,9 +182,11 @@ public class SortedArrayBag<T>
 		}
 		target.size += ch;
 	}
+
 	private void changeBy(int index, int ch) {
 		changeBy(index, this, ch);
 	}
+
 	/**
 	 * Creates a new {@code SortedArrayBag} from any {@code SortedBag}.
 	 * This is an efficient O(m) operation that leverages the sorted nature of the source.
@@ -187,10 +198,12 @@ public class SortedArrayBag<T>
 			that.size() > 0 ? that.size() : DEFAULT_INITIAL_CAPACITY
 		);
 		Iterator<T> it = that.iterator();
-		while(it.hasNext()) {
+		while (it.hasNext()) {
 			T e = it.next();
-			if(res.bins == 0
-				|| res.comparator()
+			if (
+				res.bins == 0 ||
+				res
+					.comparator()
 					.compare(e, res.elements[res.bins - 1].element()) > 0
 			) {
 				res.elements[res.bins] = Bin.of(e, 1);
@@ -249,20 +262,20 @@ public class SortedArrayBag<T>
 	@Override
 	public int occurrences(T element) {
 		Finder f = new Finder(element);
-		if(!f.found) return 0;
+		if (!f.found) return 0;
 		return elements[f.index].occurrences();
 	}
 
 	@Override
 	public void insert(T element) {
 		Finder f = new Finder(element);
-		if(f.found) {
+		if (f.found) {
 			changeBy(f.index, 1);
 		} else {
 			ensureCapacity();
 			Bin<T> temp = new Bin<T>(element, 1);
 			bins++;
-			for(int i = bins - 1; i >= f.index; i--) {
+			for (int i = bins - 1; i >= f.index; i--) {
 				elements[i + 1] = elements[i];
 			}
 			elements[f.index] = temp;
@@ -273,14 +286,14 @@ public class SortedArrayBag<T>
 	@Override
 	public void delete(T element) {
 		Finder f = new Finder(element);
-		if(f.found) {
+		if (f.found) {
 			changeBy(f.index, -1);
 		}
 	}
 
 	@Override
 	public void clear() {
-		for(int i = 0; i < bins; i++) {
+		for (int i = 0; i < bins; i++) {
 			elements[i] = null;
 		}
 		size = 0;
@@ -289,7 +302,7 @@ public class SortedArrayBag<T>
 
 	@Override
 	public T minimum() {
-		if(bins == 0) {
+		if (bins == 0) {
 			throw new NoSuchElementException("minimum on empty bag");
 		}
 		return elements[0].element();
@@ -297,7 +310,7 @@ public class SortedArrayBag<T>
 
 	@Override
 	public T maximum() {
-		if(bins == 0) {
+		if (bins == 0) {
 			throw new NoSuchElementException("maximum on empty bag");
 		}
 		return elements[bins - 1].element();
@@ -329,13 +342,13 @@ public class SortedArrayBag<T>
 
 		@Override
 		public T next() {
-			if(occurrencesLeft > 0) {
+			if (occurrencesLeft > 0) {
 				occurrencesLeft--;
 				T e = elements[binIndex].element();
-				if(occurrencesLeft == 0) binIndex++;
+				if (occurrencesLeft == 0) binIndex++;
 				return e;
 			} else {
-				if(!hasNext()) {
+				if (!hasNext()) {
 					throw new NoSuchElementException("next on empty iterator");
 				}
 				occurrencesLeft = elements[binIndex].occurrences();

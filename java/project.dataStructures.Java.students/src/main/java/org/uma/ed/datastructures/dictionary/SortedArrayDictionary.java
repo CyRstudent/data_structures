@@ -173,7 +173,7 @@ public class SortedArrayDictionary<K, V>
 	) {
 		SortedArrayDictionary<K, V> res = empty(dict.comparator());
 		res.size = dict.size;
-		for(int i = 0; i < dict.size; i++) {
+		for (int i = 0; i < dict.size; i++) {
 			res.elements[i] = dict.elements[i];
 		}
 		return res;
@@ -186,7 +186,7 @@ public class SortedArrayDictionary<K, V>
 
 	@Override
 	public boolean isEmpty() {
-		return (size == 0);
+		return size == 0;
 	}
 
 	@Override
@@ -218,7 +218,7 @@ public class SortedArrayDictionary<K, V>
 	@Override
 	public V valueOf(K key) {
 		Finder f = new Finder(key);
-		if(!f.found) return null;
+		if (!f.found) return null;
 		return elements[f.index].value();
 	}
 
@@ -237,11 +237,11 @@ public class SortedArrayDictionary<K, V>
 	@Override
 	public void insert(Entry<K, V> entry) {
 		Finder f = new Finder(entry.key());
-		if(f.found) {
+		if (f.found) {
 			elements[f.index] = entry;
 		} else {
 			ensureCapacity();
-			for(int i = size; i > f.index; i--) {
+			for (int i = size; i > f.index; i--) {
 				elements[i] = elements[i - 1];
 			}
 			elements[f.index] = entry;
@@ -252,8 +252,8 @@ public class SortedArrayDictionary<K, V>
 	@Override
 	public void delete(K key) {
 		Finder f = new Finder(key);
-		if(f.found) {
-			for(int i = f.index; i < size - 1; i++) {
+		if (f.found) {
+			for (int i = f.index; i < size - 1; i++) {
 				elements[i] = elements[i + 1];
 			}
 			size--;
@@ -263,7 +263,7 @@ public class SortedArrayDictionary<K, V>
 
 	@Override
 	public void clear() {
-		for(int i = 0; i < size; i++) {
+		for (int i = 0; i < size; i++) {
 			elements[i] = null;
 		}
 		size = 0;
@@ -271,7 +271,7 @@ public class SortedArrayDictionary<K, V>
 
 	@Override
 	public Entry<K, V> minimum() {
-		if(isEmpty()) {
+		if (isEmpty()) {
 			throw new NoSuchElementException("minimum on empty dictionary");
 		}
 		return elements[0];
@@ -279,7 +279,7 @@ public class SortedArrayDictionary<K, V>
 
 	@Override
 	public Entry<K, V> maximum() {
-		if(isEmpty()) {
+		if (isEmpty()) {
 			throw new NoSuchElementException("maximum on empty dictionary");
 		}
 		return elements[size - 1];

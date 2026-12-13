@@ -262,8 +262,11 @@ public class BinaryHeap<T> implements Heap<T> {
 	 */
 	@SuppressWarnings("unchecked")
 	public static <T> BinaryHeap<T> copyOf(BinaryHeap<T> that) {
-		BinaryHeap<T> res = new BinaryHeap<>(that.comparator(), (that.size > 0) ? that.size : DEFAULT_INITIAL_CAPACITY);
-		for(int i = 0; i < that.size; i++) {
+		BinaryHeap<T> res = new BinaryHeap<>(
+			that.comparator(),
+			that.size > 0 ? that.size : DEFAULT_INITIAL_CAPACITY
+		);
+		for (int i = 0; i < that.size; i++) {
 			res.elements[i] = that.elements[i];
 		}
 		res.size = that.size;
@@ -285,7 +288,7 @@ public class BinaryHeap<T> implements Heap<T> {
 	 */
 	@Override
 	public boolean isEmpty() {
-		return (size == 0);
+		return size == 0;
 	}
 
 	/**
@@ -303,7 +306,7 @@ public class BinaryHeap<T> implements Heap<T> {
 	 */
 	@Override
 	public void clear() {
-		for(int i = 0; i < size; i++) {
+		for (int i = 0; i < size; i++) {
 			elements[i] = null;
 		}
 		size = 0;
@@ -337,11 +340,12 @@ public class BinaryHeap<T> implements Heap<T> {
 	}
 
 	private boolean validIndex(int index) {
-		return (index >= 0 && index < size);
+		return index >= 0 && index < size;
 	}
+
 	// Helper method: Swaps two elements in the internal array.
 	private void swap(int index1, int index2) {
-		if(!validIndex(index1) || !validIndex(index2)) {
+		if (!validIndex(index1) || !validIndex(index2)) {
 			throw new IndexOutOfBoundsException("invalid index in swap");
 		}
 		T temp = elements[index1];
@@ -351,7 +355,7 @@ public class BinaryHeap<T> implements Heap<T> {
 
 	// Helper method: Checks if the node at the given index is the root.
 	private static boolean isRoot(int index) {
-		return (index == 0);
+		return index == 0;
 	}
 
 	// Helper method: Computes the index of the parent of the node at the given index.
@@ -361,22 +365,22 @@ public class BinaryHeap<T> implements Heap<T> {
 
 	// Helper method: Computes the index of the left child of the node at the given index.
 	private static int leftChild(int index) {
-		return (2 * index) + 1;
+		return 2 * index + 1;
 	}
 
 	// Helper method: Computes the index of the right child of the node at the given index.
 	private static int rightChild(int index) {
-		return (2 * index) + 2;
+		return 2 * index + 2;
 	}
 
 	// Helper method: Checks if an index corresponds to a valid node within the heap.
 	private boolean isNode(int index) {
-		return(validIndex(index) && elements[index] != null);
+		return validIndex(index) && elements[index] != null;
 	}
 
 	// Helper method: Checks if the node at the given index has a left child.
 	private boolean hasLeftChild(int index) {
-		return (leftChild(index) < size);
+		return leftChild(index) < size;
 	}
 
 	// Helper method: Checks if the node at the given index is a leaf.
@@ -392,9 +396,9 @@ public class BinaryHeap<T> implements Heap<T> {
 	 * @param index The index of the element to move up.
 	 */
 	private void heapifyUp(int index) {
-		if(isRoot(index)) return;
+		if (isRoot(index)) return;
 		int p = parent(index);
-		if(lessThan(index, p)) {
+		if (lessThan(index, p)) {
 			swap(index, p);
 			heapifyUp(p);
 		}
@@ -406,7 +410,7 @@ public class BinaryHeap<T> implements Heap<T> {
 	 */
 	@Override
 	public T minimum() {
-		if(isEmpty()) {
+		if (isEmpty()) {
 			throw new EmptyHeapException("minimum on empty heap");
 		}
 		return elements[0];
@@ -419,24 +423,24 @@ public class BinaryHeap<T> implements Heap<T> {
 	 * @param index The index of the element to move down.
 	 */
 	private void heapifyDown(int index) {
-		if(isLeaf(index)) {
+		if (isLeaf(index)) {
 			return;
 		}
 		int left = leftChild(index);
 		int right = rightChild(index);
 		int minChild;
-		if(!validIndex(right)) {
+		if (!validIndex(right)) {
 			minChild = left;
 		} else {
-			minChild = (
+			minChild =
 				comparator().compare(elements[left], elements[right]) >= 0
-				) ? right : left;
+					? right
+					: left;
 		}
-		if(comparator().compare(elements[index], elements[minChild]) > 0) {
+		if (comparator().compare(elements[index], elements[minChild]) > 0) {
 			swap(index, minChild);
 			heapifyDown(minChild);
 		}
-
 	}
 
 	/**
@@ -445,7 +449,7 @@ public class BinaryHeap<T> implements Heap<T> {
 	 */
 	@Override
 	public void deleteMinimum() {
-		if(isEmpty()) {
+		if (isEmpty()) {
 			throw new EmptyHeapException("deleteMinimum on empty heap");
 		}
 		swap(0, size - 1);
