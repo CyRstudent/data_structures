@@ -262,7 +262,12 @@ public class BinaryHeap<T> implements Heap<T> {
 	 */
 	@SuppressWarnings("unchecked")
 	public static <T> BinaryHeap<T> copyOf(BinaryHeap<T> that) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		BinaryHeap<T> res = new BinaryHeap<>(that.comparator(), (that.size > 0) ? that.size : DEFAULT_INITIAL_CAPACITY);
+		for(int i = 0; i < that.size; i++) {
+			res.elements[i] = that.elements[i];
+		}
+		res.size = that.size;
+		return res;
 	}
 
 	/**
@@ -271,7 +276,7 @@ public class BinaryHeap<T> implements Heap<T> {
 	 */
 	@Override
 	public Comparator<T> comparator() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return comparator;
 	}
 
 	/**
@@ -280,7 +285,7 @@ public class BinaryHeap<T> implements Heap<T> {
 	 */
 	@Override
 	public boolean isEmpty() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return (size == 0);
 	}
 
 	/**
@@ -289,7 +294,7 @@ public class BinaryHeap<T> implements Heap<T> {
 	 */
 	@Override
 	public int size() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return size;
 	}
 
 	/**
@@ -298,7 +303,10 @@ public class BinaryHeap<T> implements Heap<T> {
 	 */
 	@Override
 	public void clear() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		for(int i = 0; i < size; i++) {
+			elements[i] = null;
+		}
+		size = 0;
 	}
 
 	/**
@@ -317,53 +325,64 @@ public class BinaryHeap<T> implements Heap<T> {
 	 */
 	@Override
 	public void insert(T element) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		ensureCapacity();
+		elements[size] = element;
+		size++;
+		heapifyUp(size - 1);
 	}
 
 	// Helper method: Checks if element at index1 has higher priority (is smaller) than element at index2.
 	private boolean lessThan(int index1, int index2) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return comparator().compare(elements[index1], elements[index2]) < 0;
 	}
 
+	private boolean validIndex(int index) {
+		return (index >= 0 && index < size);
+	}
 	// Helper method: Swaps two elements in the internal array.
 	private void swap(int index1, int index2) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		if(!validIndex(index1) || !validIndex(index2)) {
+			throw new IndexOutOfBoundsException("invalid index in swap");
+		}
+		T temp = elements[index1];
+		elements[index1] = elements[index2];
+		elements[index2] = temp;
 	}
 
 	// Helper method: Checks if the node at the given index is the root.
 	private static boolean isRoot(int index) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return (index == 0);
 	}
 
 	// Helper method: Computes the index of the parent of the node at the given index.
 	private static int parent(int index) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return (index - 1) / 2;
 	}
 
 	// Helper method: Computes the index of the left child of the node at the given index.
 	private static int leftChild(int index) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return (2 * index) + 1;
 	}
 
 	// Helper method: Computes the index of the right child of the node at the given index.
 	private static int rightChild(int index) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return (2 * index) + 2;
 	}
 
 	// Helper method: Checks if an index corresponds to a valid node within the heap.
 	private boolean isNode(int index) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return(validIndex(index) && elements[index] != null);
 	}
 
 	// Helper method: Checks if the node at the given index has a left child.
 	private boolean hasLeftChild(int index) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return (leftChild(index) < size);
 	}
 
 	// Helper method: Checks if the node at the given index is a leaf.
 	// In a complete tree, if there's no left child, there's no right child either.
 	private boolean isLeaf(int index) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return !hasLeftChild(index);
 	}
 
 	/**
@@ -373,7 +392,12 @@ public class BinaryHeap<T> implements Heap<T> {
 	 * @param index The index of the element to move up.
 	 */
 	private void heapifyUp(int index) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		if(isRoot(index)) return;
+		int p = parent(index);
+		if(lessThan(index, p)) {
+			swap(index, p);
+			heapifyUp(p);
+		}
 	}
 
 	/**
@@ -382,7 +406,10 @@ public class BinaryHeap<T> implements Heap<T> {
 	 */
 	@Override
 	public T minimum() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		if(isEmpty()) {
+			throw new EmptyHeapException("minimum on empty heap");
+		}
+		return elements[0];
 	}
 
 	/**
@@ -392,7 +419,24 @@ public class BinaryHeap<T> implements Heap<T> {
 	 * @param index The index of the element to move down.
 	 */
 	private void heapifyDown(int index) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		if(isLeaf(index)) {
+			return;
+		}
+		int left = leftChild(index);
+		int right = rightChild(index);
+		int minChild;
+		if(!validIndex(right)) {
+			minChild = left;
+		} else {
+			minChild = (
+				comparator().compare(elements[left], elements[right]) >= 0
+				) ? right : left;
+		}
+		if(comparator().compare(elements[index], elements[minChild]) > 0) {
+			swap(index, minChild);
+			heapifyDown(minChild);
+		}
+
 	}
 
 	/**
@@ -401,7 +445,13 @@ public class BinaryHeap<T> implements Heap<T> {
 	 */
 	@Override
 	public void deleteMinimum() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		if(isEmpty()) {
+			throw new EmptyHeapException("deleteMinimum on empty heap");
+		}
+		swap(0, size - 1);
+		size--;
+		elements[size] = null;
+		heapifyDown(0);
 	}
 
 	/**
