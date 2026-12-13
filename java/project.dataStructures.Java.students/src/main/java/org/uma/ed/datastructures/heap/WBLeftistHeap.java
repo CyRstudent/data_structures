@@ -153,7 +153,24 @@ public class WBLeftistHeap<T> implements Heap<T> {
 		Comparator<T> comparator,
 		JDKArrayList<Node<T>> nodes
 	) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		WBLeftistHeap<T> res = new WBLeftistHeap<>(comparator);
+		if(nodes.isEmpty()) {
+			return res;
+		}
+		while(nodes.size() > 1) {
+			JDKArrayList<Node<T>> nextRound = JDKArrayList.empty();
+			int i = 0;
+			while(i < nodes.size() - 1) {
+				nextRound.append(res.merge(nodes.get(i), nodes.get(i + 1)));
+				i += 2;
+			}
+			if(i == nodes.size() - 1) {
+				nextRound.append(nodes.get(i));
+			}
+			nodes = nextRound;
+		}
+		res.root = nodes.get(0);
+		return res;
 	}
 
 	/**
@@ -165,7 +182,23 @@ public class WBLeftistHeap<T> implements Heap<T> {
 	}
 
 	private static <T> Node<T> copyOf(Node<T> node) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		if(node == null) return node;
+		return new Node<T>(
+			node.element,
+			node.weight,
+			copyOf(node.left),
+			copyOf(node.right)
+		);
+	}
+
+	/**
+	 * Returns whether a node verifies the LP and HOP
+	 * @param <T> The type of element
+	 * @param node The node to check
+	 * @return A boolean indicating the mentioned
+	 */
+	private static <T> boolean verifiesProperty(Node<T> node) {
+		return weight(node.left) >= weight(node.right);
 	}
 
 	/**
@@ -174,7 +207,7 @@ public class WBLeftistHeap<T> implements Heap<T> {
 	 */
 	@Override
 	public Comparator<T> comparator() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return comparator;
 	}
 
 	/**
@@ -183,7 +216,7 @@ public class WBLeftistHeap<T> implements Heap<T> {
 	 */
 	@Override
 	public boolean isEmpty() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return root == null;
 	}
 
 	/**
@@ -192,7 +225,7 @@ public class WBLeftistHeap<T> implements Heap<T> {
 	 */
 	@Override
 	public int size() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return weight(root);
 	}
 
 	private static int weight(Node<?> node) {
@@ -205,7 +238,7 @@ public class WBLeftistHeap<T> implements Heap<T> {
 	 */
 	@Override
 	public void clear() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		root = null;
 	}
 
 	/**
@@ -214,7 +247,8 @@ public class WBLeftistHeap<T> implements Heap<T> {
 	 */
 	@Override
 	public void insert(T element) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		Node<T> temp = new Node<>(element);
+		root = merge(root, temp);
 	}
 
 	/**
@@ -226,7 +260,25 @@ public class WBLeftistHeap<T> implements Heap<T> {
 	 * @param node2 the second heap root
 	 * @return the root of the merged heap */
 	private Node<T> merge(Node<T> node1, Node<T> node2) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		if (node1 == null) {
+			return node2;
+		}
+		if (node2 == null) {
+			return node1;
+		}
+		if (comparator().compare(node1.element, node2.element) > 0) {
+			Node<T> temp = node1;
+			node1 = node2;
+			node2 = temp;
+		}
+		node1.right = merge(node1.right, node2);
+		if (!verifiesProperty(node1)) {
+			Node<T> temp = node1.right;
+			node1.right = node1.left;
+			node1.left = temp;
+		}
+		node1.weight = weight(node1.left) + weight(node1.right) + 1;
+		return node1;
 	}
 
 	/**
@@ -235,7 +287,10 @@ public class WBLeftistHeap<T> implements Heap<T> {
 	 */
 	@Override
 	public T minimum() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		if(isEmpty()) {
+			throw new EmptyHeapException("minimum on empty heap");
+		}
+		return root.element;
 	}
 
 	/**
@@ -244,7 +299,11 @@ public class WBLeftistHeap<T> implements Heap<T> {
 	 */
 	@Override
 	public void deleteMinimum() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		if(isEmpty()) {
+			throw new EmptyHeapException("minimum on empty heap");
+		}
+		root = merge(root.right, root.left);
+
 	}
 
 	@Override
