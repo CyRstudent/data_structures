@@ -117,6 +117,9 @@ public class MaxiphobicHeap<T> implements Heap<T> {
 		JDKArrayList<Node<T>> nodes
 	) {
 		Queue<Node<T>> queue = JDKQueue.empty();
+		for(Node<T> n : nodes) {
+			queue.enqueue(n);
+		}
 		MaxiphobicHeap<T> heap = new MaxiphobicHeap<>(comparator);
 		while (queue.size() > 1) {
 			Node<T> tree1 = queue.first();
@@ -218,7 +221,10 @@ public class MaxiphobicHeap<T> implements Heap<T> {
 
 	// copies a tree
 	private static <T> Node<T> copyOf(Node<T> node) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		if(node == null) {
+			return null;
+		}
+		return new Node<T>(node.element, node.weight, copyOf(node.left), copyOf(node.right));
 	}
 
 	/**
@@ -227,7 +233,7 @@ public class MaxiphobicHeap<T> implements Heap<T> {
 	 */
 	@Override
 	public Comparator<T> comparator() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return comparator;
 	}
 
 	/**
@@ -236,7 +242,7 @@ public class MaxiphobicHeap<T> implements Heap<T> {
 	 */
 	@Override
 	public boolean isEmpty() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return (root == null);
 	}
 
 	/**
@@ -245,7 +251,7 @@ public class MaxiphobicHeap<T> implements Heap<T> {
 	 */
 	@Override
 	public int size() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return weight(root);
 	}
 
 	private static int weight(Node<?> node) {
@@ -258,7 +264,7 @@ public class MaxiphobicHeap<T> implements Heap<T> {
 	 */
 	@Override
 	public void clear() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		root = null;
 	}
 
 	/**
@@ -267,7 +273,8 @@ public class MaxiphobicHeap<T> implements Heap<T> {
 	 */
 	@Override
 	public void insert(T element) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		Node<T> temp = new Node<T>(element);
+		root = merge(root, temp);
 	}
 
 	/**
@@ -283,13 +290,22 @@ public class MaxiphobicHeap<T> implements Heap<T> {
 		}
 		node1.weight += node2.weight;
 
-		Node<T> tree1 = node1.left;
-		Node<T> tree2 = node1.right;
-		Node<T> tree3 = node2;
-		if (tree2.weight > weight(tree1)) {
-			return null;
+		Node<T> largest = node1.left;
+		Node<T> small1 = node1.right;
+		Node<T> small2 = node2;
+		if(weight(largest) < weight(small1)) {
+			Node<T> temp = largest;
+			largest = small1;
+			small1 = temp;
 		}
-		return null;
+		if(weight(largest) < weight(small2)) {
+			Node<T> temp = largest;
+			largest = small2;
+			small2 = temp;
+		}
+		node1.right = merge(small1, small2);
+		node1.left = largest;
+		return node1;
 	}
 
 	/**
@@ -300,7 +316,10 @@ public class MaxiphobicHeap<T> implements Heap<T> {
 	 */
 	@Override
 	public T minimum() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		if(isEmpty()) {
+			throw new EmptyHeapException("minimum on empty heap");
+		}
+		return root.element;
 	}
 
 	/**
@@ -311,7 +330,10 @@ public class MaxiphobicHeap<T> implements Heap<T> {
 	 */
 	@Override
 	public void deleteMinimum() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		if(isEmpty()) {
+			throw new EmptyHeapException("deleteMinimum on empty heap");
+		}
+		root = merge(root.left, root.right);
 	}
 
 	/**
