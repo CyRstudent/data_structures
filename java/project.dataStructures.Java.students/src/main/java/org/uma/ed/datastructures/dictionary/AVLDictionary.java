@@ -123,7 +123,7 @@ public class AVLDictionary<K, V>
 	 * <p> Time complexity: O(n)
 	 */
 	public static <K, V> AVLDictionary<K, V> copyOf(AVLDictionary<K, V> that) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return new AVLDictionary<>(that.comparator(), AVL.copyOf((AVL<Entry<K, V>>) that.avlTree));
 	}
 
 	/**
@@ -133,7 +133,7 @@ public class AVLDictionary<K, V>
 	public static <K, V> AVLDictionary<K, V> copyOf(
 		SortedDictionary<K, V> that
 	) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return from(that.comparator(), that);
 	}
 
 	/**
@@ -142,7 +142,7 @@ public class AVLDictionary<K, V>
 	 */
 	@Override
 	public boolean isEmpty() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return avlTree.isEmpty();
 	}
 
 	/**
@@ -151,7 +151,7 @@ public class AVLDictionary<K, V>
 	 */
 	@Override
 	public int size() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return avlTree.size();
 	}
 
 	/**
@@ -160,7 +160,7 @@ public class AVLDictionary<K, V>
 	 */
 	@Override
 	public Comparator<K> comparator() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return comparator;
 	}
 
 	/**
@@ -169,7 +169,7 @@ public class AVLDictionary<K, V>
 	 */
 	@Override
 	public void insert(Entry<K, V> entry) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		avlTree.insert(entry);
 	}
 
 	/**
@@ -178,7 +178,11 @@ public class AVLDictionary<K, V>
 	 */
 	@Override
 	public V valueOf(K key) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		Entry<K, V> res = avlTree.search(new Entry<K, V>(key, null));
+		if(res == null) {
+			return null;
+		}
+		return res.value();
 	}
 
 	/**
@@ -187,7 +191,7 @@ public class AVLDictionary<K, V>
 	 */
 	@Override
 	public boolean isDefinedAt(K key) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return valueOf(key) != null;
 	}
 
 	/**
@@ -196,7 +200,7 @@ public class AVLDictionary<K, V>
 	 */
 	@Override
 	public void delete(K key) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		avlTree.delete(new Entry<K, V>(key, null));
 	}
 
 	/**
@@ -205,7 +209,7 @@ public class AVLDictionary<K, V>
 	 */
 	@Override
 	public void clear() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		avlTree.clear();
 	}
 
 	/**
@@ -214,7 +218,10 @@ public class AVLDictionary<K, V>
 	 */
 	@Override
 	public Entry<K, V> minimum() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		if(isEmpty()) {
+			throw new NoSuchElementException("minimum on empty AVLDictionary");
+		}
+		return avlTree.minimum();
 	}
 
 	/**
@@ -223,7 +230,10 @@ public class AVLDictionary<K, V>
 	 */
 	@Override
 	public Entry<K, V> maximum() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		if(isEmpty()) {
+			throw new NoSuchElementException("maximum on empty AVLDictionary");
+		}
+		return avlTree.maximum();
 	}
 
 	/**
@@ -250,7 +260,7 @@ public class AVLDictionary<K, V>
 	 */
 	@Override
 	public Iterable<Entry<K, V>> entries() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return avlTree.inOrder();
 	}
 
 	@Override
