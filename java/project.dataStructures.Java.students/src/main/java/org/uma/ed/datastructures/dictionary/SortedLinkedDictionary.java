@@ -227,9 +227,16 @@ public class SortedLinkedDictionary<K, V>
 			f.current.entry = entry;
 		} else {
 			Node<K, V> temp = new Node<>(entry, f.current);
-			f.previous.next = temp;
+			if(f.previous == null) {
+				first = temp;
+			} else {
+				f.previous.next = temp;
+			}
+			if(f.current == null) {
+				last = temp;
+			}
+			size++;
 		}
-		size++;
 	}
 
 	/**
@@ -261,8 +268,14 @@ public class SortedLinkedDictionary<K, V>
 	public void delete(K key) {
 		Finder f = new Finder(key);
 		if (f.found) {
-			f.previous.next = f.current.next;
-			size--;
+			if(f.previous == null) {
+				first = f.current.next;
+			} else {
+				f.previous.next = f.current.next;
+			}
+			if(f.current.next == null) {
+				last = f.previous;
+			}
 		}
 	}
 
