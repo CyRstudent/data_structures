@@ -4,6 +4,7 @@ import java.util.Comparator;
 import java.util.Iterator;
 import java.util.NoSuchElementException;
 import org.uma.ed.datastructures.searchtree.AVL;
+import org.uma.ed.datastructures.searchtree.EmptySearchTreeException;
 import org.uma.ed.datastructures.searchtree.SearchTree;
 
 /**
@@ -109,7 +110,7 @@ public class AVLSet<T> extends AbstractSortedSet<T> implements SortedSet<T> {
 	 * <p> Time complexity: O(n)
 	 */
 	public static <T> AVLSet<T> copyOf(AVLSet<T> that) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return new AVLSet<>(AVL.copyOf((AVL<T>) that.avlTree));
 	}
 
 	/**
@@ -117,7 +118,7 @@ public class AVLSet<T> extends AbstractSortedSet<T> implements SortedSet<T> {
 	 * <p> Time complexity: O(n log n) due to repeated insertions.
 	 */
 	public static <T> AVLSet<T> copyOf(SortedSet<T> that) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return from(that.comparator(), that);
 	}
 
 	/**
@@ -126,7 +127,7 @@ public class AVLSet<T> extends AbstractSortedSet<T> implements SortedSet<T> {
 	 */
 	@Override
 	public Comparator<T> comparator() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return avlTree.comparator();
 	}
 
 	/**
@@ -135,7 +136,7 @@ public class AVLSet<T> extends AbstractSortedSet<T> implements SortedSet<T> {
 	 */
 	@Override
 	public boolean isEmpty() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return avlTree.isEmpty();
 	}
 
 	/**
@@ -144,7 +145,7 @@ public class AVLSet<T> extends AbstractSortedSet<T> implements SortedSet<T> {
 	 */
 	@Override
 	public int size() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return avlTree.size();
 	}
 
 	/**
@@ -153,7 +154,7 @@ public class AVLSet<T> extends AbstractSortedSet<T> implements SortedSet<T> {
 	 */
 	@Override
 	public void insert(T element) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		avlTree.insert(element);
 	}
 
 	/**
@@ -162,7 +163,7 @@ public class AVLSet<T> extends AbstractSortedSet<T> implements SortedSet<T> {
 	 */
 	@Override
 	public boolean contains(T element) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return avlTree.contains(element);
 	}
 
 	/**
@@ -171,7 +172,7 @@ public class AVLSet<T> extends AbstractSortedSet<T> implements SortedSet<T> {
 	 */
 	@Override
 	public void delete(T element) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		avlTree.delete(element);
 	}
 
 	/**
@@ -180,7 +181,7 @@ public class AVLSet<T> extends AbstractSortedSet<T> implements SortedSet<T> {
 	 */
 	@Override
 	public void clear() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		avlTree.clear();
 	}
 
 	/**
@@ -189,7 +190,10 @@ public class AVLSet<T> extends AbstractSortedSet<T> implements SortedSet<T> {
 	 */
 	@Override
 	public T minimum() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		if(isEmpty()) {
+			throw new NoSuchElementException("minimum on empty AVLSet");
+		}
+		return avlTree.minimum();
 	}
 
 	/**
@@ -198,7 +202,10 @@ public class AVLSet<T> extends AbstractSortedSet<T> implements SortedSet<T> {
 	 */
 	@Override
 	public T maximum() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		if(isEmpty()) {
+			throw new NoSuchElementException("maximum on empty AVLSet");
+		}
+		return avlTree.maximum();
 	}
 
 	/**
@@ -207,6 +214,6 @@ public class AVLSet<T> extends AbstractSortedSet<T> implements SortedSet<T> {
 	 */
 	@Override
 	public Iterator<T> iterator() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return avlTree.inOrder().iterator();
 	}
 }
