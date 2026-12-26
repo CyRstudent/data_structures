@@ -107,13 +107,35 @@ public class SeparateChainingHashTable<K> implements HashTable<K> {
 	}
 
 	/**
+	 * Makes a clone of the {@link Node} node
+	 * @param <K> Type of the key
+	 * @param original The original node to be copied
+	 * @return A copy of the node containing references to the cloned nodes
+	 */
+	private static <K> Node<K> copyRecursive(Node<K> original) {
+		if (original == null) {
+			return null;
+		} else {
+			return new Node<K>(original.key, copyRecursive(original.next));
+		}
+	}
+
+	/**
 	 * Creates a new hash table that is a structural copy of the given one.
 	 * <p> Time complexity: O(n + c), where n is the number of elements and c is the number of chains.
 	 */
 	public static <K> SeparateChainingHashTable<K> copyOf(
 		SeparateChainingHashTable<K> that
 	) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		SeparateChainingHashTable<K> res = new SeparateChainingHashTable<>(
+			that.table.length,
+			that.maxLoadFactor
+		);
+		res.size = that.size;
+		for (int i = 0; i < that.table.length; i++) {
+			res.table[i] = copyRecursive(that.table[i]);
+		}
+		return res;
 	}
 
 	/**
@@ -121,7 +143,12 @@ public class SeparateChainingHashTable<K> implements HashTable<K> {
 	 * <p> Time complexity: Near O(n) on average, where n is the number of elements.
 	 */
 	public static <K> SeparateChainingHashTable<K> copyOf(HashTable<K> that) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		SeparateChainingHashTable<K> res =
+			SeparateChainingHashTable.withCapacity(that.size());
+		for (K key : that) {
+			res.insert(key);
+		}
+		return res;
 	}
 
 	/**
@@ -130,7 +157,7 @@ public class SeparateChainingHashTable<K> implements HashTable<K> {
 	 */
 	@Override
 	public boolean isEmpty() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return size == 0;
 	}
 
 	/**
@@ -139,7 +166,7 @@ public class SeparateChainingHashTable<K> implements HashTable<K> {
 	 */
 	@Override
 	public int size() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return size;
 	}
 
 	/**
@@ -187,7 +214,16 @@ public class SeparateChainingHashTable<K> implements HashTable<K> {
 	 */
 	@Override
 	public void insert(K key) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		Finder f = new Finder(key);
+		if (f.current == null) {
+			table[f.index] = new Node<>(key, table[f.index]);
+			size++;
+			if (loadFactor() >= maxLoadFactor) {
+				rehashing();
+			}
+		} else {
+			f.current.key = key;
+		}
 	}
 
 	/**
@@ -196,7 +232,8 @@ public class SeparateChainingHashTable<K> implements HashTable<K> {
 	 */
 	@Override
 	public K search(K key) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		Finder f = new Finder(key);
+		return f.current == null ? null : f.current.key;
 	}
 
 	/**
@@ -205,7 +242,7 @@ public class SeparateChainingHashTable<K> implements HashTable<K> {
 	 */
 	@Override
 	public boolean contains(K key) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return search(key) != null;
 	}
 
 	/**
@@ -214,7 +251,15 @@ public class SeparateChainingHashTable<K> implements HashTable<K> {
 	 */
 	@Override
 	public void delete(K key) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		Finder f = new Finder(key);
+		if (f.current != null) {
+			if (f.previous == null) {
+				table[f.index] = f.current.next;
+			} else {
+				f.previous.next = f.current.next;
+			}
+			size--;
+		}
 	}
 
 	/**
@@ -223,7 +268,10 @@ public class SeparateChainingHashTable<K> implements HashTable<K> {
 	 */
 	@Override
 	public void clear() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		for (int i = 0; i < table.length; i++) {
+			table[i] = null;
+		}
+		size = 0;
 	}
 
 	/**
