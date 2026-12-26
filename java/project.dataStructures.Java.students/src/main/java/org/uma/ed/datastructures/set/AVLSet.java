@@ -190,7 +190,7 @@ public class AVLSet<T> extends AbstractSortedSet<T> implements SortedSet<T> {
 	 */
 	@Override
 	public T minimum() {
-		if(isEmpty()) {
+		if (isEmpty()) {
 			throw new NoSuchElementException("minimum on empty AVLSet");
 		}
 		return avlTree.minimum();
@@ -202,7 +202,7 @@ public class AVLSet<T> extends AbstractSortedSet<T> implements SortedSet<T> {
 	 */
 	@Override
 	public T maximum() {
-		if(isEmpty()) {
+		if (isEmpty()) {
 			throw new NoSuchElementException("maximum on empty AVLSet");
 		}
 		return avlTree.maximum();

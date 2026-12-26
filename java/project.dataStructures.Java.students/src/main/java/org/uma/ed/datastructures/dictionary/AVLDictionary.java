@@ -123,7 +123,10 @@ public class AVLDictionary<K, V>
 	 * <p> Time complexity: O(n)
 	 */
 	public static <K, V> AVLDictionary<K, V> copyOf(AVLDictionary<K, V> that) {
-		return new AVLDictionary<>(that.comparator(), AVL.copyOf((AVL<Entry<K, V>>) that.avlTree));
+		return new AVLDictionary<>(
+			that.comparator(),
+			AVL.copyOf((AVL<Entry<K, V>>) that.avlTree)
+		);
 	}
 
 	/**
@@ -179,7 +182,7 @@ public class AVLDictionary<K, V>
 	@Override
 	public V valueOf(K key) {
 		Entry<K, V> res = avlTree.search(new Entry<K, V>(key, null));
-		if(res == null) {
+		if (res == null) {
 			return null;
 		}
 		return res.value();
@@ -218,7 +221,7 @@ public class AVLDictionary<K, V>
 	 */
 	@Override
 	public Entry<K, V> minimum() {
-		if(isEmpty()) {
+		if (isEmpty()) {
 			throw new NoSuchElementException("minimum on empty AVLDictionary");
 		}
 		return avlTree.minimum();
@@ -230,7 +233,7 @@ public class AVLDictionary<K, V>
 	 */
 	@Override
 	public Entry<K, V> maximum() {
-		if(isEmpty()) {
+		if (isEmpty()) {
 			throw new NoSuchElementException("maximum on empty AVLDictionary");
 		}
 		return avlTree.maximum();

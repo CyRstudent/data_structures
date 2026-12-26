@@ -117,7 +117,7 @@ public class MaxiphobicHeap<T> implements Heap<T> {
 		JDKArrayList<Node<T>> nodes
 	) {
 		Queue<Node<T>> queue = JDKQueue.empty();
-		for(Node<T> n : nodes) {
+		for (Node<T> n : nodes) {
 			queue.enqueue(n);
 		}
 		MaxiphobicHeap<T> heap = new MaxiphobicHeap<>(comparator);
@@ -221,10 +221,15 @@ public class MaxiphobicHeap<T> implements Heap<T> {
 
 	// copies a tree
 	private static <T> Node<T> copyOf(Node<T> node) {
-		if(node == null) {
+		if (node == null) {
 			return null;
 		}
-		return new Node<T>(node.element, node.weight, copyOf(node.left), copyOf(node.right));
+		return new Node<T>(
+			node.element,
+			node.weight,
+			copyOf(node.left),
+			copyOf(node.right)
+		);
 	}
 
 	/**
@@ -242,7 +247,7 @@ public class MaxiphobicHeap<T> implements Heap<T> {
 	 */
 	@Override
 	public boolean isEmpty() {
-		return (root == null);
+		return root == null;
 	}
 
 	/**
@@ -293,12 +298,12 @@ public class MaxiphobicHeap<T> implements Heap<T> {
 		Node<T> largest = node1.left;
 		Node<T> small1 = node1.right;
 		Node<T> small2 = node2;
-		if(weight(largest) < weight(small1)) {
+		if (weight(largest) < weight(small1)) {
 			Node<T> temp = largest;
 			largest = small1;
 			small1 = temp;
 		}
-		if(weight(largest) < weight(small2)) {
+		if (weight(largest) < weight(small2)) {
 			Node<T> temp = largest;
 			largest = small2;
 			small2 = temp;
@@ -316,7 +321,7 @@ public class MaxiphobicHeap<T> implements Heap<T> {
 	 */
 	@Override
 	public T minimum() {
-		if(isEmpty()) {
+		if (isEmpty()) {
 			throw new EmptyHeapException("minimum on empty heap");
 		}
 		return root.element;
@@ -330,7 +335,7 @@ public class MaxiphobicHeap<T> implements Heap<T> {
 	 */
 	@Override
 	public void deleteMinimum() {
-		if(isEmpty()) {
+		if (isEmpty()) {
 			throw new EmptyHeapException("deleteMinimum on empty heap");
 		}
 		root = merge(root.left, root.right);
