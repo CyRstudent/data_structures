@@ -99,7 +99,15 @@ public class LinearProbingHashTable<K> implements HashTable<K> {
 	public static <K> LinearProbingHashTable<K> copyOf(
 		LinearProbingHashTable<K> that
 	) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		LinearProbingHashTable<K> res = new LinearProbingHashTable<>(
+			that.keys.length,
+			that.maxLoadFactor
+		);
+		for (int i = 0; i < that.keys.length; i++) {
+			res.keys[i] = that.keys[i];
+		}
+		res.size = that.size;
+		return res;
 	}
 
 	/**
@@ -107,7 +115,11 @@ public class LinearProbingHashTable<K> implements HashTable<K> {
 	 * <p> Time complexity: Near O(n) on average, where n is the number of elements.
 	 */
 	public static <K> LinearProbingHashTable<K> copyOf(HashTable<K> that) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		LinearProbingHashTable<K> res = withCapacity(that.size());
+		for (K key : that) {
+			res.insert(key);
+		}
+		return res;
 	}
 
 	/**
@@ -116,7 +128,7 @@ public class LinearProbingHashTable<K> implements HashTable<K> {
 	 */
 	@Override
 	public boolean isEmpty() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return size == 0;
 	}
 
 	/**
@@ -125,7 +137,7 @@ public class LinearProbingHashTable<K> implements HashTable<K> {
 	 */
 	@Override
 	public int size() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return size;
 	}
 
 	/**
@@ -168,7 +180,14 @@ public class LinearProbingHashTable<K> implements HashTable<K> {
 	 */
 	@Override
 	public void insert(K key) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		int i = searchIndex(key);
+		if (keys[i] == null) {
+			size++;
+		}
+		keys[i] = key;
+		if (loadFactor() >= maxLoadFactor) {
+			rehashing();
+		}
 	}
 
 	/**
@@ -177,7 +196,8 @@ public class LinearProbingHashTable<K> implements HashTable<K> {
 	 */
 	@Override
 	public K search(K key) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		int i = searchIndex(key);
+		return keys[i] == null ? null : keys[i];
 	}
 
 	/**
@@ -186,7 +206,7 @@ public class LinearProbingHashTable<K> implements HashTable<K> {
 	 */
 	@Override
 	public boolean contains(K key) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return search(key) != null;
 	}
 
 	/**
@@ -195,7 +215,18 @@ public class LinearProbingHashTable<K> implements HashTable<K> {
 	 */
 	@Override
 	public void delete(K key) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		int i = searchIndex(key);
+		if (keys[i] != null) {
+			keys[i] = null;
+			size--;
+			i = advance(i);
+			while (keys[i] != null) {
+				K temp = keys[i];
+				keys[i] = null;
+				insert(temp);
+				size--;
+			}
+		}
 	}
 
 	/**
@@ -204,7 +235,10 @@ public class LinearProbingHashTable<K> implements HashTable<K> {
 	 */
 	@Override
 	public void clear() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		for (int i = 0; i < keys.length; i++) {
+			keys[i] = null;
+		}
+		size = 0;
 	}
 
 	/**
