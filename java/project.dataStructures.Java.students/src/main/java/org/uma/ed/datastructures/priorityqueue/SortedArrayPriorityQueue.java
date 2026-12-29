@@ -182,12 +182,15 @@ public class SortedArrayPriorityQueue<T>
 
 	@Override
 	public boolean isEmpty() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return size == 0;
 	}
 
 	@Override
 	public void clear() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		for(int i = 0; i < size; i++) {
+			elements[i] = null;
+		}
+		size = 0;
 	}
 
 	@Override
@@ -201,6 +204,20 @@ public class SortedArrayPriorityQueue<T>
 		}
 	}
 
+	private int findBelongIndex(T element, int start, int end) {
+		if(start > end) {
+			return start;
+		}
+		int i = (start + end) / 2;
+		int r = comparator.compare(elements[i], element);
+		if(r == 0) {
+			return i;
+		} else if(r < 0) {
+			return findBelongIndex(element, start, i - 1);
+		} else {
+			return findBelongIndex(element, i + 1, end);
+		}
+	}
 	/**
 	 * {@inheritDoc}
 	 * This operation uses binary search to find the insertion point (O(log n)) but requires
@@ -209,7 +226,13 @@ public class SortedArrayPriorityQueue<T>
 	 */
 	@Override
 	public void enqueue(T element) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		ensureCapacity();
+		int i = findBelongIndex(element, 0, size - 1);
+		for(int j = size - 1; j >= i; j--) {
+			elements[j + 1] = elements[j];
+		}
+		elements[i] = element;
+		size++;
 	}
 
 	/**
@@ -219,7 +242,10 @@ public class SortedArrayPriorityQueue<T>
 	 */
 	@Override
 	public T first() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		if(isEmpty()) {
+			throw new EmptyPriorityQueueException("first on empty queue");
+		}
+		return elements[size - 1];
 	}
 
 	/**
@@ -229,7 +255,11 @@ public class SortedArrayPriorityQueue<T>
 	 */
 	@Override
 	public void dequeue() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		if(isEmpty()) {
+			throw new EmptyPriorityQueueException("dequeue on empty queue");
+		}
+		elements[size - 1] = null;
+		size--;
 	}
 
 	/**
