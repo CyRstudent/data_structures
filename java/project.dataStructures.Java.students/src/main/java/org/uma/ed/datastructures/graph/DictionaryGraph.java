@@ -1,9 +1,12 @@
 package org.uma.ed.datastructures.graph;
 
 import java.util.StringJoiner;
+
 import org.uma.ed.datastructures.dictionary.Dictionary;
 import org.uma.ed.datastructures.dictionary.JDKHashDictionary;
+import org.uma.ed.datastructures.set.HashSet;
 import org.uma.ed.datastructures.set.Set;
+import org.uma.ed.datastructures.dictionary.Dictionary.Entry;
 
 /**
  * An implementation of the {@link Graph} interface using an adjacency list representation.
@@ -73,62 +76,94 @@ public class DictionaryGraph<V> implements Graph<V> {
 	 * @return A new {@code DictionaryGraph} with the same vertices and edges.
 	 */
 	public static <V> DictionaryGraph<V> copyOf(Graph<V> graph) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return of(graph.vertices(), graph.edges());
 	}
 
 	@Override
 	public boolean isEmpty() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return adjacentsOf.isEmpty();
 	}
 
 	@Override
 	public void addVertex(V vertex) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		adjacentsOf.insert(vertex, new HashSet<>());
+	}
+
+	private void checkVertex(V vertex, String func) {
+		if(!adjacentsOf.isDefinedAt(vertex)) {
+			throw new GraphException(func + ": vertex " + vertex.toString() + " is not in the graph.");
+		}
+	}
+	private void checkPairVertex(V vertex1, V vertex2, String func) {
+		checkVertex(vertex1, func);
+		checkVertex(vertex2, func);
 	}
 
 	@Override
 	public void addEdge(V vertex1, V vertex2) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		checkPairVertex(vertex1, vertex2, "addEdge");
+		adjacentsOf.valueOf(vertex1).insert(vertex2);
+		adjacentsOf.valueOf(vertex2).insert(vertex1);
 	}
 
 	@Override
 	public void deleteEdge(V vertex1, V vertex2) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		checkPairVertex(vertex1, vertex2, "deleteEdge");
+		adjacentsOf.valueOf(vertex1).delete(vertex2);
+		adjacentsOf.valueOf(vertex2).delete(vertex1);
 	}
 
 	@Override
 	public void deleteVertex(V vertex) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		if(!adjacentsOf.isDefinedAt(vertex)) {
+			return;
+		}
+		for(V connexion : adjacentsOf.valueOf(vertex)) {
+			adjacentsOf.valueOf(connexion).delete(vertex);
+		}
+		adjacentsOf.delete(vertex);
 	}
 
 	@Override
 	public Set<V> vertices() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		Set<V> res = new HashSet<>();
+		for(V vertex : adjacentsOf.keys()) {
+			res.insert(vertex);
+		}
+		return res;
 	}
 
 	@Override
 	public Set<Edge<V>> edges() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		Set<Edge<V>> res = new HashSet<>();
+		for(Entry<V, Set<V>> entry : adjacentsOf.entries()) {
+			for(V v2 : entry.value()) {
+				res.insert(new Edge<V>(entry.key(), v2));
+			}
+		}
+		return res;
 	}
 
 	@Override
 	public int numberOfVertices() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return adjacentsOf.size();
 	}
 
 	@Override
 	public int numberOfEdges() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return edges().size();
 	}
 
 	@Override
 	public Set<V> successors(V vertex) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		checkVertex(vertex, "successors");
+		return adjacentsOf.valueOf(vertex);
 	}
 
 	@Override
 	public int degree(V vertex) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		checkVertex(vertex, "degree");
+		return adjacentsOf.valueOf(vertex).size();
 	}
 
 	@Override
