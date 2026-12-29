@@ -100,7 +100,7 @@ public class HashSet<T> extends AbstractSet<T> implements Set<T> {
 	 * <p> Time complexity: O(n), where n is the capacity of the underlying table.
 	 */
 	public static <T> HashSet<T> copyOf(HashSet<T> that) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return from(that);
 	}
 
 	/**
@@ -108,7 +108,7 @@ public class HashSet<T> extends AbstractSet<T> implements Set<T> {
 	 * <p> Time complexity: Near O(n) on average, where n is the number of elements.
 	 */
 	public static <T> HashSet<T> copyOf(Set<T> that) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return from(that);
 	}
 
 	/**
@@ -117,7 +117,7 @@ public class HashSet<T> extends AbstractSet<T> implements Set<T> {
 	 */
 	@Override
 	public boolean isEmpty() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return hashTable.isEmpty();
 	}
 
 	/**
@@ -126,7 +126,7 @@ public class HashSet<T> extends AbstractSet<T> implements Set<T> {
 	 */
 	@Override
 	public int size() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return hashTable.size();
 	}
 
 	/**
@@ -135,7 +135,7 @@ public class HashSet<T> extends AbstractSet<T> implements Set<T> {
 	 */
 	@Override
 	public void insert(T element) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		hashTable.insert(element);
 	}
 
 	/**
@@ -144,7 +144,7 @@ public class HashSet<T> extends AbstractSet<T> implements Set<T> {
 	 */
 	@Override
 	public boolean contains(T element) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return hashTable.contains(element);
 	}
 
 	/**
@@ -153,7 +153,7 @@ public class HashSet<T> extends AbstractSet<T> implements Set<T> {
 	 */
 	@Override
 	public void delete(T element) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		hashTable.delete(element);
 	}
 
 	/**
@@ -162,7 +162,7 @@ public class HashSet<T> extends AbstractSet<T> implements Set<T> {
 	 */
 	@Override
 	public void clear() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		hashTable.clear();
 	}
 
 	/**
@@ -171,6 +171,6 @@ public class HashSet<T> extends AbstractSet<T> implements Set<T> {
 	 */
 	@Override
 	public Iterator<T> iterator() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return hashTable.iterator();
 	}
 }
