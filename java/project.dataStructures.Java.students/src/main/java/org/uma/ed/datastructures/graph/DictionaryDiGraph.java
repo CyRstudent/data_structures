@@ -2,10 +2,10 @@ package org.uma.ed.datastructures.graph;
 
 import java.util.StringJoiner;
 import org.uma.ed.datastructures.dictionary.Dictionary;
+import org.uma.ed.datastructures.dictionary.Dictionary.Entry;
 import org.uma.ed.datastructures.dictionary.JDKHashDictionary;
 import org.uma.ed.datastructures.set.HashSet;
 import org.uma.ed.datastructures.set.Set;
-import org.uma.ed.datastructures.dictionary.Dictionary.Entry;
 
 /**
  * An implementation of the {@link DiGraph} interface using an adjacency list representation.
@@ -84,10 +84,11 @@ public class DictionaryDiGraph<V> implements DiGraph<V> {
 
 	@Override
 	public void addVertex(V vertex) {
-		if(!successorsOf.isDefinedAt(vertex)) {
+		if (!successorsOf.isDefinedAt(vertex)) {
 			successorsOf.insert(vertex, new HashSet<>());
 		}
 	}
+
 	private void checkVertex(V vertex, String func) {
 		if (!successorsOf.isDefinedAt(vertex)) {
 			throw new GraphException(
@@ -95,10 +96,16 @@ public class DictionaryDiGraph<V> implements DiGraph<V> {
 			);
 		}
 	}
+
 	private void checkVertex(V vertex, String func, String type) {
 		if (!successorsOf.isDefinedAt(vertex)) {
 			throw new GraphException(
-				func + ": " + type + " vertex " + vertex.toString() + " is not in the graph."
+				func +
+					": " +
+					type +
+					" vertex " +
+					vertex.toString() +
+					" is not in the graph."
 			);
 		}
 	}
@@ -123,7 +130,7 @@ public class DictionaryDiGraph<V> implements DiGraph<V> {
 	@Override
 	public void deleteVertex(V vertex) {
 		checkVertex(vertex, "deleteVertex");
-		for(Set<V> vals : successorsOf.values()) {
+		for (Set<V> vals : successorsOf.values()) {
 			vals.delete(vertex);
 		}
 		successorsOf.delete(vertex);
@@ -132,7 +139,7 @@ public class DictionaryDiGraph<V> implements DiGraph<V> {
 	@Override
 	public Set<V> vertices() {
 		Set<V> res = new HashSet<>();
-		for(V v : successorsOf.keys()) {
+		for (V v : successorsOf.keys()) {
 			res.insert(v);
 		}
 		return res;
@@ -141,8 +148,8 @@ public class DictionaryDiGraph<V> implements DiGraph<V> {
 	@Override
 	public Set<DiEdge<V>> edges() {
 		Set<DiEdge<V>> res = new HashSet<>();
-		for(Entry<V, Set<V>> entry : successorsOf.entries()) {
-			for(V dest : entry.value()) {
+		for (Entry<V, Set<V>> entry : successorsOf.entries()) {
+			for (V dest : entry.value()) {
 				res.insert(new DiEdge<V>(entry.key(), dest));
 			}
 		}
@@ -157,7 +164,7 @@ public class DictionaryDiGraph<V> implements DiGraph<V> {
 	@Override
 	public int numberOfEdges() {
 		int res = 0;
-		for(Set<V> out : successorsOf.values()) {
+		for (Set<V> out : successorsOf.values()) {
 			res += out.size();
 		}
 		return res;
@@ -173,8 +180,8 @@ public class DictionaryDiGraph<V> implements DiGraph<V> {
 	public Set<V> predecessors(V destination) {
 		checkVertex(destination, "predecessors");
 		Set<V> res = new HashSet<>();
-		for(Entry<V, Set<V>> entry : successorsOf.entries()) {
-			if(entry.value().contains(destination)) {
+		for (Entry<V, Set<V>> entry : successorsOf.entries()) {
+			if (entry.value().contains(destination)) {
 				res.insert(entry.key());
 			}
 		}
