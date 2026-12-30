@@ -120,7 +120,7 @@ public class MaxiphobicHeapPriorityQueue<T>
 	public static <T> MaxiphobicHeapPriorityQueue<T> copyOf(
 		MaxiphobicHeapPriorityQueue<T> queue
 	) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return from(queue.comparator(), queue.elements());
 	}
 
 	/**
@@ -129,7 +129,7 @@ public class MaxiphobicHeapPriorityQueue<T>
 	 */
 	@Override
 	public Comparator<T> comparator() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return heap.comparator();
 	}
 
 	/**
@@ -138,7 +138,7 @@ public class MaxiphobicHeapPriorityQueue<T>
 	 */
 	@Override
 	public boolean isEmpty() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return heap.isEmpty();
 	}
 
 	/**
@@ -147,7 +147,7 @@ public class MaxiphobicHeapPriorityQueue<T>
 	 */
 	@Override
 	public void clear() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		heap.clear();
 	}
 
 	/**
@@ -156,7 +156,7 @@ public class MaxiphobicHeapPriorityQueue<T>
 	 */
 	@Override
 	public int size() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return heap.size();
 	}
 
 	/**
@@ -165,7 +165,7 @@ public class MaxiphobicHeapPriorityQueue<T>
 	 */
 	@Override
 	public void enqueue(T element) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		heap.insert(element);
 	}
 
 	/**
@@ -174,7 +174,10 @@ public class MaxiphobicHeapPriorityQueue<T>
 	 */
 	@Override
 	public T first() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		if(isEmpty()) {
+			throw new EmptyPriorityQueueException("first on empty queue");
+		}
+		return heap.minimum();
 	}
 
 	/**
@@ -183,7 +186,10 @@ public class MaxiphobicHeapPriorityQueue<T>
 	 */
 	@Override
 	public void dequeue() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		if(isEmpty()) {
+			throw new EmptyPriorityQueueException("dequeue on empty queue");
+		}
+		heap.deleteMinimum();
 	}
 
 	/**
