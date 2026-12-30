@@ -1,12 +1,11 @@
 package org.uma.ed.datastructures.graph;
 
 import java.util.StringJoiner;
-
 import org.uma.ed.datastructures.dictionary.Dictionary;
+import org.uma.ed.datastructures.dictionary.Dictionary.Entry;
 import org.uma.ed.datastructures.dictionary.JDKHashDictionary;
 import org.uma.ed.datastructures.set.HashSet;
 import org.uma.ed.datastructures.set.Set;
-import org.uma.ed.datastructures.dictionary.Dictionary.Entry;
 
 /**
  * An implementation of the {@link Graph} interface using an adjacency list representation.
@@ -90,10 +89,13 @@ public class DictionaryGraph<V> implements Graph<V> {
 	}
 
 	private void checkVertex(V vertex, String func) {
-		if(!adjacentsOf.isDefinedAt(vertex)) {
-			throw new GraphException(func + ": vertex " + vertex.toString() + " is not in the graph.");
+		if (!adjacentsOf.isDefinedAt(vertex)) {
+			throw new GraphException(
+				func + ": vertex " + vertex.toString() + " is not in the graph."
+			);
 		}
 	}
+
 	private void checkPairVertex(V vertex1, V vertex2, String func) {
 		checkVertex(vertex1, func);
 		checkVertex(vertex2, func);
@@ -115,10 +117,10 @@ public class DictionaryGraph<V> implements Graph<V> {
 
 	@Override
 	public void deleteVertex(V vertex) {
-		if(!adjacentsOf.isDefinedAt(vertex)) {
+		if (!adjacentsOf.isDefinedAt(vertex)) {
 			return;
 		}
-		for(V connexion : adjacentsOf.valueOf(vertex)) {
+		for (V connexion : adjacentsOf.valueOf(vertex)) {
 			adjacentsOf.valueOf(connexion).delete(vertex);
 		}
 		adjacentsOf.delete(vertex);
@@ -127,7 +129,7 @@ public class DictionaryGraph<V> implements Graph<V> {
 	@Override
 	public Set<V> vertices() {
 		Set<V> res = new HashSet<>();
-		for(V vertex : adjacentsOf.keys()) {
+		for (V vertex : adjacentsOf.keys()) {
 			res.insert(vertex);
 		}
 		return res;
@@ -136,8 +138,8 @@ public class DictionaryGraph<V> implements Graph<V> {
 	@Override
 	public Set<Edge<V>> edges() {
 		Set<Edge<V>> res = new HashSet<>();
-		for(Entry<V, Set<V>> entry : adjacentsOf.entries()) {
-			for(V v2 : entry.value()) {
+		for (Entry<V, Set<V>> entry : adjacentsOf.entries()) {
+			for (V v2 : entry.value()) {
 				res.insert(new Edge<V>(entry.key(), v2));
 			}
 		}

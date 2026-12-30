@@ -187,7 +187,7 @@ public class SortedArrayPriorityQueue<T>
 
 	@Override
 	public void clear() {
-		for(int i = 0; i < size; i++) {
+		for (int i = 0; i < size; i++) {
 			elements[i] = null;
 		}
 		size = 0;
@@ -205,19 +205,20 @@ public class SortedArrayPriorityQueue<T>
 	}
 
 	private int findBelongIndex(T element, int start, int end) {
-		if(start > end) {
+		if (start > end) {
 			return start;
 		}
 		int i = (start + end) / 2;
 		int r = comparator.compare(elements[i], element);
-		if(r == 0) {
+		if (r == 0) {
 			return i;
-		} else if(r < 0) {
+		} else if (r < 0) {
 			return findBelongIndex(element, start, i - 1);
 		} else {
 			return findBelongIndex(element, i + 1, end);
 		}
 	}
+
 	/**
 	 * {@inheritDoc}
 	 * This operation uses binary search to find the insertion point (O(log n)) but requires
@@ -228,7 +229,7 @@ public class SortedArrayPriorityQueue<T>
 	public void enqueue(T element) {
 		ensureCapacity();
 		int i = findBelongIndex(element, 0, size - 1);
-		for(int j = size - 1; j >= i; j--) {
+		for (int j = size - 1; j >= i; j--) {
 			elements[j + 1] = elements[j];
 		}
 		elements[i] = element;
@@ -242,7 +243,7 @@ public class SortedArrayPriorityQueue<T>
 	 */
 	@Override
 	public T first() {
-		if(isEmpty()) {
+		if (isEmpty()) {
 			throw new EmptyPriorityQueueException("first on empty queue");
 		}
 		return elements[size - 1];
@@ -255,7 +256,7 @@ public class SortedArrayPriorityQueue<T>
 	 */
 	@Override
 	public void dequeue() {
-		if(isEmpty()) {
+		if (isEmpty()) {
 			throw new EmptyPriorityQueueException("dequeue on empty queue");
 		}
 		elements[size - 1] = null;

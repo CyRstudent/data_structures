@@ -174,7 +174,7 @@ public class MaxiphobicHeapPriorityQueue<T>
 	 */
 	@Override
 	public T first() {
-		if(isEmpty()) {
+		if (isEmpty()) {
 			throw new EmptyPriorityQueueException("first on empty queue");
 		}
 		return heap.minimum();
@@ -186,7 +186,7 @@ public class MaxiphobicHeapPriorityQueue<T>
 	 */
 	@Override
 	public void dequeue() {
-		if(isEmpty()) {
+		if (isEmpty()) {
 			throw new EmptyPriorityQueueException("dequeue on empty queue");
 		}
 		heap.deleteMinimum();

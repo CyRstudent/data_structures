@@ -150,20 +150,21 @@ public class HashBag<T> extends AbstractBag<T> implements Bag<T> {
 	@Override
 	public int size() {
 		int res = 0;
-		for(Pair<T> pair : hashTable) {
+		for (Pair<T> pair : hashTable) {
 			res += pair.occurrences();
 		}
 		return res;
 	}
 
 	/**
-	* Generates a dummy pair
- * @param element The element associated to the dummy pair
- * @return A new pair containing the element with ocurrences = 0
- */
+	 * Generates a dummy pair
+	 * @param element The element associated to the dummy pair
+	 * @return A new pair containing the element with ocurrences = 0
+	 */
 	private Pair<T> genDummy(T element) {
 		return new Pair<T>(element, 1);
 	}
+
 	/**
 	 * {@inheritDoc}
 	 * <p> Time complexity: Near O(1) on average.
@@ -172,7 +173,7 @@ public class HashBag<T> extends AbstractBag<T> implements Bag<T> {
 	public void insert(T element) {
 		Pair<T> dummy = genDummy(element);
 		Pair<T> existant = hashTable.search(dummy);
-		if(existant == null) {
+		if (existant == null) {
 			hashTable.insert(dummy);
 		} else {
 			hashTable.insert(new Pair<T>(element, existant.occurrences() + 1));
@@ -187,8 +188,8 @@ public class HashBag<T> extends AbstractBag<T> implements Bag<T> {
 	public void delete(T element) {
 		Pair<T> d = genDummy(element);
 		Pair<T> f = hashTable.search(d);
-		if(f != null) {
-			if(f.occurrences() > 1) {
+		if (f != null) {
+			if (f.occurrences() > 1) {
 				hashTable.insert(new Pair<T>(element, f.occurrences() - 1));
 			} else {
 				hashTable.delete(f);
@@ -212,7 +213,7 @@ public class HashBag<T> extends AbstractBag<T> implements Bag<T> {
 	@Override
 	public int occurrences(T element) {
 		Pair<T> res = hashTable.search(genDummy(element));
-		if(res == null) {
+		if (res == null) {
 			return 0;
 		} else {
 			return res.occurrences();
@@ -257,16 +258,16 @@ public class HashBag<T> extends AbstractBag<T> implements Bag<T> {
 		public boolean hasNext() {
 			boolean c1 = occurrencesLeft > 0;
 			boolean c2 = tableIterator.hasNext();
-			return (c1 || c2);
+			return c1 || c2;
 		}
 
 		@Override
 		public T next() {
-			if(occurrencesLeft > 0) {
+			if (occurrencesLeft > 0) {
 				occurrencesLeft--;
 				return currentElement;
 			} else {
-				if(hasNext()) {
+				if (hasNext()) {
 					Pair<T> temp = tableIterator.next();
 					currentElement = temp.element();
 					occurrencesLeft = temp.occurrences();
