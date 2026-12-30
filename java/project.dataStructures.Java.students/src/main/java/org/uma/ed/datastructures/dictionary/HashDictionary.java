@@ -110,7 +110,7 @@ public class HashDictionary<K, V>
 	public static <K, V> HashDictionary<K, V> copyOf(
 		HashDictionary<K, V> that
 	) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return from(that.entries());
 	}
 
 	/**
@@ -118,17 +118,17 @@ public class HashDictionary<K, V>
 	 * <p> Time complexity: Near O(n) on average.
 	 */
 	public static <K, V> HashDictionary<K, V> copyOf(Dictionary<K, V> that) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return from(that.entries());
 	}
 
 	@Override
 	public boolean isEmpty() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return hashTable.isEmpty();
 	}
 
 	@Override
 	public int size() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return hashTable.size();
 	}
 
 	/**
@@ -137,7 +137,7 @@ public class HashDictionary<K, V>
 	 */
 	@Override
 	public void insert(Entry<K, V> entry) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		hashTable.insert(entry);
 	}
 
 	/**
@@ -146,7 +146,8 @@ public class HashDictionary<K, V>
 	 */
 	@Override
 	public V valueOf(K key) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		Entry<K, V> res = hashTable.search(new Entry<K, V>(key, null));
+		return res == null ? null : res.value();
 	}
 
 	/**
@@ -155,7 +156,7 @@ public class HashDictionary<K, V>
 	 */
 	@Override
 	public boolean isDefinedAt(K key) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return valueOf(key) != null;
 	}
 
 	/**
@@ -164,7 +165,7 @@ public class HashDictionary<K, V>
 	 */
 	@Override
 	public void delete(K key) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		hashTable.delete(new Entry<K, V>(key, null));
 	}
 
 	/**
@@ -173,7 +174,7 @@ public class HashDictionary<K, V>
 	 */
 	@Override
 	public void clear() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		hashTable.clear();
 	}
 
 	/**
