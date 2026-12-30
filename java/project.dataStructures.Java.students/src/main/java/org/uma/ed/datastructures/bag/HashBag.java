@@ -123,7 +123,7 @@ public class HashBag<T> extends AbstractBag<T> implements Bag<T> {
 	 * <p> Time complexity: O(n), where n is the number of unique elements.
 	 */
 	public static <T> HashBag<T> copyOf(HashBag<T> that) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return from(that);
 	}
 
 	/**
@@ -131,7 +131,7 @@ public class HashBag<T> extends AbstractBag<T> implements Bag<T> {
 	 * <p> Time complexity: Near O(m) on average, where m is the total number of elements.
 	 */
 	public static <T> HashBag<T> copyOf(Bag<T> that) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return from(that);
 	}
 
 	/**
@@ -140,7 +140,7 @@ public class HashBag<T> extends AbstractBag<T> implements Bag<T> {
 	 */
 	@Override
 	public boolean isEmpty() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return hashTable.isEmpty();
 	}
 
 	/**
@@ -149,16 +149,34 @@ public class HashBag<T> extends AbstractBag<T> implements Bag<T> {
 	 */
 	@Override
 	public int size() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		int res = 0;
+		for(Pair<T> pair : hashTable) {
+			res += pair.occurrences();
+		}
+		return res;
 	}
 
+	/**
+	* Generates a dummy pair
+ * @param element The element associated to the dummy pair
+ * @return A new pair containing the element with ocurrences = 0
+ */
+	private Pair<T> genDummy(T element) {
+		return new Pair<T>(element, 1);
+	}
 	/**
 	 * {@inheritDoc}
 	 * <p> Time complexity: Near O(1) on average.
 	 */
 	@Override
 	public void insert(T element) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		Pair<T> dummy = genDummy(element);
+		Pair<T> existant = hashTable.search(dummy);
+		if(existant == null) {
+			hashTable.insert(dummy);
+		} else {
+			hashTable.insert(new Pair<T>(element, existant.occurrences() + 1));
+		}
 	}
 
 	/**
@@ -167,7 +185,15 @@ public class HashBag<T> extends AbstractBag<T> implements Bag<T> {
 	 */
 	@Override
 	public void delete(T element) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		Pair<T> d = genDummy(element);
+		Pair<T> f = hashTable.search(d);
+		if(f != null) {
+			if(f.occurrences() > 1) {
+				hashTable.insert(new Pair<T>(element, f.occurrences() - 1));
+			} else {
+				hashTable.delete(f);
+			}
+		}
 	}
 
 	/**
@@ -176,7 +202,7 @@ public class HashBag<T> extends AbstractBag<T> implements Bag<T> {
 	 */
 	@Override
 	public void clear() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		hashTable.clear();
 	}
 
 	/**
@@ -185,7 +211,12 @@ public class HashBag<T> extends AbstractBag<T> implements Bag<T> {
 	 */
 	@Override
 	public int occurrences(T element) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		Pair<T> res = hashTable.search(genDummy(element));
+		if(res == null) {
+			return 0;
+		} else {
+			return res.occurrences();
+		}
 	}
 
 	@Override
@@ -224,12 +255,26 @@ public class HashBag<T> extends AbstractBag<T> implements Bag<T> {
 
 		@Override
 		public boolean hasNext() {
-			throw new UnsupportedOperationException("Not implemented yet");
+			boolean c1 = occurrencesLeft > 0;
+			boolean c2 = tableIterator.hasNext();
+			return (c1 || c2);
 		}
 
 		@Override
 		public T next() {
-			throw new UnsupportedOperationException("Not implemented yet");
+			if(occurrencesLeft > 0) {
+				occurrencesLeft--;
+				return currentElement;
+			} else {
+				if(hasNext()) {
+					Pair<T> temp = tableIterator.next();
+					currentElement = temp.element();
+					occurrencesLeft = temp.occurrences();
+					return next();
+				} else {
+					throw new NoSuchElementException("next on empty iterator");
+				}
+			}
 		}
 	}
 }
