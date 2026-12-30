@@ -3,7 +3,9 @@ package org.uma.ed.datastructures.graph;
 import java.util.StringJoiner;
 import org.uma.ed.datastructures.dictionary.Dictionary;
 import org.uma.ed.datastructures.dictionary.JDKHashDictionary;
+import org.uma.ed.datastructures.set.HashSet;
 import org.uma.ed.datastructures.set.Set;
+import org.uma.ed.datastructures.dictionary.Dictionary.Entry;
 
 /**
  * An implementation of the {@link DiGraph} interface using an adjacency list representation.
@@ -72,72 +74,123 @@ public class DictionaryDiGraph<V> implements DiGraph<V> {
 	 * @return A new {@code DictionaryDiGraph} with the same vertices and edges.
 	 */
 	public static <V> DictionaryDiGraph<V> copyOf(DiGraph<V> diGraph) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return of(diGraph.vertices(), diGraph.edges());
 	}
 
 	@Override
 	public boolean isEmpty() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return successorsOf.isEmpty();
 	}
 
 	@Override
 	public void addVertex(V vertex) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		if(!successorsOf.isDefinedAt(vertex)) {
+			successorsOf.insert(vertex, new HashSet<>());
+		}
+	}
+	private void checkVertex(V vertex, String func) {
+		if (!successorsOf.isDefinedAt(vertex)) {
+			throw new GraphException(
+				func + ": vertex " + vertex.toString() + " is not in the graph."
+			);
+		}
+	}
+	private void checkVertex(V vertex, String func, String type) {
+		if (!successorsOf.isDefinedAt(vertex)) {
+			throw new GraphException(
+				func + ": " + type + " vertex " + vertex.toString() + " is not in the graph."
+			);
+		}
+	}
+
+	private void checkPairVertex(V vertex1, V vertex2, String func) {
+		checkVertex(vertex1, func, "source");
+		checkVertex(vertex2, func, "destination");
 	}
 
 	@Override
 	public void addDiEdge(V source, V destination) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		checkPairVertex(source, destination, "addDiEdge");
+		successorsOf.valueOf(source).insert(destination);
 	}
 
 	@Override
 	public void deleteDiEdge(V source, V destination) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		checkPairVertex(source, destination, "deleteDiEdge");
+		successorsOf.valueOf(source).delete(destination);
 	}
 
 	@Override
 	public void deleteVertex(V vertex) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		checkVertex(vertex, "deleteVertex");
+		for(Set<V> vals : successorsOf.values()) {
+			vals.delete(vertex);
+		}
+		successorsOf.delete(vertex);
 	}
 
 	@Override
 	public Set<V> vertices() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		Set<V> res = new HashSet<>();
+		for(V v : successorsOf.keys()) {
+			res.insert(v);
+		}
+		return res;
 	}
 
 	@Override
 	public Set<DiEdge<V>> edges() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		Set<DiEdge<V>> res = new HashSet<>();
+		for(Entry<V, Set<V>> entry : successorsOf.entries()) {
+			for(V dest : entry.value()) {
+				res.insert(new DiEdge<V>(entry.key(), dest));
+			}
+		}
+		return res;
 	}
 
 	@Override
 	public int numberOfVertices() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		return successorsOf.size();
 	}
 
 	@Override
 	public int numberOfEdges() {
-		throw new UnsupportedOperationException("Not implemented yet");
+		int res = 0;
+		for(Set<V> out : successorsOf.values()) {
+			res += out.size();
+		}
+		return res;
 	}
 
 	@Override
 	public Set<V> successors(V source) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		checkVertex(source, "successors");
+		return successorsOf.valueOf(source);
 	}
 
 	@Override
 	public Set<V> predecessors(V destination) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		checkVertex(destination, "predecessors");
+		Set<V> res = new HashSet<>();
+		for(Entry<V, Set<V>> entry : successorsOf.entries()) {
+			if(entry.value().contains(destination)) {
+				res.insert(entry.key());
+			}
+		}
+		return res;
 	}
 
 	@Override
 	public int inDegree(V vertex) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		checkVertex(vertex, "inDegree");
+		return predecessors(vertex).size();
 	}
 
 	@Override
 	public int outDegree(V vertex) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		checkVertex(vertex, "outDegree");
+		return successors(vertex).size();
 	}
 
 	@Override
