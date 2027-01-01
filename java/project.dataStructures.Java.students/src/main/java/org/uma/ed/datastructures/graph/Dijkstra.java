@@ -1,11 +1,14 @@
 package org.uma.ed.datastructures.graph;
 
 import org.uma.ed.datastructures.dictionary.Dictionary;
+import org.uma.ed.datastructures.dictionary.HashDictionary;
 import org.uma.ed.datastructures.dictionary.JDKHashDictionary;
+import org.uma.ed.datastructures.graph.WeightedGraph.Successor;
 import org.uma.ed.datastructures.list.JDKArrayList;
 import org.uma.ed.datastructures.list.List;
 import org.uma.ed.datastructures.priorityqueue.JDKPriorityQueue;
 import org.uma.ed.datastructures.priorityqueue.PriorityQueue;
+import org.uma.ed.datastructures.set.HashSet;
 import org.uma.ed.datastructures.set.JDKHashSet;
 import org.uma.ed.datastructures.set.Set;
 import org.uma.ed.datastructures.tuple.Tuple2;
@@ -71,7 +74,35 @@ public final class Dijkstra {
 		WeightedGraph<V, Integer> weightedGraph,
 		V source
 	) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		for(WeightedEdge<V, Integer> wg : weightedGraph.edges()) {
+			if(wg.weight() < 0) {
+				throw new IllegalArgumentException("negative weight on edge");
+			}
+		}
+		Dictionary<V, Integer> res = new HashDictionary<>();
+		Set<V> finalized = new JDKHashSet<>();
+		PriorityQueue<Extension<V>> queue = JDKPriorityQueue.empty();
+		queue.enqueue(new Extension<V>(null, source, 0));
+		while(!queue.isEmpty()) {
+			Extension<V> temp = queue.first();
+			queue.dequeue();
+			if(!finalized.contains(temp.destination)) {
+				finalized.insert(temp.destination);
+				res.insert(temp.destination, temp.totalCost());
+				for(Successor<V, Integer> suck: weightedGraph.successors(temp.destination)) {
+					if(!finalized.contains(suck.vertex())) {
+						queue.enqueue(
+							new Extension<V>(
+								temp.destination,
+								suck.vertex(),
+								temp.totalCost() + suck.weight()
+							)
+						);
+					}
+				}
+			}
+		}
+		return res;
 	}
 
 	/**
@@ -111,6 +142,38 @@ public final class Dijkstra {
 		WeightedGraph<V, Integer> weightedGraph,
 		V source
 	) {
-		throw new UnsupportedOperationException("Not implemented yet");
+		for(WeightedEdge<V, Integer> wg : weightedGraph.edges()) {
+			if(wg.weight() < 0) {
+				throw new IllegalArgumentException("negative weight on edge");
+			}
+		}
+
+		Dictionary<V, Tuple2<Integer, List<V>>> tree = new HashDictionary<>();
+		Set<V> finalized = new JDKHashSet<>();
+		PriorityQueue<PathExtension<V>> queue = JDKPriorityQueue.empty();
+		queue.enqueue(PathExtension.of(null, source, 0, JDKArrayList.of(source)));
+		while(!queue.isEmpty()) {
+			PathExtension<V> temp = queue.first();
+			queue.dequeue();
+			if(!finalized.contains(temp.destination)) {
+				finalized.insert(temp.destination);
+				tree.insert(temp.destination, Tuple2.of(temp.totalCost(), temp.path()));
+				for(Successor<V, Integer> suck: weightedGraph.successors(temp.destination)) {
+					if(!finalized.contains(suck.vertex())) {
+						List<V> path = JDKArrayList.copyOf(temp.path());
+						path.append(suck.vertex());
+						queue.enqueue(
+							PathExtension.of(
+								temp.destination,
+								suck.vertex(),
+								temp.totalCost() + suck.weight(),
+								path
+							)
+						);
+					}
+				}
+			}
+		}
+		return tree;
 	}
 }
